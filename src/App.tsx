@@ -240,7 +240,10 @@ function App() {
           </div>
           <div className="hero-aside">
             <span className="aside-rule" aria-hidden="true" />
-            <p>A valid format is not proof of registration. No MCA lookup, upload, or network request is made.</p>
+            <p>
+              A valid format is not proof of registration. No MCA lookup, upload, or network request
+              is made.
+            </p>
           </div>
         </section>
 
