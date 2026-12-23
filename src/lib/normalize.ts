@@ -161,7 +161,9 @@ function splitLineTokens(value: string): SplitToken[] {
   }
 
   if (current && isLikelyIdentifierToken(current)) identifiers.push(current);
-  else if (current && identifiers.length > 0 && isSurroundingText(current)) {
+  else if (current && identifiers.length > 0 && isBrokenIdentifierAttempt(current)) {
+    identifiers.push(current);
+  } else if (current && identifiers.length > 0 && isSurroundingText(current)) {
     hasSurroundingWords = true;
   }
 

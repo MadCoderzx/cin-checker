@@ -78,6 +78,18 @@ describe("splitInput", () => {
     expect(entries.map((entry) => entry.normalized)).toEqual(["L17110MH197", "AAA-1234"]);
   });
 
+  it("keeps a broken CIN after a valid LLPIN on the same line", () => {
+    const entries = splitInput("AAA-1234 L17110MH197");
+
+    expect(entries.map((entry) => entry.normalized)).toEqual(["AAA-1234", "L17110MH197"]);
+  });
+
+  it("keeps a broken CIN after a valid CIN on the same line", () => {
+    const entries = splitInput("L17110MH1973PLC019786 U72200KA");
+
+    expect(entries.map((entry) => entry.normalized)).toEqual(["L17110MH1973PLC019786", "U72200KA"]);
+  });
+
   it("splits pipe and slash separators", () => {
     const entries = splitInput("AAA-0001|BBB-0002/CCC-0003");
 
