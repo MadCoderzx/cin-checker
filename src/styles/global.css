@@ -1489,7 +1489,12 @@ summary:focus-visible {
   }
 
   .segment-card-top {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    overflow: visible;
     font-size: 12px;
+    text-overflow: clip;
+    white-space: normal;
   }
 
   .segment-value {

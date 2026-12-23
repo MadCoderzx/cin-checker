@@ -49,6 +49,7 @@ export interface InputEntry {
   original: string;
   normalized: string;
   lineNumber: number;
+  extractedFromSurroundingText: boolean;
   isDuplicate: boolean;
   duplicateOfIndex: number | null;
   duplicateOfLineNumber: number | null;

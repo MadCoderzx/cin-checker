@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { classifyIdentifier, parseIdentifier } from "../../src/lib/classify";
+import { splitInput } from "../../src/lib/normalize";
 
 describe("classifyIdentifier", () => {
   it("routes CINs, LLPINs, FCRNs, and unrecognizable inputs", () => {
@@ -14,11 +15,15 @@ describe("classifyIdentifier", () => {
     expect(classifyIdentifier("AAA-12345")).toBe("LLPIN");
     expect(classifyIdentifier("AA-12345")).toBe("LLPIN");
     expect(classifyIdentifier("AA-123456")).toBe("LLPIN");
+    expect(classifyIdentifier("AAA-123")).toBe("LLPIN");
+    expect(classifyIdentifier("AA-1234")).toBe("LLPIN");
+    expect(classifyIdentifier("ABCD-12345")).toBe("LLPIN");
     expect(classifyIdentifier("AAA--123")).toBe("LLPIN");
     expect(classifyIdentifier("AAA--1234")).toBe("LLPIN");
     expect(classifyIdentifier("AAA-ABCD")).toBe("LLPIN");
     expect(classifyIdentifier("A12-1234")).toBe("unknown");
-    expect(classifyIdentifier("AAA-123")).toBe("unknown");
+    expect(classifyIdentifier("AAA-123")).toBe("LLPIN");
+    expect(classifyIdentifier("AA-1234")).toBe("LLPIN");
     expect(classifyIdentifier("A1-23456")).toBe("unknown");
     expect(classifyIdentifier("AB-1A3BC")).toBe("unknown");
     expect(classifyIdentifier("ABC123")).toBe("unknown");
@@ -42,6 +47,41 @@ describe("parseIdentifier", () => {
   it("preserves malformed short identifiers as LLPIN validation attempts", () => {
     expect(parseIdentifier("AAA1234", 2026).errors.map((error) => error.code)).toContain(
       "llpin-missing-hyphen",
+    );
+  });
+
+  it("gives near-miss LLPINs specific letter-count and digit-count errors", () => {
+    const shortRegistration = parseIdentifier("AAA-123", 2026);
+    const shortPrefix = parseIdentifier("AA-1234", 2026);
+
+    expect(shortRegistration.kind).toBe("LLPIN");
+    expect(shortRegistration.errors).toHaveLength(1);
+    expect(shortRegistration.errors[0]?.message).toContain("needs 4 digits");
+    expect(shortPrefix.kind).toBe("LLPIN");
+    expect(shortPrefix.errors).toHaveLength(1);
+    expect(shortPrefix.errors[0]?.message).toContain("needs 3 letters");
+  });
+
+  it("warns when a valid identifier is extracted from surrounding company text", () => {
+    const [entry] = splitInput("Reliance Industries L17110MH1973PLC019786");
+    const result = parseIdentifier(entry!.normalized, 2026, entry!.extractedFromSurroundingText);
+    const [llpinEntry] = splitInput("ABC-2024 Traders Private Limited");
+    const llpinResult = parseIdentifier(
+      llpinEntry!.normalized,
+      2026,
+      llpinEntry!.extractedFromSurroundingText,
+    );
+
+    expect(result.valid).toBe(true);
+    expect(result.warnings).toContainEqual(
+      expect.objectContaining({
+        code: "extracted-from-surrounding-text",
+        message: expect.stringContaining("double-check"),
+      }),
+    );
+    expect(llpinResult.valid).toBe(true);
+    expect(llpinResult.warnings.map((warning) => warning.code)).toContain(
+      "extracted-from-surrounding-text",
     );
   });
 

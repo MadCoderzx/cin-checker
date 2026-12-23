@@ -117,7 +117,7 @@ function App() {
     const currentYear = new Date().getFullYear();
     const checked: CheckedEntry[] = parsedEntries.map((entry) => ({
       input: entry,
-      result: parseIdentifier(entry.normalized, currentYear),
+      result: parseIdentifier(entry.normalized, currentYear, entry.extractedFromSurroundingText),
     }));
     scrollToResultsRef.current = true;
     setEntries(checked);

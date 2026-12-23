@@ -95,6 +95,27 @@ test("keeps 5,000 entries responsive and paginated", async ({ page }, testInfo) 
   await expect(pagination).toContainText("Page 2 of 100");
 });
 
+test("wraps the registration segment label on 320px mobile", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "mobile-320-chromium", "Check the narrow mobile layout.");
+
+  await page.goto("/");
+  await page
+    .getByRole("textbox", { name: "CIN or LLPIN identifiers" })
+    .fill("L17110MH1973PLC019786");
+  await page.getByRole("button", { name: "Check identifiers" }).click();
+  await page.locator(".mobile-results .expand-control").click();
+
+  const registrationLabel = page
+    .locator(".mobile-results .segment-card-top")
+    .filter({ hasText: "Registration number" });
+  await expect(registrationLabel).toBeVisible();
+  const dimensions = await registrationLabel.evaluate((element) => ({
+    clientWidth: element.clientWidth,
+    scrollWidth: element.scrollWidth,
+  }));
+  expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.clientWidth);
+});
+
 test("has no WCAG 2.1 AA or contrast violations in a real browser", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("textbox", { name: "CIN or LLPIN identifiers" }).fill(MIXED_IDENTIFIERS);

@@ -17,9 +17,39 @@ export function parseLlpin(input: string): ParseResult {
   const characters = Array.from(identifier);
   const errors: ValidationIssue[] = [];
   const expectedLength = 8;
+  const nearMissParts = /^([A-Z]{2,4})-(\d{2,5})$/u.exec(identifier);
+  const nearMissHyphenated =
+    nearMissParts !== null && (nearMissParts[1]!.length !== 3 || nearMissParts[2]!.length !== 4);
   const missingHyphenOnly = /^[A-Z]{3}\d{4}$/u.test(identifier);
 
-  if (missingHyphenOnly) {
+  if (nearMissHyphenated && nearMissParts) {
+    const prefix = nearMissParts[1]!;
+    const registrationNumber = nearMissParts[2]!;
+    if (prefix.length !== 3) {
+      errors.push(
+        makeIssue(
+          "llpin-prefix",
+          [1, prefix.length],
+          prefix,
+          "3 letters",
+          `LLPIN code needs 3 letters; found ${prefix.length}.`,
+        ),
+      );
+    }
+    if (registrationNumber.length !== 4) {
+      const start = prefix.length + 2;
+      const end = prefix.length + 1 + registrationNumber.length;
+      errors.push(
+        makeIssue(
+          "llpin-registration-number",
+          [start, end],
+          registrationNumber,
+          "4 digits",
+          `LLPIN registration number needs 4 digits; found ${registrationNumber.length}.`,
+        ),
+      );
+    }
+  } else if (missingHyphenOnly) {
     errors.push(
       makeIssue(
         "llpin-missing-hyphen",
@@ -41,7 +71,7 @@ export function parseLlpin(input: string): ParseResult {
     );
   }
 
-  if (!missingHyphenOnly) {
+  if (!missingHyphenOnly && !nearMissHyphenated) {
     const hyphenPositions = characters.flatMap((character, index) =>
       character === "-" ? [index] : [],
     );
@@ -115,19 +145,20 @@ export function parseLlpin(input: string): ParseResult {
     { name: "Separator", start: 4, end: 4 },
     { name: "Registration number", start: 5, end: 8 },
   ];
-  const segments: Segment[] = missingHyphenOnly
-    ? []
-    : segmentDefinitions.map(({ name, start, end }) => ({
-        name,
-        position: [start, end],
-        value: characters.slice(start - 1, end).join(""),
-        valid: !errors.some((error) => {
-          if (error.position === "length") return false;
-          if (Array.isArray(error.position))
-            return error.position[0] <= end && error.position[1] >= start;
-          return error.position >= start && error.position <= end;
-        }),
-      }));
+  const segments: Segment[] =
+    missingHyphenOnly || nearMissHyphenated
+      ? []
+      : segmentDefinitions.map(({ name, start, end }) => ({
+          name,
+          position: [start, end],
+          value: characters.slice(start - 1, end).join(""),
+          valid: !errors.some((error) => {
+            if (error.position === "length") return false;
+            if (Array.isArray(error.position))
+              return error.position[0] <= end && error.position[1] >= start;
+            return error.position >= start && error.position <= end;
+          }),
+        }));
 
   const valid = errors.length === 0;
   const decoded: DecodedFields = {
@@ -137,11 +168,15 @@ export function parseLlpin(input: string): ParseResult {
     year: "Not in LLPIN",
     companyType: "Not in LLPIN",
     industryCode: null,
-    registrationNumber: missingHyphenOnly
-      ? characters.slice(3).join("")
-      : /^\d{4}$/.test(characters.slice(4, 8).join(""))
-        ? characters.slice(4, 8).join("")
-        : null,
+    registrationNumber: nearMissParts
+      ? /^\d{4}$/u.test(nearMissParts[2]!)
+        ? nearMissParts[2]!
+        : null
+      : missingHyphenOnly
+        ? characters.slice(3).join("")
+        : /^\d{4}$/u.test(characters.slice(4, 8).join(""))
+          ? characters.slice(4, 8).join("")
+          : null,
   };
 
   return {

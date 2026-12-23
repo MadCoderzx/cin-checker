@@ -59,6 +59,50 @@ describe("CIN / LLPIN checker", () => {
     );
   });
 
+  it("keeps a broken CIN prefix as an invalid row before a valid same-line LLPIN", () => {
+    const { container } = render(<App />);
+    enterIdentifiers("L17110MH197 AAA-1234");
+    fireEvent.click(screen.getByRole("button", { name: "Check identifiers" }));
+
+    expect(screen.getByRole("status")).toHaveTextContent("2 entries checked");
+    expect(container.querySelectorAll(".desktop-results tbody > .result-row")).toHaveLength(2);
+    expect(container.querySelector(".desktop-results")).toHaveTextContent("L17110MH197");
+    expect(container.querySelector(".desktop-results")).toHaveTextContent("Invalid");
+  });
+
+  it("shows a non-invalidating warning for valid identifiers extracted from company text", () => {
+    const { container } = render(<App />);
+    enterIdentifiers("Reliance Industries L17110MH1973PLC019786");
+    fireEvent.click(screen.getByRole("button", { name: "Check identifiers" }));
+
+    expect(container.querySelector(".desktop-results")).toHaveTextContent("Valid with warning");
+    expect(container.querySelector(".desktop-results")).toHaveTextContent(
+      "Identifier extracted from surrounding text",
+    );
+  });
+
+  it("keeps a broken CIN prefix as an invalid row before a valid same-line LLPIN", () => {
+    const { container } = render(<App />);
+    enterIdentifiers("L17110MH197 AAA-1234");
+    fireEvent.click(screen.getByRole("button", { name: "Check identifiers" }));
+
+    expect(screen.getByRole("status")).toHaveTextContent("2 entries checked");
+    expect(container.querySelectorAll(".desktop-results tbody > .result-row")).toHaveLength(2);
+    expect(container.querySelector(".desktop-results")).toHaveTextContent("L17110MH197");
+    expect(container.querySelector(".desktop-results")).toHaveTextContent("Invalid");
+  });
+
+  it("shows a non-invalidating warning for valid identifiers extracted from company text", () => {
+    const { container } = render(<App />);
+    enterIdentifiers("Reliance Industries L17110MH1973PLC019786");
+    fireEvent.click(screen.getByRole("button", { name: "Check identifiers" }));
+
+    expect(container.querySelector(".desktop-results")).toHaveTextContent("Valid with warning");
+    expect(container.querySelector(".desktop-results")).toHaveTextContent(
+      "Identifier extracted from surrounding text",
+    );
+  });
+
   it("filters the list and marks results stale after editing the input", () => {
     const { container } = render(<App />);
     enterIdentifiers("L17110MH1973PLC019786\nL17110XX1973PLC019786");

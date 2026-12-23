@@ -1414,3 +1414,148 @@ I think the user is likely looking for more implementation details rather than a
 **Checks passed:** lint, format check, typecheck, build, and 56 unit/component tests. Playwright passed 5 tests; the 5,000-entry mobile run remains intentionally skipped. Desktop overflow, 320px layout, and axe accessibility checks passed.
 
 MCA pages returned 403 during retrieval, so the docs cite the official MCA and India Code sources while noting that current records should be checked for registry decisions. No Git commands were run.
+
+---
+
+## Turn 8
+
+**User:**
+Fix these 5 targeted edge-case and mobile bugs (keep our current colors, fonts, filter pill labels, and desktop layout unchanged):
+
+1. Prevent Silent Dropping of Partial Identifiers (`src/lib/normalize.ts`):
+   - In `splitLineTokens`, when a valid identifier (`fragment`) is extracted after an accumulated `current` buffer (e.g., `L17110MH197 AAA-1234`), do NOT discard `current` if it looks like a broken identifier attempt (such as starting with `L`/`U` + digits, or containing digits/hyphens). Emit `current` as its own entry so it gets flagged as invalid rather than vanishing silently.
+   - Also treat `|` and `/` as entry separators alongside newlines, commas, semicolons, and tabs.
+
+2. Near-Miss LLPIN Error Details (`src/lib/classify.ts` & `parseLlpin.ts`):
+   - Classify near-miss hyphenated codes like `AAA-123` or `AA-1234` (2–4 letters + hyphen + 2–5 digits) as LLPIN attempts rather than `"Not a CIN or LLPIN"`, so they report specific errors (e.g., `"needs 4 digits"` or `"needs 3 letters"`).
+
+3. Warn When an Identifier Is Extracted From a Longer Line (`src/lib/`):
+   - When a valid CIN or LLPIN is extracted from a line that also contains surrounding words (e.g., `ABC-2024 Traders Private Limited` or `Reliance Industries L17110MH1973PLC019786`), attach a non-invalidating warning noting it was extracted from surrounding text so users double-check false positives.
+
+4. Fix Truncated Mobile Segment Label (`src/styles/`):
+   - On 320px mobile screens, `.segment-card-top` currently clips `"Registration number"` to `"Registration nur"`. Allow `.segment-card-top` to wrap cleanly instead of `nowrap` with `ellipsis`.
+
+5. Fix Two Doc Details (`NOTES.md` & `README.md`):
+   - Update `NOTES.md` where it says LLPIN is "7 characters" to `"8 characters (7 alphanumeric characters plus 1 hyphen, e.g., AAA-1234)"`, and ensure the link to `NOTES.md` inside `README.md` points to the exact file path in the repo.
+
+Add unit tests for the new parser cases, run `lint`, `format:check`, `typecheck`, `test`, `build`, and Playwright E2E checks to confirm everything passes. Do not run any git commands.
+
+
+**Assistant:**
+**Evaluating frontend skills**
+
+I need to determine if the frontend skills are relevant to the task, which includes CSS and mobile UI. Since frontend-design skills were already discussed in a prior conversation, I'll follow those instructions without re-invoking them. I plan to inspect the targeted files rather than call the tool again. I can perform a batch analysis directly and view results in parallel without needing agents or git. Next, I'll work on normalizing and parsing various aspects like warnings and styles.**Analyzing environmental changes and identifiers**
+
+I'm thinking about potential environmental changes and needing to check off some items on my list. Additionally, I need to work on the design for the LLPIN near misses. I’m visualizing the shape: it should have 2-4 letters followed by a hyphen and then 2-5 digits, like AAA-123 or AA-1234. Right now, I’m also considering the current state of `isLlpinShaped` and how the hyphen count relates to the identifier position.
+
+**Refining classification approach**
+
+I need to focus on the classification of "hyphenated codes," which should consist of 2-4 letters followed by 2-5 digits. Currently, I’m considering implementing an early return strategy with the `isLlpinShaped` function and using a strict regex to ensure that it correctly handles valid and near-valid classifications. This should improve the accuracy of my classification process. Let’s get that sorted!
+
+**Considering testing requirements**
+
+I’m thinking that maybe we don’t need end-to-end (E2E) tests right now since the user is specifically asking for unit tests. I can focus on adding unit tests for classification and the parser related to warnings. I'll also consider creating tests for the split extraction flag. It might be useful to include a component that displays warning text, so I’ll keep that in mind as I work on the tests.
+
+**Adjusting CSS for layout**
+
+I'm looking at how to configure the CSS for the segment layout. The `.segment-card-top` is currently set to not allow overflow, but I need it to display content better. I think I'll change it to allow visibility and wrapping. There's a specific concern about the "Registration number" label so it doesn't awkwardly wrap across lines. Making adjustments with `min-width: 0` for the child label span might help, allowing it to flex better with content. I'll keep refining this to ensure it looks clean!
+
+**Refining mobile CSS settings**
+
+I’m diving into the CSS for the `.segment-card-top`, particularly for the child `span.segment-position` which currently uses a mono font and specific letter-spacing. I'm considering how wrapping might work with this setup. I want to ensure I keep the desktop layout unchanged while making adjustments for mobile displays, especially regarding label clipping.
+
+To do this, I’ll make changes specifically inside a media query for mobile. I’ll add attributes like `align-items: flex-start` and `flex-wrap: wrap;` to ensure everything looks great on smaller screens. This way, I can preserve the desktop experience!I found the current tokenization and LLPIN validation paths. Before changing the docs, I’m checking why the root `NOTES.md` path isn’t currently resolving, then I’ll make the parser changes and add focused regressions.**Evaluating normalized input**
+
+I'm thinking through how to handle inputs starting with Ldigits. If I come across `AAA`, it seems unlikely that it should be appended to the current string "L17110MH197 AAA." So, I should check the next candidate `AAA-1234`. The check indicates this doesn't break the format, which leads me to normalize the entire string to L17110MH197AAA instead of just keeping L17110MH197. It's interesting how just ensuring the context of the input can lead to a valid outcome!
+
+**Adding component tests**
+
+I want to add a component test that uses an input line with a name and CIN, expecting a status of "Valid with warning," along with some note text. It seems like a good integration approach. The user mentioned unit tests, but I think component tests are also acceptable, so I’ll include those. It’s nice to keep everything thorough, right? Let’s make sure the tests really cover what the user needs!
+
+**Updating README and parsing properties**
+
+I'm looking at the README links, specifically the reference to `[docs/NOTES.md](./docs/NOTES.md)`, and it seems like it's currently using "State list... see NOTES." I think I should update that. Next, I need to patch the type, normalize, and parse things properly. The first step will be to add a property to `InputEntry`. That's a good place to start!**Normalizing patch**
+
+I need to normalize the patch now. I should carefully consider what `splitLineTokens` returns, as it provides objects. I have to define an interface properly and also include `isBrokenIdentifierAttempt` and `isSurroundingText`. It feels like I should normalize the tab recursion as well. So, I guess the plan is to patch the entire function region, ensuring everything integrates smoothly and the new definitions work as intended!**Inspecting patch details**
+
+I'm dealing with a patch that hasn't worked, which is frustrating! I need to note the exact lines from before, particularly looking at the `if(value.includes)` statement, and then return to the `value.split("\t").flatMap` line without making multiple changes. I want to be careful to avoid any modifications that could cause the patch to fail. So, I'll inspect the current range of lines 85-175 for guidance.**Refactoring process**
+
+I'm looking to update and clean up the parsing function called `parseLlpin`. This means I need to think about how to efficiently refactor the existing code to improve its clarity and performance. I want to ensure that my changes make the function more streamlined while still maintaining its intended purpose. There’s a lot to consider when approaching this task, so I’ll need to take it step by step to avoid any errors!
+
+**Modifying detection logic**
+
+I'm considering a minimal modification for a special branch that detects and populates errors. I could integrate a match for the `nearMiss` at the top of the process. This regex entails checking if the identifier follows a specific format but needs validation if the lengths mismatch.
+
+For cases where a `nearMiss` is identified, I might want to prefix custom errors or
+
+**Modifying error detection**
+
+I’m considering a minimal modification to implement a special branch that detects and populates errors. I'll integrate a regex match to catch potential issues near the top of the function. For example, I want to catch cases where the identifier somewhat matches the pattern, like “AAA-1234”, but has mismatches in length. 
+
+I’ll create custom errors for prefixes and registrations when those cases arise. I must ensure normal validations still apply while skipping defaults where necessary. It sounds like a thorough plan!
+
+**Optimizing length checks**
+
+I’m focusing on the length checks, particularly how to handle cases where there’s a `nearMiss` without being fully missing. I need to ensure that if `isNearMiss`, I push a custom error and skip checks for length if either condition is met. Also, I notice a position error in my code; the prefix length should account for the minimum at the start and end. I'll adjust the registration range to fit the prefix calculation properly. This is all about tightening up the logic!**Inspecting syntax**
+
+I need to check the tail for any syntax issues. It’s important to ensure everything is correct before proceeding. Mistakes in syntax can lead to complications, so I want to take my time and carefully inspect it. I’ll focus on identifying any potential errors and making necessary corrections. Getting this right will help keep everything on track, and I want to make sure I’m doing this properly! Let's see what I can find.**Evaluating component tests**
+
+I’m considering adding a component test, even if it seems unnecessary since the App’s metadata is verified with the library path. It's important to test the input from the company text and ensure warnings are displayed when using the parser function. 
+
+I might add a test to check for a warning when specific text is extracted. Additionally, I wonder if the component test is needed, given that we already have split input tests and full UI tests in place. Maybe we can create better targeted tests that check both unit and component aspects.
+
+**Assessing CIN test**
+
+I'm focusing on the CIN being broken for the identifier `"L17110MH197"` because it has a character count of 11, which is more than 8, and it starts with an "L," making it invalid. Meanwhile, I also have the valid identifier `AAA-1234` preserved, which is good. 
+
+I need to ensure the test counts two and locates the row string correctly. It looks like the extraction flag might be false due to the current broken state. I should add a warning test for when `isBrokenIdentifierAttempt` is true, so let's include both tests in App.test.**Updating format and warnings**
+
+I need to focus on expanding the LLPIN format as part of the update. I also want to ensure that the same-line broken candidates with | and / separators are preserved. Additionally, I should extract any warnings that might be relevant. Even though the mobile label wrap wasn’t requested, it’s tied to the documentation update, so I’ll include that too. Let’s make sure everything is accurate and clear!**Evaluating input splitting**
+
+I'm noticing that using `splitInput("a/b")` correctly breaks things into entries a and b, which is a good start. However, it seems that tabs aren't strictly splitting when it comes to identifiers and labels, which might be an issue worth exploring further. It’s important to ensure that the splitting mechanism works smoothly, so I’ll need to keep an eye on how those tabs are processed with different inputs.**Examining Prettier outputs**
+
+I'm noticing that Prettier didn't show the docs/NOTES file, which could be due to the exact file path or its location. The command output omitted the docs/NOTES file, and it might be because the current directory is not including it. It's possible that `.prettierignore` is excluding the docs/ folder. I’ll need to check the full output and run some unit tests for confirmation, along with parallel checks to verify this.**Inspecting documentation paths**
+
+I need to test the exact paths in the documentation and ensure everything is correctly formatted. There’s a preprocess test, including an end-to-end test, later on. I should inspect the `.prettierignore` file and check its lines. It’s also important to verify the NOTES link in the README to make sure everything is accurate. I have to check the `.prettierignore` file's view and the notes line as well.**Evaluating parser warnings**
+
+I need to check the parser warnings with the test I added. There's a potential flaw regarding `ValidationWarning.position: "length"` that seems acceptable. The parse result shows warnings, but since `valid` is true and the status is also "valid," that looks good. I should use the current `kind` variable and check if `result.kind` matches it. It might be good to do a type check. Now, I'll run the checks like linting, formatting, type checking, and testing in parallel.**Refining identification checks**
+
+I’m considering the implications of containing digits or hyphens in names. It seems false positives could arise since names often include hyphens and words. For example, the current buffer "Reliance Industries - Ltd" has a hyphen that might just be punctuation. I could refine my approach by checking if the current input contains a hyphen and any digits. That way, I can ensure I'm identifying accurately without drawing false conclusions!
+
+**Considering character requirements**
+
+It seems there’s a need to evaluate requirements for identifiers, specifically considering cases where there are digits or hyphens. They mention something about starting with certain letters and could also include any numeric or hyphen clues. I’m thinking of implementing a function, `hasIdLikeCharacters`, to accommodate digits or hyphens, especially for compact tokens. If a token looks like a broken identifier, those containing hyphens might be valid candidates, even if they appear to be junk.
+
+**Evaluating identifier patterns**
+
+I’m considering how to identify valid tokens, particularly with hyphens and uppercase letters. For example, if a compact token includes a hyphen and has uppercase letters, it should return true. However, a standalone `-` in cases like "Reliance Industries - " is invalid as it acts as a list marker. I think about requiring hyphens to be close to digits or alphanumeric letters for it to count as valid. Additionally, I’m looking at lengths and specific patterns to finalize this logic.
+
+**Analyzing broken tokens**
+
+I'm thinking about identifying broken tokens, specifically those with 2-4 characters before a hyphen and a letters/digits suffix. In the case of `ABC-X`, the classification process shows it doesn't match as `isLlpinShaped`, since it has a single hyphen and a prefix with enough letters. However, I'm considering that the user might want to preserve this broken identifier. So even if its classification is uncertain, it may still be necessary to handle `ABC-X` carefully in the buffer.
+
+**Inspecting line positions**
+
+I noticed the current position is at 969 for both base and line. Now, I need to check those line positions. Since we already have the root segment `.segment-card-top` with `font-size12`, I’m wondering if the patch context matches the first occurrence. It feels a bit repetitive, but I want to make sure everything aligns correctly as I work through this! Let’s ensure everything is patched up properly.**Evaluating project test results**
+
+It looks like the potential full project test is at 65, while the baseline is at 56. That's quite a difference! I think it might be important to include the LLPIN extracted warning unit for further analysis. I’ll make sure to note that detail because it could be relevant for understanding the results better and making improvements. It's all about keeping track of these metrics to ensure we're heading in the right direction!**Reviewing documentation and tests**
+
+I need to check the README links and test them through a script. It seems like I should also update the `NOTES.md` documentation since a line has 8 characters in it. I should ensure no root `[NOTES.md](./NOTES.md)` links remain in `README.md` after inspecting. I also need to run code linting, followed by unit tests since there’s been a change. The Full checks should be run even if the changes don’t affect other checks, just to be safe.
+
+**Analyzing component test results**
+
+I'm working on a component test that parses the app with the test input `L17110MH197 AAA-1234`. I'm checking if the `splitLineTokens` function identifies a partial and valid token. There’s a potential `hasSurroundingWords` flag to consider, and while `isBroken` is currently false, the status includes both partial and valid tokens without warnings. I need to ensure that the status can indicate "Valid with warning." Also, I’m cautious about potential duplicates from `InputFeedback` when checking roles. Additionally, there’s a mention of how the current system's date seems to be set for 2026 instead of May 2025.**Verifying code changes**
+
+The final code hasn't changed since the last build, except for the test file. The user wants to ensure everything works with Playwright, and since we only added a unit test after the build without altering the source code, I want to double-check everything is passing. I think I should run `npm run build` followed by `npm run test:e2e` to be thorough. It'll only take about 30 seconds, so it’s worth it to confirm everything is still good to go! Let’s run those commands.**Analyzing scanning results**
+
+I'm considering whether there's a flow case that might not be valid while scanning later candidates. It seems there might not be any unrecognized lines dropped, which is interesting. Additionally, I wonder about the potential priority among classes; like the near-miss `AA-1234` that might match `isLlpinShaped`. It could be false or explicit, but analyzing this could give clarity. I need to make sure I'm checking these matches thoroughly!
+
+**Considering formatting options**
+
+I'm wondering if we should format `docs/NOTES.md` using a shell command. It seems like a practical approach, but I'll have to consider what kind of formatting will be effective. I want to ensure that it’s clear and organized, so I might need to review the markdown syntax. I also need to check if there are specific requirements we should follow for consistency across our documents. Let's explore the best way to do this!
+
+**Considering final output details**
+
+I’m thinking about the E2E aspect and whether to skip mentioning the desktop width-specific part and the mobile 5000. It feels fine to omit external citations in the final product. Oh, and I should keep in mind that no Git commands are necessary for the final output, right? So, it’s clear that I can mention the checks without needing those commands.Fixed all five targeted issues. Partial identifier attempts are retained, `|` and `/` split entries, near-miss LLPINs get focused count errors, and valid identifiers extracted from surrounding text receive a non-invalidating warning. The mobile segment label now wraps; the README links to the actual [docs/NOTES.md](/A:/projects/cin-checker/docs/NOTES.md), which now states the 8-character LLPIN format.
+
+**Verification:** lint, format check, typecheck, build, and all 65 unit/component tests passed. Playwright passed 6 tests; 2 were skipped for project-specific runs. No Git commands were run.

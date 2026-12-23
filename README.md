@@ -6,7 +6,7 @@ A client-side checker for reading and validating the structure of Indian Company
 
 ## Features
 
-- Accepts newline-, comma-, semicolon-, tab-, and same-line whitespace-separated entries; extracts identifiers from labels and company-name cells, and strips list markers, wrapping punctuation, and quotes.
+- Accepts newline-, comma-, semicolon-, tab-, pipe-, slash-, and same-line whitespace-separated entries; extracts identifiers from labels and company-name cells, and strips list markers, wrapping punctuation, and quotes.
 - Preserves original input, leading zeroes, source line numbers, and duplicates.
 - Classifies CINs, LLPINs, FCRN-like notices, and unrecognized values.
 - Shows all format errors and non-invalidating warnings, with slot-specific `O`/`0` and `I`/`1` hints but no auto-correction.
@@ -54,7 +54,7 @@ A CIN has 21 characters. The checker does not validate industry codes against NI
 
 Company-type codes: `PLC` Public limited; `PTC` Private limited; `OPC` One Person Company; `GOI` Union government company; `SGC` State government company; `NPL` Not-for-profit (Section 8); `FTC` Subsidiary of a foreign company; `FLC` Financial lease company (public); `GAP` General association, public; `GAT` General association, private; `ULL` Public, unlimited liability; `ULT` Private, unlimited liability.
 
-State/UT codes: `AN AP AR AS BR CH CG CT DD DL DN GA GJ HP HR JH JK KA KL LA LD MH ML MN MP MZ NL OD OR PB PY RJ SK TG TS TN TR UK UR UT UP WB`. Historical aliases map to a shared current display name; see [NOTES.md](./NOTES.md) for source notes.
+State/UT codes: `AN AP AR AS BR CH CG CT DD DL DN GA GJ HP HR JH JK KA KL LA LD MH ML MN MP MZ NL OD OR PB PY RJ SK TG TS TN TR UK UR UT UP WB`. Historical aliases map to a shared current display name; see [docs/NOTES.md](./docs/NOTES.md) for source notes.
 
 ### LLPIN
 
@@ -65,7 +65,7 @@ The expected format is `^[A-Z]{3}-[0-9]{4}$`, for example `AAA-0001`. The identi
 - `L` with `PTC`, `OPC`, or `ULT`, and a CIN registration number of `000000`, are flagged for verification.
 - An `OPC` year before 2013 is flagged as a plausibility warning, informed by the Companies Act, 2013 definition of a One Person Company (Section 2(62)).
 - An input matching `F` followed by five digits (for example `F01234`) gets a notice that it identifies a foreign company and is not a CIN/LLPIN.
-- CIN field and code conventions are interpreted as MCA registry-format data; this tool does not query the current MCA company master data. See [NOTES.md](./NOTES.md) for source references and alias caveats.
+- CIN field and code conventions are interpreted as MCA registry-format data; this tool does not query the current MCA company master data. See [docs/NOTES.md](./docs/NOTES.md) for source references and alias caveats.
 - A format-valid result is not a registry search, legal opinion, proof of incorporation, or confirmation that an identifier is active.
 
 Official references: [MCA Company Master Data](https://www.mca.gov.in/content/mca/global/en/data-and-reports/company-master-data.html) and the [Companies Act, 2013 on India Code](https://www.indiacode.nic.in/handle/123456789/2114?view_type=browse).

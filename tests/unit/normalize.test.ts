@@ -25,6 +25,7 @@ describe("splitInput", () => {
         original: "  valid  ",
         normalized: "VALID",
         lineNumber: 1,
+        extractedFromSurroundingText: false,
         isDuplicate: false,
         duplicateOfIndex: null,
         duplicateOfLineNumber: null,
@@ -33,6 +34,7 @@ describe("splitInput", () => {
         original: "second",
         normalized: "SECOND",
         lineNumber: 1,
+        extractedFromSurroundingText: false,
         isDuplicate: false,
         duplicateOfIndex: null,
         duplicateOfLineNumber: null,
@@ -41,6 +43,7 @@ describe("splitInput", () => {
         original: " third",
         normalized: "THIRD",
         lineNumber: 2,
+        extractedFromSurroundingText: false,
         isDuplicate: false,
         duplicateOfIndex: null,
         duplicateOfLineNumber: null,
@@ -69,6 +72,18 @@ describe("splitInput", () => {
     expect(entries.map((entry) => entry.normalized)).toEqual(["L17110MH1973PLC019786", "AAA-1234"]);
   });
 
+  it("keeps a broken identifier before a later valid identifier", () => {
+    const entries = splitInput("L17110MH197 AAA-1234");
+
+    expect(entries.map((entry) => entry.normalized)).toEqual(["L17110MH197", "AAA-1234"]);
+  });
+
+  it("splits pipe and slash separators", () => {
+    const entries = splitInput("AAA-0001|BBB-0002/CCC-0003");
+
+    expect(entries.map((entry) => entry.normalized)).toEqual(["AAA-0001", "BBB-0002", "CCC-0003"]);
+  });
+
   it("extracts identifiers beside company names and CIN/LLPIN labels", () => {
     const entries = splitInput(
       "Reliance Industries Limited\tL17110MH1973PLC019786\nCIN: L17110MH1973PLC019786.\nLLPIN AAA-1234",
@@ -80,6 +95,18 @@ describe("splitInput", () => {
       "AAA-1234",
     ]);
     expect(entries.map((entry) => entry.lineNumber)).toEqual([1, 2, 3]);
+    expect(entries.map((entry) => entry.extractedFromSurroundingText)).toEqual([
+      true,
+      false,
+      false,
+    ]);
+  });
+
+  it("marks a valid LLPIN extracted from surrounding words", () => {
+    const [entry] = splitInput("ABC-2024 Traders Private Limited");
+
+    expect(entry?.normalized).toBe("ABC-2024");
+    expect(entry?.extractedFromSurroundingText).toBe(true);
   });
 
   it("does not treat a company name with a year as a CIN attempt", () => {

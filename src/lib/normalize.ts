@@ -89,11 +89,40 @@ function isLikelyIdentifierToken(value: string): boolean {
     (length === 21 && /\d/u.test(identifier)) ||
     /^F\d{5}$/.test(identifier) ||
     isLlpinShaped(identifier) ||
+    /^[A-Z]{2,4}-\d{2,5}$/u.test(identifier) ||
     (length >= 18 && /^[LU]\d{5}[A-Z0-9-]*$/u.test(identifier))
   );
 }
 
-function splitLineTokens(value: string): string[] {
+function isBrokenIdentifierAttempt(value: string): boolean {
+  const identifier = normalizeIdentifier(value);
+  if (!identifier || identifier === "-" || isListMarker(value)) return false;
+  if (/^[LU]\d/u.test(identifier)) return true;
+
+  return value
+    .trim()
+    .split(/\s+/u)
+    .some((fragment) => {
+      const compact = normalizeIdentifier(fragment);
+      return (
+        /[A-Z]/u.test(compact) &&
+        /\d/u.test(compact) &&
+        (compact.includes("-") || compact.length >= 6)
+      );
+    });
+}
+
+function isSurroundingText(value: string): boolean {
+  const trimmed = value.trim();
+  return Boolean(trimmed) && !isListMarker(trimmed) && !/^(?:CIN|LLPIN)$/iu.test(trimmed);
+}
+
+interface SplitToken {
+  value: string;
+  extractedFromSurroundingText: boolean;
+}
+
+function splitLineTokens(value: string): SplitToken[] {
   const words = value
     .replace(/\b(CIN|LLPIN)\s*:/giu, "$1 ")
     .trim()
@@ -113,6 +142,7 @@ function splitLineTokens(value: string): string[] {
 
   const identifiers: string[] = [];
   let current = "";
+  let hasSurroundingWords = false;
 
   for (const fragment of fragments) {
     if (!current) {
@@ -121,6 +151,8 @@ function splitLineTokens(value: string): string[] {
       identifiers.push(current);
       current = fragment;
     } else if (isLikelyIdentifierToken(fragment)) {
+      if (isBrokenIdentifierAttempt(current)) identifiers.push(current);
+      else if (isSurroundingText(current)) hasSurroundingWords = true;
       identifiers.push(fragment);
       current = "";
     } else {
@@ -129,25 +161,38 @@ function splitLineTokens(value: string): string[] {
   }
 
   if (current && isLikelyIdentifierToken(current)) identifiers.push(current);
+  else if (current && identifiers.length > 0 && isSurroundingText(current)) {
+    hasSurroundingWords = true;
+  }
+
   if (identifiers.length > 0) {
-    return identifiers.length === 1 &&
+    const values =
+      identifiers.length === 1 &&
       normalizeIdentifier(value) === normalizeIdentifier(identifiers[0]!)
-      ? [value]
-      : identifiers;
+        ? [value]
+        : identifiers;
+    return values.map((token) => ({
+      value: token,
+      extractedFromSurroundingText: hasSurroundingWords,
+    }));
   }
 
   if (value.includes("\t")) {
     return value.split("\t").flatMap((part) => splitLineTokens(part));
   }
 
-  return value ? [value] : [];
+  return value ? [{ value, extractedFromSurroundingText: false }] : [];
 }
 
 export function splitInput(value: string): InputEntry[] {
   const entries: InputEntry[] = [];
   const firstOccurrence = new Map<string, { index: number; lineNumber: number }>();
 
-  const addEntry = (original: string, entryLineNumber: number): void => {
+  const addEntry = (
+    original: string,
+    entryLineNumber: number,
+    extractedFromSurroundingText: boolean,
+  ): void => {
     const normalized = normalizeIdentifier(original);
     if (!normalized) return;
 
@@ -159,6 +204,7 @@ export function splitInput(value: string): InputEntry[] {
       original,
       normalized,
       lineNumber: entryLineNumber,
+      extractedFromSurroundingText,
       isDuplicate: first !== null,
       duplicateOfIndex: first?.index ?? null,
       duplicateOfLineNumber: first?.lineNumber ?? null,
@@ -166,8 +212,10 @@ export function splitInput(value: string): InputEntry[] {
   };
 
   value.split(/\r\n|\r|\n/u).forEach((line, index) => {
-    for (const segment of line.split(/[,;]+/u)) {
-      for (const token of splitLineTokens(segment)) addEntry(token, index + 1);
+    for (const segment of line.split(/[,;|\x2f]+/u)) {
+      for (const token of splitLineTokens(segment)) {
+        addEntry(token.value, index + 1, token.extractedFromSurroundingText);
+      }
     }
   });
   return entries;
