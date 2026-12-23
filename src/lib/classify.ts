@@ -1,0 +1,66 @@
+import { normalizeIdentifier } from "./normalize";
+import { parseCin } from "./parseCin";
+import { parseLlpin } from "./parseLlpin";
+import type { DecodedFields, IdentifierKind, ParseResult, ValidationIssue } from "./types";
+
+const EMPTY_DECODED_FIELDS: DecodedFields = {
+  entityType: null,
+  listingStatus: null,
+  state: null,
+  year: null,
+  companyType: null,
+  industryCode: null,
+  registrationNumber: null,
+};
+
+export function classifyIdentifier(input: string): IdentifierKind {
+  const identifier = normalizeIdentifier(input);
+  const characterCount = Array.from(identifier).length;
+  if (/^F\d{5}$/.test(identifier)) return "FCRN";
+  if (identifier.includes("-")) return "LLPIN";
+  if (!/[A-Z0-9]/.test(identifier)) return "unknown";
+  if (characterCount <= 8) return "LLPIN";
+  return "CIN";
+}
+
+function makeNotice(
+  identifier: string,
+  kind: "FCRN" | "unknown",
+  issue: ValidationIssue,
+): ParseResult {
+  return {
+    identifier,
+    kind,
+    status: "invalid",
+    valid: false,
+    decoded: { ...EMPTY_DECODED_FIELDS },
+    segments: [],
+    errors: [issue],
+    warnings: [],
+  };
+}
+
+export function parseIdentifier(input: string, currentYear: number): ParseResult {
+  const identifier = normalizeIdentifier(input);
+  const kind = classifyIdentifier(identifier);
+
+  if (kind === "CIN") return parseCin(identifier, currentYear);
+  if (kind === "LLPIN") return parseLlpin(identifier);
+  if (kind === "FCRN") {
+    return makeNotice(identifier, kind, {
+      code: "fcrn-not-cin",
+      position: [1, 6],
+      found: identifier,
+      expected: "CIN or LLPIN",
+      message: `${identifier} matches the FCRN format. An FCRN identifies a foreign company; it is not a CIN or LLPIN.`,
+    });
+  }
+
+  return makeNotice(identifier, kind, {
+    code: "not-cin-or-llpin",
+    position: "length",
+    found: identifier,
+    expected: "21-character CIN or 3-letter-4-digit LLPIN",
+    message: "Not a CIN or LLPIN.",
+  });
+}
