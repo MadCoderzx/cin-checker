@@ -26,10 +26,6 @@ export function SummaryBar({ counts, selected, onSelect }: SummaryBarProps) {
   return (
     <nav className="summary-bar" aria-label="Filter results">
       <div className="summary-intro">
-        <span className="section-kicker">
-          <span className="kicker-index">02</span>
-          <span>Review the register</span>
-        </span>
         <span className="summary-total">{counts.all.toLocaleString()} entries checked</span>
       </div>
       <div className="summary-filters">

@@ -1,5 +1,10 @@
 import type { ParseResult } from "./types";
 
+export interface CsvExportEntry {
+  lineNumber: number;
+  result: ParseResult;
+}
+
 function protectSpreadsheetFormula(value: string): string {
   return /^[\s\u0000-\u001F]*[=+\-@]/u.test(value) ? `'${value}` : value;
 }
@@ -9,8 +14,9 @@ function csvCell(value: string | number | null): string {
   return `"${safeValue.replace(/"/gu, '""')}"`;
 }
 
-export function exportResultsCsv(results: readonly ParseResult[]): string {
+export function exportResultsCsv(entries: readonly CsvExportEntry[]): string {
   const headers = [
+    "Line",
     "Identifier",
     "Kind",
     "Status",
@@ -24,11 +30,16 @@ export function exportResultsCsv(results: readonly ParseResult[]): string {
     "Errors",
     "Warnings",
   ];
-  const rows = results.map((result) => [
+  const rows = entries.map(({ lineNumber, result }) => [
+    lineNumber,
     result.identifier,
     result.kind,
     result.status,
-    result.decoded.entityType,
+    result.kind === "LLPIN"
+      ? "LLP"
+      : result.kind === "CIN" || result.kind === "FCRN"
+        ? "Company"
+        : "",
     result.decoded.listingStatus,
     result.decoded.state,
     result.decoded.year,
@@ -39,5 +50,5 @@ export function exportResultsCsv(results: readonly ParseResult[]): string {
     result.warnings.map((warning) => warning.message).join("; "),
   ]);
 
-  return [headers, ...rows].map((row) => row.map(csvCell).join(",")).join("\r\n");
+  return `\uFEFF${[headers, ...rows].map((row) => row.map(csvCell).join(",")).join("\r\n")}`;
 }

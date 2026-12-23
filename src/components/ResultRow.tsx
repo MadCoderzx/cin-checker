@@ -101,7 +101,7 @@ export function ResultRow({ entry, layout }: ResultRowProps) {
   const [expanded, setExpanded] = useState(false);
   const { input, result } = entry;
   const duplicateLabel = input.isDuplicate
-    ? `Duplicate of entry ${Number(input.duplicateOfIndex) + 1}`
+    ? `Duplicate of line ${input.duplicateOfLineNumber}`
     : "";
   const entity =
     result.kind === "CIN"

@@ -33,6 +33,9 @@ describe("parseLlpin", () => {
       "llpin-registration-number",
     ]);
     expect(result.errors[1]?.position).toBe(4);
+    expect(result.errors.find((error) => error.code === "llpin-missing-hyphen")?.message).not.toContain(
+      "I/1",
+    );
   });
 
   it("reports missing fields for an empty direct parser input", () => {
@@ -67,11 +70,14 @@ describe("parseLlpin", () => {
     const result = parseLlpin("A1O-12O4");
 
     expect(result.identifier).toBe("A1O-12O4");
-    expect(result.errors.find((error) => error.code === "llpin-prefix")?.message).toContain("O/0");
+    expect(result.errors.find((error) => error.code === "llpin-prefix")?.message).not.toContain("O/0");
     expect(result.errors.find((error) => error.code === "llpin-prefix")?.message).toContain("I/1");
     expect(
       result.errors.find((error) => error.code === "llpin-registration-number")?.message,
     ).toContain("O/0");
+    expect(
+      result.errors.find((error) => error.code === "llpin-registration-number")?.message,
+    ).not.toContain("I/1");
   });
 
   it("retains I/1 look-alikes instead of correcting them", () => {

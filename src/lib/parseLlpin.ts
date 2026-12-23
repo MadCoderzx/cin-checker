@@ -46,7 +46,7 @@ export function parseLlpin(input: string): ParseResult {
         4,
         characters[3] ?? "missing",
         "Hyphen at position 4",
-        `Position 4 must be a hyphen; one is missing.${formatConfusionHint(characters[3] ?? "")}`,
+        "Position 4 must be a hyphen; one is missing.",
       ),
     );
   }
@@ -87,7 +87,7 @@ export function parseLlpin(input: string): ParseResult {
         [1, 3],
         prefix,
         "3 letters",
-        `Positions 1–3 must be three letters.${formatConfusionHint(prefix)}`,
+        `Positions 1–3 must be three letters.${formatConfusionHint(prefix, "letter")}`,
       ),
     );
   }
@@ -98,7 +98,7 @@ export function parseLlpin(input: string): ParseResult {
         [5, 8],
         registrationNumber,
         "4 digits",
-        `Positions 5–8 must be four digits.${formatConfusionHint(registrationNumber)}`,
+        `Positions 5–8 must be four digits.${formatConfusionHint(registrationNumber, "digit")}`,
       ),
     );
   }

@@ -8,11 +8,15 @@ describe("exportResultsCsv", () => {
     const formula = parseIdentifier("=1+1", 2026);
     formula.identifier = '=1+1,"quoted"\r\nnext';
 
-    const csv = exportResultsCsv([valid, formula]);
+    const csv = exportResultsCsv([
+      { lineNumber: 2, result: valid },
+      { lineNumber: 3, result: formula },
+    ]);
 
-    expect(csv.startsWith('"Identifier","Kind","Status"')).toBe(true);
+    expect(csv.startsWith('\uFEFF"Line","Identifier","Kind","Status"')).toBe(true);
     expect(csv).toContain('"\'=1+1,""quoted""\r\nnext"');
-    expect(csv.split("\r\n")[0]?.split(",")).toHaveLength(12);
+    expect(csv.split("\r\n")[0]?.split(",")).toHaveLength(13);
+    expect(csv).toContain('"2","AAA-1234","LLPIN","valid","LLP"');
   });
 
   it("exports validation errors and warnings as joined, escaped cells", () => {
@@ -20,11 +24,13 @@ describe("exportResultsCsv", () => {
 
     expect(warning.valid).toBe(true);
     expect(warning.warnings).toHaveLength(2);
-    expect(exportResultsCsv([warning])).toContain("Listed status with PTC is unusual");
-    expect(exportResultsCsv([warning])).toContain("registration number is 000000");
-    expect(exportResultsCsv([parseIdentifier("F01234", 2026)])).toContain(
+    expect(exportResultsCsv([{ lineNumber: 8, result: warning }])).toContain("Listed status with PTC is unusual");
+    expect(exportResultsCsv([{ lineNumber: 8, result: warning }])).toContain("registration number is 000000");
+    expect(exportResultsCsv([{ lineNumber: 9, result: parseIdentifier("F01234", 2026) }])).toContain(
       "identifies a foreign company",
     );
+    expect(exportResultsCsv([{ lineNumber: 10, result: parseIdentifier("L17110MH1973PLC019786", 2026) }]))
+      .toContain('"10","L17110MH1973PLC019786","CIN","valid","Company"');
   });
 
   it.each(["=SUM(A1:A2)", "+1+1", "-1+1", "@SUM(A1)", "  =1+1"])(
@@ -32,7 +38,9 @@ describe("exportResultsCsv", () => {
     (identifier) => {
       const result = parseIdentifier(identifier, 2026);
       result.identifier = identifier;
-      expect(exportResultsCsv([result])).toContain(`"'${identifier.replace(/"/g, '""')}"`);
+      expect(exportResultsCsv([{ lineNumber: 1, result }])).toContain(
+        `"'${identifier.replace(/"/g, '""')}"`,
+      );
     },
   );
 });

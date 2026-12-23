@@ -54,7 +54,7 @@ describe("parseCin", () => {
   });
 
   it("reports every fixed-width field error and illegal character", () => {
-    const result = parseCin("X17O10XX18O9ZZZ01I78O", CURRENT_YEAR);
+    const result = parseCin("X17O10XX18I9ZZZ01I78O", CURRENT_YEAR);
     const errorCodes = result.errors.map((error) => error.code);
 
     expect(errorCodes).toContain("listing-code");
@@ -66,6 +66,8 @@ describe("parseCin", () => {
     expect(result.errors.filter((error) => error.code === "illegal-character")).toHaveLength(0);
     expect(result.errors.find((error) => error.code === "industry-code")?.message).toContain("O/0");
     expect(result.errors.find((error) => error.code === "year-format")?.message).toContain("I/1");
+    expect(result.errors.find((error) => error.code === "industry-code")?.message).not.toContain("I/1");
+    expect(result.errors.find((error) => error.code === "year-format")?.message).not.toContain("O/0");
   });
 
   it("reports illegal punctuation without suppressing field errors", () => {
@@ -86,7 +88,7 @@ describe("parseCin", () => {
       (error) => error.code === "company-type",
     );
 
-    expect(listingError?.message).toContain("I/1");
+    expect(listingError?.message).not.toContain("I/1");
     expect(stateError?.message).toContain("I/1");
     expect(companyTypeError?.message).toContain("O/0");
   });
@@ -116,6 +118,12 @@ describe("parseCin", () => {
     const zeroRegistration = parseCin("U17110MH1973PLC000000", CURRENT_YEAR);
     expect(zeroRegistration.valid).toBe(true);
     expect(zeroRegistration.warnings.map((warning) => warning.code)).toContain("zero-registration-number");
+
+    const preActOpc = parseCin("U17110MH2012OPC019786", CURRENT_YEAR);
+    expect(preActOpc.valid).toBe(true);
+    expect(preActOpc.warnings.map((warning) => warning.code)).toContain("opc-before-introduction");
+    expect(preActOpc.warnings.find((warning) => warning.code === "opc-before-introduction")?.message)
+      .toContain("introduced in 2013");
   });
 
   it("recognizes every supplied company type and state code", () => {

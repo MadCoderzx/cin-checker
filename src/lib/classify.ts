@@ -1,4 +1,4 @@
-import { normalizeIdentifier } from "./normalize";
+import { isLlpinShaped, normalizeIdentifier } from "./normalize";
 import { parseCin } from "./parseCin";
 import { parseLlpin } from "./parseLlpin";
 import type { DecodedFields, IdentifierKind, ParseResult, ValidationIssue } from "./types";
@@ -17,10 +17,15 @@ export function classifyIdentifier(input: string): IdentifierKind {
   const identifier = normalizeIdentifier(input);
   const characterCount = Array.from(identifier).length;
   if (/^F\d{5}$/.test(identifier)) return "FCRN";
-  if (identifier.includes("-")) return "LLPIN";
-  if (!/[A-Z0-9]/.test(identifier)) return "unknown";
-  if (characterCount <= 8) return "LLPIN";
-  return "CIN";
+  if (isLlpinShaped(identifier)) return "LLPIN";
+  if (
+    characterCount === 21 ||
+    (characterCount >= 18 && /^[A-Z0-9-]+$/u.test(identifier)) ||
+    (characterCount > 8 && /^[LU]/u.test(identifier))
+  ) {
+    return "CIN";
+  }
+  return "unknown";
 }
 
 function makeNotice(

@@ -89,7 +89,7 @@ export function parseCin(input: string, currentYear: number): ParseResult {
           1,
           listing,
           "L or U",
-          `Position 1 must be L (listed) or U (unlisted), not "${listing}".${formatConfusionHint(listing)}`,
+          `Position 1 must be L (listed) or U (unlisted), not "${listing}".`,
         ),
       );
     } else {
@@ -97,7 +97,7 @@ export function parseCin(input: string, currentYear: number): ParseResult {
     }
 
     if (!/^\d{5}$/.test(industryCode)) {
-      const hint = formatConfusionHint(industryCode);
+      const hint = formatConfusionHint(industryCode, "digit");
       errors.push(
         makeIssue(
           "industry-code",
@@ -118,7 +118,7 @@ export function parseCin(input: string, currentYear: number): ParseResult {
           [7, 8],
           stateCode,
           "Known state/UT code",
-          `Positions 7–8 contain unknown state/UT code "${stateCode}".${formatConfusionHint(stateCode)}`,
+          `Positions 7–8 contain unknown state/UT code "${stateCode}".${formatConfusionHint(stateCode, "letter")}`,
         ),
       );
     } else {
@@ -126,7 +126,7 @@ export function parseCin(input: string, currentYear: number): ParseResult {
     }
 
     if (!/^\d{4}$/.test(yearText)) {
-      const hint = formatConfusionHint(yearText);
+      const hint = formatConfusionHint(yearText, "digit");
       errors.push(
         makeIssue(
           "year-format",
@@ -170,7 +170,7 @@ export function parseCin(input: string, currentYear: number): ParseResult {
           [13, 15],
           companyTypeCode,
           "Known company type code",
-          `Positions 13–15 contain unknown company type "${companyTypeCode}".${formatConfusionHint(companyTypeCode)}`,
+          `Positions 13–15 contain unknown company type "${companyTypeCode}".${formatConfusionHint(companyTypeCode, "letter")}`,
         ),
       );
     } else {
@@ -179,7 +179,7 @@ export function parseCin(input: string, currentYear: number): ParseResult {
     }
 
     if (!/^\d{6}$/.test(registrationNumber)) {
-      const hint = formatConfusionHint(registrationNumber);
+      const hint = formatConfusionHint(registrationNumber, "digit");
       errors.push(
         makeIssue(
           "registration-number",
@@ -211,6 +211,15 @@ export function parseCin(input: string, currentYear: number): ParseResult {
         position: [16, 21],
         found: registrationNumber,
         message: "The registration number is 000000; verify the source identifier.",
+      });
+    }
+
+    if (/^\d{4}$/.test(yearText) && Number(yearText) < 2013 && companyTypeCode === "OPC") {
+      warnings.push({
+        code: "opc-before-introduction",
+        position: [9, 12],
+        found: yearText,
+        message: `OPC is encoded with year ${yearText}, before One Person Companies were introduced in 2013; verify the source identifier.`,
       });
     }
 

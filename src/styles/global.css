@@ -10,6 +10,7 @@ body {
   min-height: 100vh;
   margin: 0;
   overflow-x: hidden;
+  font-size: 16px;
   background:
     radial-gradient(ellipse at 12% 0%, rgb(255 255 255 / 54%), transparent 37rem),
     var(--paper);
@@ -95,12 +96,11 @@ summary:focus-visible {
 .privacy-badge,
 .section-kicker,
 .eyebrow,
-.hero-index,
 .site-footer,
 .format-label,
 .segment-position {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.105em;
   text-transform: uppercase;
 }
@@ -132,29 +132,10 @@ summary:focus-visible {
 .hero {
   position: relative;
   display: grid;
-  grid-template-columns: 122px minmax(0, 1fr) 220px;
-  gap: 31px;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 40px;
   align-items: end;
-  padding: 66px 0 61px;
-}
-
-.hero-index {
-  display: flex;
-  height: 145px;
-  flex-direction: column;
-  justify-content: space-between;
-  padding-bottom: 8px;
-  color: var(--ink-faint);
-  font-size: 9px;
-  line-height: 1.7;
-}
-
-.hero-index strong {
-  color: #c2bdaF;
-  font-family: var(--serif);
-  font-size: 67px;
-  font-weight: 400;
-  letter-spacing: -0.09em;
+  padding: 48px 0 40px;
   line-height: 0.85;
 }
 
@@ -227,7 +208,7 @@ summary:focus-visible {
   align-items: center;
   gap: 10px;
   color: var(--ink-faint);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -256,7 +237,7 @@ summary:focus-visible {
 .input-description {
   margin: 5px 0 0;
   color: var(--ink-soft);
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1.5;
 }
 
@@ -264,13 +245,13 @@ summary:focus-visible {
   flex: 0 0 auto;
   color: var(--ink-faint);
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 
 .input-counter span {
   font-family: inherit;
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -290,7 +271,7 @@ summary:focus-visible {
     #fffefa;
   color: var(--ink);
   font-family: var(--mono);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 32px;
   tab-size: 4;
   transition: border-color 150ms ease, box-shadow 150ms ease;
@@ -318,7 +299,7 @@ summary:focus-visible {
 .input-help {
   margin: 0;
   color: var(--ink-faint);
-  font-size: 11px;
+  font-size: 16px;
   line-height: 1.5;
 }
 
@@ -381,7 +362,7 @@ summary:focus-visible {
   background: transparent;
   color: var(--forest);
   cursor: pointer;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 650;
 }
 
@@ -395,7 +376,7 @@ summary:focus-visible {
   gap: 9px;
   margin-top: 19px;
   color: var(--ink-faint);
-  font-size: 10px;
+  font-size: 16px;
 }
 
 .input-trust-row .local-indicator {
@@ -412,7 +393,7 @@ summary:focus-visible {
   padding: 11px 13px;
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -504,7 +485,7 @@ summary:focus-visible {
   max-width: 520px;
   margin: 7px 0 0;
   color: var(--ink-soft);
-  font-size: 12px;
+  font-size: 16px;
   line-height: 1.6;
 }
 
@@ -528,13 +509,13 @@ summary:focus-visible {
   width: 47px;
   flex: 0 0 auto;
   color: #835a33;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .format-reference code {
   color: var(--ink-soft);
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 14px;
   white-space: nowrap;
 }
 
@@ -573,7 +554,7 @@ summary:focus-visible {
 .results-notice p {
   flex: 1 1 auto;
   margin: 0;
-  font-size: 11px;
+  font-size: 16px;
   line-height: 1.5;
 }
 
@@ -585,7 +566,7 @@ summary:focus-visible {
   place-items: center;
   border-radius: 50%;
   background: #d1e0d4;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -593,7 +574,7 @@ summary:focus-visible {
   flex: 0 0 auto;
   color: #39574a;
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.02em;
 }
 
@@ -625,9 +606,8 @@ summary:focus-visible {
 }
 
 .summary-total {
-  padding-left: 25px;
   color: var(--ink-soft);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .summary-filters {
@@ -650,7 +630,7 @@ summary:focus-visible {
   background: transparent;
   color: var(--ink-soft);
   cursor: pointer;
-  font-size: 10px;
+  font-size: 12px;
   transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
 }
 
@@ -673,7 +653,7 @@ summary:focus-visible {
   border-radius: 99px;
   background: rgb(32 44 39 / 7%);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -687,7 +667,7 @@ summary:focus-visible {
   justify-content: space-between;
   padding: 12px 0 8px;
   color: var(--ink-faint);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .results-count strong {
@@ -698,7 +678,7 @@ summary:focus-visible {
 
 .page-size-note {
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.03em;
 }
 
@@ -721,7 +701,7 @@ summary:focus-visible {
   background: #eeece5;
   color: #56635b;
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.065em;
   text-align: left;
@@ -733,7 +713,7 @@ summary:focus-visible {
   padding: 13px 12px;
   border-bottom: 1px solid #e5e3db;
   color: var(--ink-soft);
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.45;
   vertical-align: top;
 }
@@ -756,7 +736,7 @@ summary:focus-visible {
   max-width: 100%;
   color: var(--ink);
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -770,18 +750,19 @@ summary:focus-visible {
   margin-top: 5px;
   color: var(--ink-faint);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 12px;
   white-space: nowrap;
 }
 
 .duplicate-tag {
   overflow: hidden;
   max-width: 112px;
-  padding: 2px 5px;
+  padding: 3px 5px;
   border: 1px solid #d8c3a6;
   border-radius: 2px;
   background: #f5ecdf;
   color: #835a2d;
+  font-size: 12px;
   text-overflow: ellipsis;
 }
 
@@ -790,7 +771,7 @@ summary:focus-visible {
   align-items: center;
   gap: 6px;
   white-space: nowrap;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 650;
 }
 
@@ -801,7 +782,7 @@ summary:focus-visible {
   flex: 0 0 auto;
   place-items: center;
   border-radius: 50%;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 750;
 }
 
@@ -846,7 +827,7 @@ summary:focus-visible {
   display: flex;
   align-items: flex-start;
   gap: 5px;
-  font-size: 10px;
+  font-size: 14px;
   line-height: 1.4;
 }
 
@@ -876,7 +857,7 @@ summary:focus-visible {
   background: transparent;
   color: var(--forest);
   cursor: pointer;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 650;
   white-space: nowrap;
 }
@@ -929,7 +910,7 @@ summary:focus-visible {
 .segment-breakdown-heading > p {
   margin: 0;
   color: var(--ink-faint);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .segment-grid {
@@ -956,14 +937,14 @@ summary:focus-visible {
   gap: 7px;
   overflow: hidden;
   color: #69776c;
-  font-size: 9px;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .segment-position {
   color: #795329;
-  font-size: 8px;
+  font-size: 12px;
 }
 
 .segment-value {
@@ -992,7 +973,7 @@ summary:focus-visible {
 .no-segments {
   margin: 0;
   color: var(--ink-faint);
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .no-filter-results {
@@ -1001,7 +982,7 @@ summary:focus-visible {
   border: 1px solid var(--rule);
   border-top: 0;
   color: var(--ink-soft);
-  font-size: 12px;
+  font-size: 14px;
   text-align: center;
 }
 
@@ -1024,7 +1005,7 @@ summary:focus-visible {
   background: transparent;
   color: var(--forest);
   cursor: pointer;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .page-button:hover:not(:disabled) {
@@ -1039,7 +1020,7 @@ summary:focus-visible {
 
 .page-indicator {
   color: var(--ink-faint);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .page-indicator strong {
@@ -1055,7 +1036,7 @@ summary:focus-visible {
 .action-feedback {
   margin: 13px 0 0;
   color: var(--forest);
-  font-size: 11px;
+  font-size: 14px;
   text-align: right;
 }
 
@@ -1067,7 +1048,7 @@ summary:focus-visible {
   gap: 15px;
   border-top: 1px solid var(--rule-strong);
   color: var(--ink-faint);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.045em;
 }
 
@@ -1111,7 +1092,7 @@ summary:focus-visible {
   }
 
   .hero {
-    grid-template-columns: 90px minmax(0, 1fr) 185px;
+    grid-template-columns: minmax(0, 1fr) 185px;
     gap: 23px;
   }
 
@@ -1170,37 +1151,18 @@ summary:focus-visible {
 
   .hero {
     grid-template-columns: 1fr;
-    gap: 14px;
-    padding: 41px 0 32px;
-  }
-
-  .hero-index {
-    height: auto;
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 10px;
-    padding: 0;
-  }
-
-  .hero-index strong {
-    font-size: 20px;
-    letter-spacing: -0.04em;
-  }
-
-  .hero-index span:last-child {
-    margin-left: auto;
-    font-size: 8px;
+    gap: 11px;
+    padding: 24px 0 20px;
   }
 
   .hero h1 {
-    font-size: clamp(48px, 12vw, 71px);
+    font-size: clamp(42px, 12vw, 62px);
   }
 
   .hero-deck {
     max-width: 430px;
-    margin-top: 14px;
-    font-size: 14px;
+    margin-top: 10px;
+    font-size: 16px;
   }
 
   .hero-aside {
@@ -1222,12 +1184,12 @@ summary:focus-visible {
 
   .input-description {
     max-width: 300px;
-    font-size: 11px;
+    font-size: 16px;
   }
 
   .input-counter {
     padding-top: 6px;
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .input-counter span {
@@ -1241,7 +1203,7 @@ summary:focus-visible {
       linear-gradient(90deg, transparent 0 31px, rgb(182 129 81 / 22%) 31px 32px, transparent 32px),
       repeating-linear-gradient(transparent 0 31px, rgb(92 111 99 / 10%) 31px 32px),
       #fffefa;
-    font-size: 12px;
+    font-size: 16px;
   }
 
   .input-bottom-row {
@@ -1251,7 +1213,7 @@ summary:focus-visible {
   }
 
   .input-help {
-    font-size: 10px;
+    font-size: 16px;
   }
 
   .input-actions {
@@ -1269,7 +1231,7 @@ summary:focus-visible {
   .input-actions .button {
     min-height: 40px;
     padding-inline: 9px;
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .input-actions .button-primary {
@@ -1282,7 +1244,7 @@ summary:focus-visible {
 
   .input-trust-row {
     align-items: flex-start;
-    font-size: 9px;
+    font-size: 16px;
     line-height: 1.5;
   }
 
@@ -1311,7 +1273,7 @@ summary:focus-visible {
   }
 
   .format-reference code {
-    font-size: 9px;
+    font-size: 14px;
   }
 
   .results-section {
@@ -1336,7 +1298,7 @@ summary:focus-visible {
     flex: 1 1 0;
     min-height: 38px;
     padding-inline: 9px;
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .results-notice {
@@ -1348,7 +1310,7 @@ summary:focus-visible {
 
   .results-notice p {
     flex-basis: calc(100% - 30px);
-    font-size: 10px;
+    font-size: 16px;
   }
 
   .kind-counts {
@@ -1365,17 +1327,19 @@ summary:focus-visible {
     width: 100%;
     margin-right: 0;
     padding-bottom: 5px;
+    flex-wrap: wrap;
+    overflow: visible;
   }
 
   .filter-pill {
     min-height: 31px;
     padding-inline: 9px;
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .results-count {
     padding-top: 10px;
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .desktop-results {
@@ -1412,12 +1376,12 @@ summary:focus-visible {
   }
 
   .result-card .result-identifier {
-    font-size: 12px;
+    font-size: 14px;
   }
 
   .result-card .status-mark {
     flex: 0 0 auto;
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .result-fields--mobile {
@@ -1438,7 +1402,7 @@ summary:focus-visible {
     margin-bottom: 3px;
     color: var(--ink-faint);
     font-family: var(--mono);
-    font-size: 8px;
+    font-size: 12px;
     letter-spacing: 0.06em;
     text-transform: uppercase;
   }
@@ -1447,7 +1411,7 @@ summary:focus-visible {
     overflow-wrap: anywhere;
     margin: 0;
     color: var(--ink);
-    font-size: 10px;
+    font-size: 14px;
     line-height: 1.4;
   }
 
@@ -1456,7 +1420,7 @@ summary:focus-visible {
   }
 
   .result-card .issue-item {
-    font-size: 10px;
+    font-size: 14px;
   }
 
   .result-card-footer {
@@ -1477,7 +1441,7 @@ summary:focus-visible {
   }
 
   .segment-breakdown-heading > p {
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .segment-grid {
@@ -1490,11 +1454,11 @@ summary:focus-visible {
   }
 
   .segment-card-top {
-    font-size: 8px;
+    font-size: 12px;
   }
 
   .segment-value {
-    font-size: 12px;
+    font-size: 14px;
   }
 
   .pagination {
@@ -1504,7 +1468,7 @@ summary:focus-visible {
   }
 
   .page-button {
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .site-footer {
@@ -1513,17 +1477,13 @@ summary:focus-visible {
     justify-content: center;
     gap: 5px;
     padding: 13px 0;
-    font-size: 8px;
+    font-size: 12px;
   }
 }
 
 @media (max-width: 360px) {
   .site-frame {
     width: calc(100% - 28px);
-  }
-
-  .hero-index span:last-child {
-    letter-spacing: 0.04em;
   }
 
   .input-panel {
@@ -1544,7 +1504,7 @@ summary:focus-visible {
 
   .result-card .status-mark {
     gap: 4px;
-    font-size: 8px;
+    font-size: 12px;
   }
 }
 

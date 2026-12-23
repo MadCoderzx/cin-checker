@@ -62,7 +62,17 @@ describe("CIN / LLPIN checker", () => {
 
     fireEvent.click(screen.getByRole("button", { name: /Duplicates/ }));
     expect(container.querySelectorAll(".desktop-results tbody > .result-row")).toHaveLength(1);
-    expect(container.querySelector(".desktop-results")).toHaveTextContent("Duplicate of entry 4");
+    expect(container.querySelector(".desktop-results")).toHaveTextContent("Duplicate of line 4");
+  });
+
+  it("labels duplicates with the original source line instead of the entry index", () => {
+    const { container } = render(<App />);
+    enterIdentifiers("AAA-0001,BBB-0001\nBBB-0001");
+    fireEvent.click(screen.getByRole("button", { name: "Check identifiers" }));
+    fireEvent.click(screen.getByRole("button", { name: /Duplicates/ }));
+
+    expect(container.querySelector(".desktop-results")).toHaveTextContent("Duplicate of line 1");
+    expect(container.querySelector(".desktop-results")).not.toHaveTextContent("Duplicate of entry 2");
   });
 
   it("paginates large lists instead of rendering all 5,000 entries", () => {

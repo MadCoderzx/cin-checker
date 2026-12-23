@@ -6,8 +6,12 @@ describe("classifyIdentifier", () => {
     expect(classifyIdentifier("L17110MH1973PLC019786")).toBe("CIN");
     expect(classifyIdentifier("AAA-1234")).toBe("LLPIN");
     expect(classifyIdentifier("AAA1234")).toBe("LLPIN");
-    expect(classifyIdentifier("---")).toBe("LLPIN");
+    expect(classifyIdentifier("AAA--123")).toBe("LLPIN");
+    expect(classifyIdentifier("AAA-ABCD")).toBe("LLPIN");
+    expect(classifyIdentifier("ABC123")).toBe("unknown");
+    expect(classifyIdentifier("---")).toBe("unknown");
     expect(classifyIdentifier("F01234")).toBe("FCRN");
+    expect(classifyIdentifier("hello")).toBe("unknown");
     expect(classifyIdentifier("!!!")).toBe("unknown");
   });
 });
@@ -30,5 +34,6 @@ describe("parseIdentifier", () => {
 
   it("provides a clear result for unrecognizable symbols", () => {
     expect(parseIdentifier("!!!", 2026).errors[0]?.message).toBe("Not a CIN or LLPIN.");
+    expect(parseIdentifier("hello", 2026).errors[0]?.message).toBe("Not a CIN or LLPIN.");
   });
 });

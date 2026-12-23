@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import { parseIdentifier } from "./lib/classify";
 import { exportResultsCsv } from "./lib/export";
 import { splitInput } from "./lib/normalize";
-import type { ParseResult } from "./lib/types";
 import { EmptyState } from "./components/EmptyState";
 import { InputPanel } from "./components/InputPanel";
 import { ResultsList } from "./components/ResultsList";
@@ -151,8 +150,11 @@ function App() {
   }
 
   function downloadCsv(): void {
-    const results: ParseResult[] = checkedEntries.map((entry) => entry.result);
-    const blob = new Blob([exportResultsCsv(results)], { type: "text/csv;charset=utf-8" });
+    const exportEntries = checkedEntries.map(({ input: source, result }) => ({
+      lineNumber: source.lineNumber,
+      result,
+    }));
+    const blob = new Blob([exportResultsCsv(exportEntries)], { type: "text/csv;charset=utf-8" });
     const objectUrl = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = objectUrl;
@@ -195,11 +197,6 @@ function App() {
 
       <main id="top" className="page-content">
         <section className="hero">
-          <div className="hero-index" aria-hidden="true">
-            <span>FIELD NOTE</span>
-            <strong>01</strong>
-            <span>INDIA · MCA FORMAT</span>
-          </div>
           <div className="hero-copy">
             <p className="eyebrow"><span /> IDENTIFIER READER</p>
             <h1>Know what the<br className="desktop-break" /> number says.</h1>

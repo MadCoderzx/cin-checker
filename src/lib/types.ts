@@ -51,4 +51,5 @@ export interface InputEntry {
   lineNumber: number;
   isDuplicate: boolean;
   duplicateOfIndex: number | null;
+  duplicateOfLineNumber: number | null;
 }

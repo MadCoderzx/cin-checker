@@ -17,6 +17,7 @@ describe("splitInput", () => {
         lineNumber: 1,
         isDuplicate: false,
         duplicateOfIndex: null,
+        duplicateOfLineNumber: null,
       },
       {
         original: "second",
@@ -24,6 +25,7 @@ describe("splitInput", () => {
         lineNumber: 1,
         isDuplicate: false,
         duplicateOfIndex: null,
+        duplicateOfLineNumber: null,
       },
       {
         original: " third",
@@ -31,6 +33,7 @@ describe("splitInput", () => {
         lineNumber: 2,
         isDuplicate: false,
         duplicateOfIndex: null,
+        duplicateOfLineNumber: null,
       },
     ]);
   });
@@ -41,6 +44,34 @@ describe("splitInput", () => {
     expect(entries).toHaveLength(3);
     expect(entries.map((entry) => entry.isDuplicate)).toEqual([false, true, true]);
     expect(entries.map((entry) => entry.duplicateOfIndex)).toEqual([null, 0, 0]);
+    expect(entries.map((entry) => entry.duplicateOfLineNumber)).toEqual([null, 1, 1]);
+  });
+
+  it("strips list markers and matching quotes before parsing", () => {
+    const entries = splitInput(
+      `1. "L17110MH1973PLC019786"\n- 'AAA-0001'`,
+    );
+
+    expect(entries.map((entry) => entry.normalized)).toEqual([
+      "L17110MH1973PLC019786",
+      "AAA-0001",
+    ]);
+  });
+
+  it("splits same-line identifiers while preserving spaced CIN segments", () => {
+    const entries = splitInput("L 17110 MH 1973 PLC 019786 AAA-1234");
+
+    expect(entries.map((entry) => entry.normalized)).toEqual([
+      "L17110MH1973PLC019786",
+      "AAA-1234",
+    ]);
+  });
+
+  it("keeps duplicate references tied to the original source line", () => {
+    const entries = splitInput("AAA-0001,BBB-0001\nBBB-0001");
+
+    expect(entries[2]?.duplicateOfIndex).toBe(1);
+    expect(entries[2]?.duplicateOfLineNumber).toBe(1);
   });
 
   it("handles CR-only line endings", () => {
