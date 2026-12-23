@@ -17,8 +17,19 @@ export function parseLlpin(input: string): ParseResult {
   const characters = Array.from(identifier);
   const errors: ValidationIssue[] = [];
   const expectedLength = 8;
+  const missingHyphenOnly = /^[A-Z]{3}\d{4}$/u.test(identifier);
 
-  if (characters.length !== expectedLength) {
+  if (missingHyphenOnly) {
+    errors.push(
+      makeIssue(
+        "llpin-missing-hyphen",
+        4,
+        characters[3]!,
+        "Hyphen at position 4",
+        `Missing hyphen: expected format ${characters.slice(0, 3).join("")}-${characters.slice(3).join("")}`,
+      ),
+    );
+  } else if (characters.length !== expectedLength) {
     errors.push(
       makeIssue(
         "llpin-length",
@@ -30,71 +41,73 @@ export function parseLlpin(input: string): ParseResult {
     );
   }
 
-  const hyphenPositions = characters.flatMap((character, index) =>
-    character === "-" ? [index] : [],
-  );
-  if (!hyphenPositions.includes(3)) {
-    errors.push(
-      makeIssue(
-        "llpin-missing-hyphen",
-        4,
-        characters[3] ?? "missing",
-        "Hyphen at position 4",
-        "Position 4 must be a hyphen; one is missing.",
-      ),
+  if (!missingHyphenOnly) {
+    const hyphenPositions = characters.flatMap((character, index) =>
+      character === "-" ? [index] : [],
     );
-  }
-  for (const hyphenPosition of hyphenPositions) {
-    if (hyphenPosition !== 3) {
+    if (!hyphenPositions.includes(3)) {
       errors.push(
         makeIssue(
-          "llpin-misplaced-hyphen",
-          hyphenPosition + 1,
-          "-",
+          "llpin-missing-hyphen",
+          4,
+          characters[3] ?? "missing",
           "Hyphen at position 4",
-          `The hyphen must be at position 4, not position ${hyphenPosition + 1}.`,
+          "Position 4 must be a hyphen; one is missing.",
         ),
       );
     }
-  }
+    for (const hyphenPosition of hyphenPositions) {
+      if (hyphenPosition !== 3) {
+        errors.push(
+          makeIssue(
+            "llpin-misplaced-hyphen",
+            hyphenPosition + 1,
+            "-",
+            "Hyphen at position 4",
+            `The hyphen must be at position 4, not position ${hyphenPosition + 1}.`,
+          ),
+        );
+      }
+    }
 
-  characters.forEach((character, index) => {
-    if (!/^[A-Z0-9-]$/.test(character)) {
+    characters.forEach((character, index) => {
+      if (!/^[A-Z0-9-]$/.test(character)) {
+        errors.push(
+          makeIssue(
+            "illegal-character",
+            index + 1,
+            character,
+            "ASCII letter, digit, or hyphen",
+            `Position ${index + 1} contains an illegal character.`,
+          ),
+        );
+      }
+    });
+
+    const prefix = characters.slice(0, 3).join("");
+    const registrationNumber = characters.slice(4, 8).join("");
+    if (!/^[A-Z]{3}$/.test(prefix)) {
       errors.push(
         makeIssue(
-          "illegal-character",
-          index + 1,
-          character,
-          "ASCII letter, digit, or hyphen",
-          `Position ${index + 1} contains an illegal character.`,
+          "llpin-prefix",
+          [1, 3],
+          prefix,
+          "3 letters",
+          `Positions 1–3 must be three letters.${formatConfusionHint(prefix, "letter")}`,
         ),
       );
     }
-  });
-
-  const prefix = characters.slice(0, 3).join("");
-  const registrationNumber = characters.slice(4, 8).join("");
-  if (!/^[A-Z]{3}$/.test(prefix)) {
-    errors.push(
-      makeIssue(
-        "llpin-prefix",
-        [1, 3],
-        prefix,
-        "3 letters",
-        `Positions 1–3 must be three letters.${formatConfusionHint(prefix, "letter")}`,
-      ),
-    );
-  }
-  if (!/^\d{4}$/.test(registrationNumber)) {
-    errors.push(
-      makeIssue(
-        "llpin-registration-number",
-        [5, 8],
-        registrationNumber,
-        "4 digits",
-        `Positions 5–8 must be four digits.${formatConfusionHint(registrationNumber, "digit")}`,
-      ),
-    );
+    if (!/^\d{4}$/.test(registrationNumber)) {
+      errors.push(
+        makeIssue(
+          "llpin-registration-number",
+          [5, 8],
+          registrationNumber,
+          "4 digits",
+          `Positions 5–8 must be four digits.${formatConfusionHint(registrationNumber, "digit")}`,
+        ),
+      );
+    }
   }
 
   const segmentDefinitions: Array<{ name: string; start: number; end: number }> = [
@@ -102,27 +115,33 @@ export function parseLlpin(input: string): ParseResult {
     { name: "Separator", start: 4, end: 4 },
     { name: "Registration number", start: 5, end: 8 },
   ];
-  const segments: Segment[] = segmentDefinitions.map(({ name, start, end }) => ({
-    name,
-    position: [start, end],
-    value: characters.slice(start - 1, end).join(""),
-    valid: !errors.some((error) => {
-      if (error.position === "length") return false;
-      if (Array.isArray(error.position))
-        return error.position[0] <= end && error.position[1] >= start;
-      return error.position >= start && error.position <= end;
-    }),
-  }));
+  const segments: Segment[] = missingHyphenOnly
+    ? []
+    : segmentDefinitions.map(({ name, start, end }) => ({
+        name,
+        position: [start, end],
+        value: characters.slice(start - 1, end).join(""),
+        valid: !errors.some((error) => {
+          if (error.position === "length") return false;
+          if (Array.isArray(error.position))
+            return error.position[0] <= end && error.position[1] >= start;
+          return error.position >= start && error.position <= end;
+        }),
+      }));
 
   const valid = errors.length === 0;
   const decoded: DecodedFields = {
     entityType: "LLP",
     listingStatus: "Not applicable",
-    state: "Not encoded in LLPIN",
-    year: "Not encoded in LLPIN",
-    companyType: "Not encoded in LLPIN",
+    state: "Not in LLPIN",
+    year: "Not in LLPIN",
+    companyType: "Not in LLPIN",
     industryCode: null,
-    registrationNumber: /^\d{4}$/.test(registrationNumber) ? registrationNumber : null,
+    registrationNumber: missingHyphenOnly
+      ? characters.slice(3).join("")
+      : /^\d{4}$/.test(characters.slice(4, 8).join(""))
+        ? characters.slice(4, 8).join("")
+        : null,
   };
 
   return {

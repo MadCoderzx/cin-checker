@@ -37,6 +37,28 @@ describe("CIN / LLPIN checker", () => {
     expect(desktop.getAllByRole("region", { name: /positions/ })).toHaveLength(6);
   });
 
+  it("shows the concise format and privacy note only beneath input and above results", () => {
+    render(<App />);
+    enterIdentifiers("AAA-0001");
+    fireEvent.click(screen.getByRole("button", { name: "Check identifiers" }));
+
+    expect(screen.getAllByText(/Format validation only — nothing is uploaded\./)).toHaveLength(2);
+  });
+
+  it("extracts CIN and LLPIN values from spreadsheet names and labels", () => {
+    const { container } = render(<App />);
+    enterIdentifiers(
+      "Reliance Industries Limited\tL17110MH1973PLC019786\nCIN: L17110MH1973PLC019786\nLLPIN AAA-1234",
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Check identifiers" }));
+
+    expect(screen.getByRole("status")).toHaveTextContent("3 entries checked");
+    expect(container.querySelectorAll(".desktop-results tbody > .result-row")).toHaveLength(3);
+    expect(container.querySelector(".desktop-results")).not.toHaveTextContent(
+      "Reliance Industries",
+    );
+  });
+
   it("filters the list and marks results stale after editing the input", () => {
     const { container } = render(<App />);
     enterIdentifiers("L17110MH1973PLC019786\nL17110XX1973PLC019786");

@@ -6,12 +6,11 @@ export function EmptyState() {
         <i />
       </div>
       <div className="empty-copy">
-        <p className="section-kicker">Format, not a registry search</p>
+        <p className="section-kicker">A guide to the identifier</p>
         <h2 id="empty-heading">A clear read on every character.</h2>
         <p>
-          Check the structure of a Company Identification Number or Limited Liability Partnership
-          Identification Number. This tool validates format only; it cannot confirm that an entity
-          exists.
+          Read the structure of a Company Identification Number or Limited Liability Partnership
+          Identification Number, one field at a time.
         </p>
       </div>
       <div className="format-reference" aria-label="Identifier format examples">

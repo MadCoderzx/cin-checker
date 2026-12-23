@@ -11,6 +11,11 @@ describe("normalizeIdentifier", () => {
     expect(normalizeIdentifier("1.L17110MH1973PLC019786")).toBe("L17110MH1973PLC019786");
     expect(splitInput("1.L17110MH1973PLC019786")[0]?.normalized).toBe("L17110MH1973PLC019786");
   });
+
+  it("strips wrapping parentheses and brackets plus trailing periods", () => {
+    expect(normalizeIdentifier("(L17110MH1973PLC019786).")).toBe("L17110MH1973PLC019786");
+    expect(normalizeIdentifier("[AAA-0001].")).toBe("AAA-0001");
+  });
 });
 
 describe("splitInput", () => {
@@ -62,6 +67,25 @@ describe("splitInput", () => {
     const entries = splitInput("L 17110 MH 1973 PLC 019786 AAA-1234");
 
     expect(entries.map((entry) => entry.normalized)).toEqual(["L17110MH1973PLC019786", "AAA-1234"]);
+  });
+
+  it("extracts identifiers beside company names and CIN/LLPIN labels", () => {
+    const entries = splitInput(
+      "Reliance Industries Limited\tL17110MH1973PLC019786\nCIN: L17110MH1973PLC019786.\nLLPIN AAA-1234",
+    );
+
+    expect(entries.map((entry) => entry.normalized)).toEqual([
+      "L17110MH1973PLC019786",
+      "L17110MH1973PLC019786",
+      "AAA-1234",
+    ]);
+    expect(entries.map((entry) => entry.lineNumber)).toEqual([1, 2, 3]);
+  });
+
+  it("does not treat a company name with a year as a CIN attempt", () => {
+    const entries = splitInput("Limited 2023 Holdings\tL17110MH1973PLC019786");
+
+    expect(entries.map((entry) => entry.normalized)).toEqual(["L17110MH1973PLC019786"]);
   });
 
   it("splits malformed CIN-length candidates from following identifiers", () => {

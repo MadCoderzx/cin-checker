@@ -27,6 +27,25 @@ function typeLabel(result: ParseResult): string {
   return "—";
 }
 
+function mobileSummary(result: ParseResult): string {
+  if (result.kind === "CIN") {
+    const details = [
+      result.decoded.listingStatus,
+      result.decoded.companyType,
+      result.decoded.state,
+      result.decoded.year?.toString(),
+    ].filter((value): value is string => Boolean(value));
+    return details.join(" · ") || "Company identifier";
+  }
+  if (result.kind === "LLPIN") {
+    return result.decoded.registrationNumber
+      ? `LLP · Registration ${result.decoded.registrationNumber}`
+      : "LLP";
+  }
+  if (result.kind === "FCRN") return "Foreign company registration";
+  return "Unrecognised identifier";
+}
+
 function statusText(result: ParseResult): string {
   if (!result.valid) return "Invalid";
   return result.warnings.length > 0 ? "Valid with warning" : "Valid";
@@ -123,6 +142,7 @@ export function ResultRow({ entry, layout }: ResultRowProps) {
           </div>
           <StatusMark result={result} />
         </div>
+        <p className="result-summary">{mobileSummary(result)}</p>
         <dl className="result-fields result-fields--mobile">
           {cells.map(([label, value]) => (
             <div className="result-field" key={label}>
@@ -159,14 +179,14 @@ export function ResultRow({ entry, layout }: ResultRowProps) {
         <td>{result.decoded.listingStatus ?? "—"}</td>
         <td>{result.decoded.state ?? "—"}</td>
         <td>{result.decoded.year?.toString() ?? "—"}</td>
-        <td>{typeLabel(result)}</td>
+        <td className="type-cell">{typeLabel(result)}</td>
         <td className="review-cell">
           <IssueMessages errors={result.errors} warnings={result.warnings} />
           {result.errors.length === 0 && result.warnings.length === 0 && (
             <span className="quiet-dash">—</span>
           )}
         </td>
-        <td>
+        <td className="breakdown-cell">
           <ExpandControl expanded={expanded} onToggle={() => setExpanded(!expanded)} />
         </td>
       </tr>

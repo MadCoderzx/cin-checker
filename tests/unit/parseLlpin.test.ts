@@ -9,9 +9,9 @@ describe("parseLlpin", () => {
     expect(result.decoded).toEqual({
       entityType: "LLP",
       listingStatus: "Not applicable",
-      state: "Not encoded in LLPIN",
-      year: "Not encoded in LLPIN",
-      companyType: "Not encoded in LLPIN",
+      state: "Not in LLPIN",
+      year: "Not in LLPIN",
+      companyType: "Not in LLPIN",
       industryCode: null,
       registrationNumber: "1234",
     });
@@ -24,18 +24,17 @@ describe("parseLlpin", () => {
     expect(typeof registrationNumber).toBe("string");
   });
 
-  it("reports missing hyphens and bad length", () => {
+  it("reports a single clear error when the only defect is a missing hyphen", () => {
     const result = parseLlpin("AAA1234");
 
-    expect(result.errors.map((error) => error.code)).toEqual([
-      "llpin-length",
-      "llpin-missing-hyphen",
-      "llpin-registration-number",
-    ]);
-    expect(result.errors[1]?.position).toBe(4);
-    expect(
-      result.errors.find((error) => error.code === "llpin-missing-hyphen")?.message,
-    ).not.toContain("I/1");
+    expect(result.errors).toHaveLength(1);
+    expect(result.errors[0]).toMatchObject({
+      code: "llpin-missing-hyphen",
+      position: 4,
+      message: "Missing hyphen: expected format AAA-1234",
+    });
+    expect(result.decoded.registrationNumber).toBe("1234");
+    expect(result.segments).toEqual([]);
   });
 
   it("reports missing fields for an empty direct parser input", () => {

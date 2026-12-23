@@ -12,7 +12,13 @@ function stripInputDecorations(value: string): string {
     const last = cleaned[cleaned.length - 1];
     if (cleaned.length >= 2 && (first === '"' || first === "'") && last === first) {
       cleaned = cleaned.slice(1, -1).trim();
+    } else if (
+      cleaned.length >= 2 &&
+      ((first === "(" && last === ")") || (first === "[" && last === "]"))
+    ) {
+      cleaned = cleaned.slice(1, -1).trim();
     }
+    cleaned = cleaned.replace(/\.+$/u, "").trim();
     cleaned = cleaned.replace(LIST_PREFIX, "").trim();
   }
 
@@ -80,15 +86,19 @@ function isLikelyIdentifierToken(value: string): boolean {
   const identifier = normalizeIdentifier(value);
   const length = Array.from(identifier).length;
   return (
-    length === 21 ||
+    (length === 21 && /\d/u.test(identifier)) ||
     /^F\d{5}$/.test(identifier) ||
     isLlpinShaped(identifier) ||
-    (length >= 18 && /^[A-Z0-9-]+$/u.test(identifier))
+    (length >= 18 && /^[LU]\d{5}[A-Z0-9-]*$/u.test(identifier))
   );
 }
 
 function splitLineTokens(value: string): string[] {
-  const words = value.trim().split(/\s+/u).filter(Boolean);
+  const words = value
+    .replace(/\b(CIN|LLPIN)\s*:/giu, "$1 ")
+    .trim()
+    .split(/\s+/u)
+    .filter(Boolean);
   const fragments: string[] = [];
 
   for (let index = 0; index < words.length; index += 1) {
@@ -101,34 +111,41 @@ function splitLineTokens(value: string): string[] {
     }
   }
 
-  const tokens: string[] = [];
+  const identifiers: string[] = [];
   let current = "";
 
   for (const fragment of fragments) {
     if (!current) {
       current = fragment;
-    } else if (isLikelyIdentifierToken(current) || isLikelyIdentifierToken(fragment)) {
-      tokens.push(current);
+    } else if (isLikelyIdentifierToken(current)) {
+      identifiers.push(current);
       current = fragment;
+    } else if (isLikelyIdentifierToken(fragment)) {
+      identifiers.push(fragment);
+      current = "";
     } else {
       current += ` ${fragment}`;
     }
   }
 
-  if (current) tokens.push(current);
-  return tokens.length === 1 ? [value] : tokens;
-}
+  if (current && isLikelyIdentifierToken(current)) identifiers.push(current);
+  if (identifiers.length > 0) {
+    return identifiers.length === 1 &&
+      normalizeIdentifier(value) === normalizeIdentifier(identifiers[0]!)
+      ? [value]
+      : identifiers;
+  }
 
-function countLineBreaks(value: string): number {
-  return value.match(/\r\n|\r|\n/gu)?.length ?? 0;
+  if (value.includes("\t")) {
+    return value.split("\t").flatMap((part) => splitLineTokens(part));
+  }
+
+  return value ? [value] : [];
 }
 
 export function splitInput(value: string): InputEntry[] {
   const entries: InputEntry[] = [];
   const firstOccurrence = new Map<string, { index: number; lineNumber: number }>();
-  const separators = /[\r\n,;\t]+/gu;
-  let cursor = 0;
-  let lineNumber = 1;
 
   const addEntry = (original: string, entryLineNumber: number): void => {
     const normalized = normalizeIdentifier(original);
@@ -148,15 +165,10 @@ export function splitInput(value: string): InputEntry[] {
     });
   };
 
-  for (const match of value.matchAll(separators)) {
-    const separatorIndex = match.index;
-    const separator = match[0];
-    const segment = value.slice(cursor, separatorIndex);
-    for (const token of splitLineTokens(segment)) addEntry(token, lineNumber);
-    lineNumber += countLineBreaks(separator);
-    cursor = separatorIndex + separator.length;
-  }
-
-  for (const token of splitLineTokens(value.slice(cursor))) addEntry(token, lineNumber);
+  value.split(/\r\n|\r|\n/u).forEach((line, index) => {
+    for (const segment of line.split(/[,;]+/u)) {
+      for (const token of splitLineTokens(segment)) addEntry(token, index + 1);
+    }
+  });
   return entries;
 }

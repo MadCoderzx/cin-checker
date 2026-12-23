@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { parseIdentifier } from "./lib/classify";
 import { exportResultsCsv } from "./lib/export";
 import { splitInput } from "./lib/normalize";
@@ -76,6 +76,8 @@ function App() {
   const [filter, setFilter] = useState<SummaryFilter>("all");
   const [feedback, setFeedback] = useState<InputFeedback | null>(null);
   const [actionFeedback, setActionFeedback] = useState("");
+  const resultsRef = useRef<HTMLElement | null>(null);
+  const scrollToResultsRef = useRef(false);
   const isStale = entries !== null && checkedInput !== input;
 
   const checkedEntries = useMemo(() => entries ?? [], [entries]);
@@ -84,6 +86,19 @@ function App() {
     () => checkedEntries.filter((entry) => isIncludedByFilter(entry, filter)),
     [checkedEntries, filter],
   );
+
+  useEffect(() => {
+    if (!scrollToResultsRef.current) return;
+    scrollToResultsRef.current = false;
+    const results = resultsRef.current;
+    if (!results || typeof results.scrollIntoView !== "function") return;
+
+    const prefersReducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    results.scrollIntoView({
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+      block: "start",
+    });
+  }, [entries]);
 
   function runCheck(source: string): void {
     const parsedEntries = splitInput(source);
@@ -104,13 +119,14 @@ function App() {
       input: entry,
       result: parseIdentifier(entry.normalized, currentYear),
     }));
+    scrollToResultsRef.current = true;
     setEntries(checked);
     setCheckedInput(source);
     setFilter("all");
     setPage(1);
     setFeedback({
       tone: "success",
-      message: `${checked.length.toLocaleString()} ${checked.length === 1 ? "entry" : "entries"} checked. Validity confirms format only, not MCA registration.`,
+      message: `${checked.length.toLocaleString()} ${checked.length === 1 ? "entry" : "entries"} checked.`,
     });
     setActionFeedback("");
   }
@@ -122,6 +138,7 @@ function App() {
   }
 
   function clearAll(): void {
+    scrollToResultsRef.current = false;
     setInput("");
     setCheckedInput(null);
     setEntries(null);
@@ -193,19 +210,17 @@ function App() {
       <header className="site-header">
         <a className="brand-lockup" href="#top">
           <span className="brand-mark" aria-hidden="true">
-            <span>F</span>
-            <span>S</span>
+            <svg viewBox="0 0 32 32" focusable="false">
+              <rect x="1" y="1" width="13" height="13" rx="2" fill="#6D28D9" />
+              <rect x="18" y="1" width="13" height="13" rx="2" fill="#8B5CF6" />
+              <rect x="1" y="18" width="13" height="13" rx="2" fill="#8B5CF6" />
+              <rect x="18" y="18" width="13" height="13" rx="2" fill="#6D28D9" />
+            </svg>
           </span>
-          <span className="brand-name">
-            filesure<span>.</span>
-          </span>
+          <span className="brand-name">FILESURE</span>
         </a>
         <div className="header-meta">
-          <span className="header-product">CIN / LLPIN CHECKER</span>
-          <span className="privacy-badge">
-            <span className="local-indicator" aria-hidden="true" />
-            LOCAL ONLY
-          </span>
+          <span className="header-product">Free Tools · CIN / LLPIN Checker</span>
         </div>
       </header>
 
@@ -225,10 +240,7 @@ function App() {
           </div>
           <div className="hero-aside">
             <span className="aside-rule" aria-hidden="true" />
-            <p>
-              A valid format is not proof of registration. No MCA lookup, upload, or network request
-              is made.
-            </p>
+            <p>A valid format is not proof of registration. No MCA lookup, upload, or network request is made.</p>
           </div>
         </section>
 
@@ -244,7 +256,7 @@ function App() {
         {entries === null ? (
           <EmptyState />
         ) : (
-          <section className="results-section" aria-labelledby="results-heading">
+          <section className="results-section" aria-labelledby="results-heading" ref={resultsRef}>
             <div className="results-title-row">
               <div>
                 <p className="section-kicker">
@@ -270,7 +282,7 @@ function App() {
               <p>
                 {isStale
                   ? "Input edited since this check. Results below are out of date."
-                  : "Format checked only. Company or LLP existence is not verified against MCA records."}
+                  : "Format validation only — nothing is uploaded."}
               </p>
               {recognizedKinds && (
                 <span className="kind-counts">
@@ -300,7 +312,7 @@ function App() {
         <span>
           FILESURE <i>·</i> IDENTIFIER READER
         </span>
-        <span>Built for careful work. Not an MCA record search.</span>
+        <span>Built for careful work, one identifier at a time.</span>
       </footer>
     </div>
   );

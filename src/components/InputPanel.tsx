@@ -69,7 +69,9 @@ export function InputPanel({
         </div>
         <div className="input-trust-row">
           <span className="local-indicator" aria-hidden="true" />
-          <span>Your entries stay in this browser. Nothing is uploaded or looked up.</span>
+          <span>
+            Your entries stay in this browser. Format validation only — nothing is uploaded.
+          </span>
         </div>
         {feedback && (
           <p

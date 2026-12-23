@@ -1,32 +1,33 @@
 :root {
   font-family: "Aptos", "Segoe UI", sans-serif;
-  color: #202c27;
-  background: #f3f1eb;
+  color: #0f172a;
+  background: #f8fafc;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  --paper: #f3f1eb;
-  --paper-light: #fbfaf7;
-  --paper-deep: #eae7de;
-  --ink: #202c27;
-  --ink-soft: #58645e;
-  --ink-faint: #5c685f;
-  --forest: #244b3f;
-  --forest-deep: #17382f;
-  --forest-wash: #e2ebe5;
-  --rule: #d8d7cf;
-  --rule-strong: #c7c8bd;
+  --paper: #f8fafc;
+  --paper-light: #ffffff;
+  --paper-deep: #f1f5f9;
+  --ink: #0f172a;
+  --ink-soft: #334155;
+  --ink-faint: #475569;
+  --brand: #6d28d9;
+  --brand-deep: #5b21b6;
+  --brand-accent: #8b5cf6;
+  --brand-wash: #f3e8ff;
+  --rule: #e2e8f0;
+  --rule-strong: #cbd5e1;
   --amber: #a15e22;
   --amber-wash: #f6ead6;
   --red: #a74135;
   --red-wash: #f5e5e1;
-  --white: #fffefa;
+  --white: #ffffff;
   --serif: "Iowan Old Style", "Baskerville", "Palatino Linotype", Georgia, serif;
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --content-width: 1240px;
   --radius-sm: 4px;
   --radius-md: 8px;
-  --shadow-card: 0 18px 45px rgb(32 44 39 / 5%), 0 2px 7px rgb(32 44 39 / 3%);
+  --shadow-card: 0 18px 45px rgb(15 23 42 / 5%), 0 2px 7px rgb(15 23 42 / 3%);
 }

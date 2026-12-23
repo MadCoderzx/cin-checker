@@ -1,20 +1,22 @@
 # Verification notes
 
+## Official reference basis
+
+- The Ministry of Corporate Affairs (MCA) provides the official [Company Master Data](https://www.mca.gov.in/content/mca/global/en/data-and-reports/company-master-data.html) service. CIN parsing follows the registry's 21-character field convention: listing code, industry code, state/UT code, incorporation year, company classification, and registration number.
+- MCA registry conventions are used for LLPIN structure and company/state code recognition. Historical aliases are accepted so older records can still be read; an alias match is not a claim that the code is current for new registrations.
+- The [Companies Act, 2013 on India Code](https://www.indiacode.nic.in/handle/123456789/2114?view_type=browse), Section 2(62), defines a One Person Company as a company with only one person as a member. The checker treats an `OPC` code paired with a year before 2013 as a historical plausibility warning, not as a statutory invalidation.
+
+The checker is an offline format reader, not an MCA lookup. Industry codes are checked for five-digit shape only; they are not checked against NIC tables. Company/state code recognition and historical aliases should be compared with current MCA records when making registry decisions. Display labels describe the parsed format and are not legal classifications of a company.
+
 ## Implemented format rules
 
-The checker validates the following formats:
+- **CIN:** exactly 21 characters: listing letter (`L` or `U`), five-digit industry code, two-character state/UT code, four-digit year (1850 through the injected current year), three-character company type, and six-digit registration number.
+- **LLPIN:** `^[A-Z]{3}-[0-9]{4}$`. LLPINs identify an LLP; state, year, listing status, and company type are not encoded and are never inferred.
+- **FCRN notice:** `^F[0-9]{5}$` is reported as a Foreign Company Registration Number notice, not as a CIN or LLPIN.
+- **Warnings:** `L` with `PTC`, `OPC`, or `ULT`; a `000000` CIN registration number; and an `OPC` year before 2013. Warnings do not invalidate an otherwise well-formed identifier.
+- Leading zeroes are retained in identifiers and decoded registration values. Look-alike hints are limited to faulty character slots and never correct input.
 
-- **CIN:** exactly 21 characters: listing letter (`L` or `U`), five-digit industry code, two-character state/UT code, four-digit incorporation year (1850 through the injected current year), three-character company type, and six-digit registration number.
-- **LLPIN:** `^[A-Z]{3}-[0-9]{4}$`. LLPINs identify an LLP; state, year, listing, and company type are not encoded and are never inferred.
-- **FCRN notice:** `^F[0-9]{5}$` is reported as a Foreign Company Registration Number notice, not a CIN or LLPIN.
-- **Warnings:** `L` with `PTC`, `OPC`, or `ULT`; a `000000` CIN registration number; and an `OPC` year before 2013. Warnings do not invalidate an otherwise valid format.
-- Leading zeroes are retained in identifiers and decoded registration values. Look-alike hints are slot-specific and never correct input.
-
-The CIN field layout and code lists follow the values supplied for this task and covered by unit fixtures. Industry codes are checked for five-digit shape only; they are not checked against NIC tables. “Valid” confirms format only and is not evidence of MCA registration or existence.
-
-## Code-list source caveats
-
-The state/UT and company-type code lists are implementation inputs from the task specification, not independently certified against a current MCA publication in this repository. Historical and successor aliases are mapped to one current display name:
+Historical and successor state-code aliases currently map to one display name:
 
 - `CG` / `CT` → Chhattisgarh
 - `DD` / `DN` → Dadra and Nagar Haveli and Daman and Diu
@@ -22,23 +24,18 @@ The state/UT and company-type code lists are implementation inputs from the task
 - `TG` / `TS` → Telangana
 - `UK` / `UR` / `UT` → Uttarakhand
 
-These labels and aliases should be rechecked against primary MCA material before being treated as legal or registry guidance. The checker intentionally does not infer registration dates or entity facts from a code beyond the implemented format rules.
-
-## OPC date caveat
-
-One Person Companies were introduced under the Companies Act, 2013. An `OPC` CIN carrying a year before 2013 receives a verification warning; the identifier is not auto-corrected or rejected solely on that basis. The warning is a historical plausibility check, not an MCA lookup.
+Secondary references can simplify or omit legacy codes. These aliases are retained for format reading; use current MCA master data to confirm any specific entity or current registration.
 
 ## Audit findings corrected
 
-The implementation and UX audits found and fixed these concrete issues:
+- Axe contrast findings were fixed by correcting foreground/background color tokens, including faint text. The contrast rule was not disabled.
+- Desktop results-table sizing was polished so the Type value and rightmost breakdown action fit cleanly while retaining the existing table/card layouts.
+- Input tokenization now handles list numbers and bullets, matching quotes, parentheses/brackets, trailing periods, same-line whitespace-separated identifiers, Excel tabs, company-name cells, and `CIN:` / `LLPIN` labels without emitting surrounding words as junk rows.
+- Short arbitrary words are not classified as LLPIN attempts; long digitless company-name text is unrecognised. The CSV entity label for unrecognised input is `Unrecognised`.
+- An LLPIN with only its position-four hyphen missing, such as `AAA1234`, receives one focused missing-hyphen error instead of cascading length and digit errors.
+- Look-alike hints identify only the actual faulty `O`/`0` or `I`/`1` character in the relevant slot. No input is auto-corrected.
+- An `OPC` CIN year before 2013 receives a non-invalidating warning.
+- CSV output includes a UTF-8 BOM and original `Line` column, maps the Entity column to `Company` or `LLP`, and references duplicate source lines rather than array indexes.
+- Mobile typography is readable at 320 px, including a hidden character-only counter, inline browser-local status, stacked actions, wrapping filter pills, and a compact result summary. Desktop Type width and the breakdown action were also checked for horizontal overflow.
 
-- Axe contrast findings were corrected by darkening the affected foreground color token(s), including the faint-text palette, and rerunning the scan. The contrast rule was not disabled.
-- Desktop results-table column sizing was polished so status, identifier, and review details remain readable without sacrificing the narrow-screen card layout.
-- Input normalization now strips list numbers/bullets and matching surrounding quotes, and separates same-line whitespace-delimited identifiers while keeping whitespace-grouped CIN segments together. Arbitrary short words are not routed as LLPIN attempts.
-- Numbered-list prefixes are removed even when the identifier immediately follows the period (for example, `1.L17110MH1973PLC019786`). Long tokens with no digits are reported as unrecognised rather than malformed CINs, and CSV labels their Entity as `Unrecognised`.
-- Look-alike hints now depend on the expected character slot and the actual faulty character. A missing LLPIN hyphen does not generate an unrelated `I/1` suggestion; no input is auto-corrected.
-- An `OPC` CIN year before 2013 now produces a warning.
-- CSV output now has a UTF-8 BOM and source `Line` number, maps the Entity column to `Company` or `LLP`, and uses original source lines for duplicate references.
-- Mobile type sizes were raised for readability and iOS focus behavior; at 320 px the Check and Clear buttons stack with Check first, the hero top padding is tighter, and summary filters wrap.
-
-These behaviors are covered by unit/component tests and browser-level Playwright checks, including an axe-core contrast/accessibility scan.
+Unit, component, Playwright, and axe-core checks cover these behaviors. A format-valid result confirms shape only; it does not prove registration, existence, current status, or legal standing.

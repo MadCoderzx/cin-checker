@@ -18,6 +18,13 @@ test("checks a mixed list, filters duplicates, and exports the original register
   await page.getByRole("button", { name: "Check identifiers" }).click();
 
   await expect(page.getByRole("status")).toContainText("5 entries checked");
+  await expect(page.locator(".results-section")).toBeInViewport();
+  await expect(page.locator(".header-product")).toContainText("Free Tools · CIN / LLPIN Checker");
+  if (testInfo.project.name === "mobile-320-chromium") {
+    await expect(page.locator(".result-card .result-summary").first()).toContainText(
+      "Listed · Public limited · Maharashtra · 1973",
+    );
+  }
   await page.getByRole("button", { name: /Duplicates/ }).click();
   await expect(page.getByRole("button", { name: /Duplicates/ })).toHaveAttribute(
     "aria-pressed",
@@ -33,6 +40,7 @@ test("checks a mixed list, filters duplicates, and exports the original register
     );
     expect(hasHorizontalOverflow).toBe(false);
     await expect(page.getByRole("button", { name: /Duplicates/ })).toBeInViewport();
+    await expect(page.locator(".input-counter")).toBeHidden();
     const checkButton = page.getByRole("button", { name: "Check identifiers" });
     const clearButton = page.getByRole("button", { name: "Clear" });
     await expect(checkButton).toHaveCSS("white-space", "nowrap");
@@ -41,6 +49,15 @@ test("checks a mixed list, filters duplicates, and exports the original register
     if (!checkBounds || !clearBounds) throw new Error("The mobile action buttons are not visible.");
     expect(checkBounds.y + checkBounds.height).toBeLessThan(clearBounds.y);
     await expect(page.locator(".hero")).toHaveCSS("padding-top", "20px");
+  } else {
+    const table = page.locator(".desktop-results:visible .table-scroll");
+    const tableHasHorizontalOverflow = await table.evaluate(
+      (element) => element.scrollWidth > element.clientWidth,
+    );
+    expect(tableHasHorizontalOverflow).toBe(false);
+    await expect(
+      page.locator(".desktop-results:visible .breakdown-cell .expand-control"),
+    ).toBeVisible();
   }
 
   const downloadPromise = page.waitForEvent("download");
