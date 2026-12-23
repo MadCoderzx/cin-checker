@@ -17,6 +17,13 @@ describe("parseLlpin", () => {
     });
   });
 
+  it("preserves leading zeroes in the LLPIN registration number as a string", () => {
+    const registrationNumber = parseLlpin("AAA-0001").decoded.registrationNumber;
+
+    expect(registrationNumber).toBe("0001");
+    expect(typeof registrationNumber).toBe("string");
+  });
+
   it("reports missing hyphens and bad length", () => {
     const result = parseLlpin("AAA1234");
 
@@ -65,5 +72,14 @@ describe("parseLlpin", () => {
     expect(
       result.errors.find((error) => error.code === "llpin-registration-number")?.message,
     ).toContain("O/0");
+  });
+
+  it("retains I/1 look-alikes instead of correcting them", () => {
+    const result = parseLlpin("AAA-1I34");
+
+    expect(result.identifier).toBe("AAA-1I34");
+    expect(result.errors.find((error) => error.code === "llpin-registration-number")?.message).toContain(
+      "I/1",
+    );
   });
 });

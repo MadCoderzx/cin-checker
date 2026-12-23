@@ -22,6 +22,22 @@ describe("parseCin", () => {
     expect(result.segments).toHaveLength(6);
   });
 
+  it("preserves leading zeroes in registration numbers as a string", () => {
+    const registrationNumber = parseCin("U17110MH1973PLC000123", CURRENT_YEAR).decoded
+      .registrationNumber;
+
+    expect(registrationNumber).toBe("000123");
+    expect(typeof registrationNumber).toBe("string");
+  });
+
+  it("suggests look-alike checks without changing the identifier", () => {
+    const identifier = "L17110MH19O3PLC019786";
+    const result = parseCin(identifier, CURRENT_YEAR);
+
+    expect(result.identifier).toBe(identifier);
+    expect(result.errors.find((error) => error.code === "year-format")?.message).toContain("O/0");
+  });
+
   it("reports wrong length and does not decode shifted segments", () => {
     const result = parseCin("L17110MH1973PLC01978", CURRENT_YEAR);
 

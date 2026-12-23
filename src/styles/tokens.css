@@ -1,0 +1,32 @@
+:root {
+  font-family: "Aptos", "Segoe UI", sans-serif;
+  color: #202c27;
+  background: #f3f1eb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --paper: #f3f1eb;
+  --paper-light: #fbfaf7;
+  --paper-deep: #eae7de;
+  --ink: #202c27;
+  --ink-soft: #58645e;
+  --ink-faint: #5c685f;
+  --forest: #244b3f;
+  --forest-deep: #17382f;
+  --forest-wash: #e2ebe5;
+  --rule: #d8d7cf;
+  --rule-strong: #c7c8bd;
+  --amber: #a15e22;
+  --amber-wash: #f6ead6;
+  --red: #a74135;
+  --red-wash: #f5e5e1;
+  --white: #fffefa;
+  --serif: "Iowan Old Style", "Baskerville", "Palatino Linotype", Georgia, serif;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --content-width: 1240px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --shadow-card: 0 18px 45px rgb(32 44 39 / 5%), 0 2px 7px rgb(32 44 39 / 3%);
+}
