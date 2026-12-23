@@ -8,6 +8,7 @@ describe("classifyIdentifier", () => {
     expect(classifyIdentifier("123456789012345678")).toBe("CIN");
     expect(classifyIdentifier("L123456789")).toBe("CIN");
     expect(classifyIdentifier("ABCDEFGHI")).toBe("unknown");
+    expect(classifyIdentifier("Reliance Industries")).toBe("unknown");
     expect(classifyIdentifier("AAA-1234")).toBe("LLPIN");
     expect(classifyIdentifier("AAA1234")).toBe("LLPIN");
     expect(classifyIdentifier("AAA-12345")).toBe("LLPIN");
@@ -47,5 +48,6 @@ describe("parseIdentifier", () => {
   it("provides a clear result for unrecognizable symbols", () => {
     expect(parseIdentifier("!!!", 2026).errors[0]?.message).toBe("Not a CIN or LLPIN.");
     expect(parseIdentifier("hello", 2026).errors[0]?.message).toBe("Not a CIN or LLPIN.");
+    expect(parseIdentifier("Reliance Industries", 2026).kind).toBe("unknown");
   });
 });

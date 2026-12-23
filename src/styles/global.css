@@ -1158,7 +1158,7 @@ summary:focus-visible {
   .hero {
     grid-template-columns: 1fr;
     gap: 11px;
-    padding: 24px 0 20px;
+    padding: 20px 0 18px;
   }
 
   .hero h1 {
@@ -1223,12 +1223,12 @@ summary:focus-visible {
 
   .input-actions {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 7px;
   }
 
   .text-button {
-    grid-column: 1 / -1;
+    grid-column: 1;
     justify-content: flex-start;
     padding: 4px 0;
   }
@@ -1237,6 +1237,7 @@ summary:focus-visible {
     min-height: 40px;
     padding-inline: 9px;
     font-size: 12px;
+    white-space: nowrap;
   }
 
   .input-actions .button-primary {
@@ -1244,7 +1245,7 @@ summary:focus-visible {
   }
 
   .input-actions .button-secondary {
-    grid-column: 2;
+    grid-column: 1;
   }
 
   .input-trust-row {

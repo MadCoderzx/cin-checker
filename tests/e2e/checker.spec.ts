@@ -33,6 +33,14 @@ test("checks a mixed list, filters duplicates, and exports the original register
     );
     expect(hasHorizontalOverflow).toBe(false);
     await expect(page.getByRole("button", { name: /Duplicates/ })).toBeInViewport();
+    const checkButton = page.getByRole("button", { name: "Check identifiers" });
+    const clearButton = page.getByRole("button", { name: "Clear" });
+    await expect(checkButton).toHaveCSS("white-space", "nowrap");
+    const checkBounds = await checkButton.boundingBox();
+    const clearBounds = await clearButton.boundingBox();
+    if (!checkBounds || !clearBounds) throw new Error("The mobile action buttons are not visible.");
+    expect(checkBounds.y + checkBounds.height).toBeLessThan(clearBounds.y);
+    await expect(page.locator(".hero")).toHaveCSS("padding-top", "20px");
   }
 
   const downloadPromise = page.waitForEvent("download");

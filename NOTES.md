@@ -35,9 +35,10 @@ The implementation and UX audits found and fixed these concrete issues:
 - Axe contrast findings were corrected by darkening the affected foreground color token(s), including the faint-text palette, and rerunning the scan. The contrast rule was not disabled.
 - Desktop results-table column sizing was polished so status, identifier, and review details remain readable without sacrificing the narrow-screen card layout.
 - Input normalization now strips list numbers/bullets and matching surrounding quotes, and separates same-line whitespace-delimited identifiers while keeping whitespace-grouped CIN segments together. Arbitrary short words are not routed as LLPIN attempts.
+- Numbered-list prefixes are removed even when the identifier immediately follows the period (for example, `1.L17110MH1973PLC019786`). Long tokens with no digits are reported as unrecognised rather than malformed CINs, and CSV labels their Entity as `Unrecognised`.
 - Look-alike hints now depend on the expected character slot and the actual faulty character. A missing LLPIN hyphen does not generate an unrelated `I/1` suggestion; no input is auto-corrected.
 - An `OPC` CIN year before 2013 now produces a warning.
 - CSV output now has a UTF-8 BOM and source `Line` number, maps the Entity column to `Company` or `LLP`, and uses original source lines for duplicate references.
-- Mobile type sizes were raised for readability and iOS focus behavior; the hero was compacted and summary filters wrap at 320–400 px.
+- Mobile type sizes were raised for readability and iOS focus behavior; at 320 px the Check and Clear buttons stack with Check first, the hero top padding is tighter, and summary filters wrap.
 
 These behaviors are covered by unit/component tests and browser-level Playwright checks, including an axe-core contrast/accessibility scan.

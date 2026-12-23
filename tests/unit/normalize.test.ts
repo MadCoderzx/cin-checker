@@ -6,6 +6,11 @@ describe("normalizeIdentifier", () => {
     expect(normalizeIdentifier("  aaa\u200B \u2011 1234\t")).toBe("AAA-1234");
     expect(normalizeIdentifier("x\uFEFFy\u200Dz")).toBe("XYZ");
   });
+
+  it("strips a numbered-list prefix when there is no space after the dot", () => {
+    expect(normalizeIdentifier("1.L17110MH1973PLC019786")).toBe("L17110MH1973PLC019786");
+    expect(splitInput("1.L17110MH1973PLC019786")[0]?.normalized).toBe("L17110MH1973PLC019786");
+  });
 });
 
 describe("splitInput", () => {

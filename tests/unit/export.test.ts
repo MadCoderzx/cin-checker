@@ -40,6 +40,15 @@ describe("exportResultsCsv", () => {
     ).toContain('"10","L17110MH1973PLC019786","CIN","valid","Company"');
   });
 
+  it("marks long digitless tokens as unrecognised entities", () => {
+    const result = parseIdentifier("Reliance Industries", 2026);
+
+    expect(result.kind).toBe("unknown");
+    expect(exportResultsCsv([{ lineNumber: 11, result }])).toContain(
+      '"11","RELIANCEINDUSTRIES","unknown","invalid","Unrecognised"',
+    );
+  });
+
   it.each(["=SUM(A1:A2)", "+1+1", "-1+1", "@SUM(A1)", "  =1+1"])(
     "protects formula-leading cell %s",
     (identifier) => {

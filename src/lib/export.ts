@@ -44,7 +44,7 @@ export function exportResultsCsv(entries: readonly CsvExportEntry[]): string {
       ? "LLP"
       : result.kind === "CIN" || result.kind === "FCRN"
         ? "Company"
-        : "",
+        : "Unrecognised",
     result.decoded.listingStatus,
     result.decoded.state,
     result.decoded.year,

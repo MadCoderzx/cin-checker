@@ -18,6 +18,7 @@ export function classifyIdentifier(input: string): IdentifierKind {
   const characterCount = Array.from(identifier).length;
   if (/^F\d{5}$/.test(identifier)) return "FCRN";
   if (isLlpinShaped(identifier)) return "LLPIN";
+  if (characterCount >= 18 && !/\d/u.test(identifier)) return "unknown";
   if (
     characterCount === 21 ||
     (characterCount >= 18 && /^[A-Z0-9-]+$/u.test(identifier)) ||

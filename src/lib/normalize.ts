@@ -2,7 +2,7 @@ import type { InputEntry } from "./types";
 
 const ZERO_WIDTH_CHARACTERS = /[\u180E\u200B-\u200D\u2060\uFEFF]/gu;
 const UNICODE_DASHES = /[\u2010-\u2015\u2212\uFE58\uFE63\uFF0D]/gu;
-const LIST_PREFIX = /^(?:\d+[.)]|[-*•])\s+/u;
+const LIST_PREFIX = /^(?:\d+[.)]\s*|[-*•]\s+)/u;
 
 function stripInputDecorations(value: string): string {
   let cleaned = value.replace(ZERO_WIDTH_CHARACTERS, "").replace(UNICODE_DASHES, "-").trim();
