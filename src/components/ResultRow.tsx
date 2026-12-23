@@ -75,20 +75,9 @@ function IssueMessages({
   );
 }
 
-function ExpandControl({
-  expanded,
-  onToggle,
-}: {
-  expanded: boolean;
-  onToggle: () => void;
-}) {
+function ExpandControl({ expanded, onToggle }: { expanded: boolean; onToggle: () => void }) {
   return (
-    <button
-      className="expand-control"
-      type="button"
-      aria-expanded={expanded}
-      onClick={onToggle}
-    >
+    <button className="expand-control" type="button" aria-expanded={expanded} onClick={onToggle}>
       <span>{expanded ? "Hide breakdown" : "View breakdown"}</span>
       <span className={`expand-chevron${expanded ? " is-expanded" : ""}`} aria-hidden="true">
         ↓

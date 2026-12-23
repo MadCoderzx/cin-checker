@@ -24,13 +24,20 @@ describe("exportResultsCsv", () => {
 
     expect(warning.valid).toBe(true);
     expect(warning.warnings).toHaveLength(2);
-    expect(exportResultsCsv([{ lineNumber: 8, result: warning }])).toContain("Listed status with PTC is unusual");
-    expect(exportResultsCsv([{ lineNumber: 8, result: warning }])).toContain("registration number is 000000");
-    expect(exportResultsCsv([{ lineNumber: 9, result: parseIdentifier("F01234", 2026) }])).toContain(
-      "identifies a foreign company",
+    expect(exportResultsCsv([{ lineNumber: 8, result: warning }])).toContain(
+      "Listed status with PTC is unusual",
     );
-    expect(exportResultsCsv([{ lineNumber: 10, result: parseIdentifier("L17110MH1973PLC019786", 2026) }]))
-      .toContain('"10","L17110MH1973PLC019786","CIN","valid","Company"');
+    expect(exportResultsCsv([{ lineNumber: 8, result: warning }])).toContain(
+      "registration number is 000000",
+    );
+    expect(
+      exportResultsCsv([{ lineNumber: 9, result: parseIdentifier("F01234", 2026) }]),
+    ).toContain("identifies a foreign company");
+    expect(
+      exportResultsCsv([
+        { lineNumber: 10, result: parseIdentifier("L17110MH1973PLC019786", 2026) },
+      ]),
+    ).toContain('"10","L17110MH1973PLC019786","CIN","valid","Company"');
   });
 
   it.each(["=SUM(A1:A2)", "+1+1", "-1+1", "@SUM(A1)", "  =1+1"])(

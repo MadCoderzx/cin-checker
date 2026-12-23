@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import type { CheckedEntry } from "./types";
 import { ResultRow } from "./ResultRow";
 
@@ -6,32 +5,27 @@ const PAGE_SIZE = 50;
 
 interface ResultsListProps {
   entries: CheckedEntry[];
+  page: number;
+  onPageChange: (page: number) => void;
 }
 
-export function ResultsList({ entries }: ResultsListProps) {
-  const [page, setPage] = useState(1);
+export function ResultsList({ entries, page, onPageChange }: ResultsListProps) {
   const pageCount = Math.max(1, Math.ceil(entries.length / PAGE_SIZE));
   const firstIndex = (page - 1) * PAGE_SIZE;
   const visibleEntries = entries.slice(firstIndex, firstIndex + PAGE_SIZE);
-
-  useEffect(() => {
-    setPage(1);
-  }, [entries]);
-
-  useEffect(() => {
-    if (page > pageCount) setPage(pageCount);
-  }, [page, pageCount]);
 
   return (
     <section className="results-list" aria-label="Checked identifiers">
       <div className="results-count">
         <span>
-          Showing <strong>{entries.length === 0 ? 0 : firstIndex + 1}–{Math.min(firstIndex + PAGE_SIZE, entries.length)}</strong> of{" "}
-          <strong>{entries.length.toLocaleString()}</strong>
+          Showing{" "}
+          <strong>
+            {entries.length === 0 ? 0 : firstIndex + 1}–
+            {Math.min(firstIndex + PAGE_SIZE, entries.length)}
+          </strong>{" "}
+          of <strong>{entries.length.toLocaleString()}</strong>
         </span>
-        {entries.length > PAGE_SIZE && (
-          <span className="page-size-note">50 records per page</span>
-        )}
+        {entries.length > PAGE_SIZE && <span className="page-size-note">50 records per page</span>}
       </div>
       <div className="desktop-results">
         <div className="table-scroll">
@@ -80,7 +74,7 @@ export function ResultsList({ entries }: ResultsListProps) {
             type="button"
             aria-label="Previous page"
             disabled={page === 1}
-            onClick={() => setPage((current) => Math.max(1, current - 1))}
+            onClick={() => onPageChange(Math.max(1, page - 1))}
           >
             ← <span>Previous</span>
           </button>
@@ -92,7 +86,7 @@ export function ResultsList({ entries }: ResultsListProps) {
             type="button"
             aria-label="Next page"
             disabled={page === pageCount}
-            onClick={() => setPage((current) => Math.min(pageCount, current + 1))}
+            onClick={() => onPageChange(Math.min(pageCount, page + 1))}
           >
             <span>Next</span> →
           </button>

@@ -12,8 +12,7 @@ body {
   overflow-x: hidden;
   font-size: 16px;
   background:
-    radial-gradient(ellipse at 12% 0%, rgb(255 255 255 / 54%), transparent 37rem),
-    var(--paper);
+    radial-gradient(ellipse at 12% 0%, rgb(255 255 255 / 54%), transparent 37rem), var(--paper);
 }
 
 button,
@@ -267,14 +266,15 @@ summary:focus-visible {
   border-radius: var(--radius-sm);
   background:
     linear-gradient(90deg, transparent 0 43px, rgb(182 129 81 / 22%) 43px 44px, transparent 44px),
-    repeating-linear-gradient(transparent 0 31px, rgb(92 111 99 / 10%) 31px 32px),
-    #fffefa;
+    repeating-linear-gradient(transparent 0 31px, rgb(92 111 99 / 10%) 31px 32px), #fffefa;
   color: var(--ink);
   font-family: var(--mono);
   font-size: 16px;
   line-height: 32px;
   tab-size: 4;
-  transition: border-color 150ms ease, box-shadow 150ms ease;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
 }
 
 .identifier-input::placeholder {
@@ -324,7 +324,10 @@ summary:focus-visible {
   font-size: 12px;
   font-weight: 650;
   letter-spacing: 0.005em;
-  transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+  transition:
+    background 150ms ease,
+    border-color 150ms ease,
+    transform 150ms ease;
 }
 
 .button:hover {
@@ -631,7 +634,10 @@ summary:focus-visible {
   color: var(--ink-soft);
   cursor: pointer;
   font-size: 12px;
-  transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
+  transition:
+    border-color 150ms ease,
+    background 150ms ease,
+    color 150ms ease;
 }
 
 .filter-pill:hover {
@@ -1201,8 +1207,7 @@ summary:focus-visible {
     padding: 15px 13px;
     background:
       linear-gradient(90deg, transparent 0 31px, rgb(182 129 81 / 22%) 31px 32px, transparent 32px),
-      repeating-linear-gradient(transparent 0 31px, rgb(92 111 99 / 10%) 31px 32px),
-      #fffefa;
+      repeating-linear-gradient(transparent 0 31px, rgb(92 111 99 / 10%) 31px 32px), #fffefa;
     font-size: 16px;
   }
 

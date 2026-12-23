@@ -1,12 +1,6 @@
 import { normalizeIdentifier } from "./normalize";
 import { formatConfusionHint } from "./validation";
-import type {
-  DecodedFields,
-  IssuePosition,
-  ParseResult,
-  Segment,
-  ValidationIssue,
-} from "./types";
+import type { DecodedFields, IssuePosition, ParseResult, Segment, ValidationIssue } from "./types";
 
 function makeIssue(
   code: string,
@@ -114,7 +108,8 @@ export function parseLlpin(input: string): ParseResult {
     value: characters.slice(start - 1, end).join(""),
     valid: !errors.some((error) => {
       if (error.position === "length") return false;
-      if (Array.isArray(error.position)) return error.position[0] <= end && error.position[1] >= start;
+      if (Array.isArray(error.position))
+        return error.position[0] <= end && error.position[1] >= start;
       return error.position >= start && error.position <= end;
     }),
   }));

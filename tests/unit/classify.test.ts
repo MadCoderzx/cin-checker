@@ -4,10 +4,22 @@ import { classifyIdentifier, parseIdentifier } from "../../src/lib/classify";
 describe("classifyIdentifier", () => {
   it("routes CINs, LLPINs, FCRNs, and unrecognizable inputs", () => {
     expect(classifyIdentifier("L17110MH1973PLC019786")).toBe("CIN");
+    expect(classifyIdentifier("L17110MH1973PLC01978")).toBe("CIN");
+    expect(classifyIdentifier("123456789012345678")).toBe("CIN");
+    expect(classifyIdentifier("L123456789")).toBe("CIN");
+    expect(classifyIdentifier("ABCDEFGHI")).toBe("unknown");
     expect(classifyIdentifier("AAA-1234")).toBe("LLPIN");
     expect(classifyIdentifier("AAA1234")).toBe("LLPIN");
+    expect(classifyIdentifier("AAA-12345")).toBe("LLPIN");
+    expect(classifyIdentifier("AA-12345")).toBe("LLPIN");
+    expect(classifyIdentifier("AA-123456")).toBe("LLPIN");
     expect(classifyIdentifier("AAA--123")).toBe("LLPIN");
+    expect(classifyIdentifier("AAA--1234")).toBe("LLPIN");
     expect(classifyIdentifier("AAA-ABCD")).toBe("LLPIN");
+    expect(classifyIdentifier("A12-1234")).toBe("unknown");
+    expect(classifyIdentifier("AAA-123")).toBe("unknown");
+    expect(classifyIdentifier("A1-23456")).toBe("unknown");
+    expect(classifyIdentifier("AB-1A3BC")).toBe("unknown");
     expect(classifyIdentifier("ABC123")).toBe("unknown");
     expect(classifyIdentifier("---")).toBe("unknown");
     expect(classifyIdentifier("F01234")).toBe("FCRN");

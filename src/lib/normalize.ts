@@ -5,10 +5,7 @@ const UNICODE_DASHES = /[\u2010-\u2015\u2212\uFE58\uFE63\uFF0D]/gu;
 const LIST_PREFIX = /^(?:\d+[.)]|[-*•])\s+/u;
 
 function stripInputDecorations(value: string): string {
-  let cleaned = value
-    .replace(ZERO_WIDTH_CHARACTERS, "")
-    .replace(UNICODE_DASHES, "-")
-    .trim();
+  let cleaned = value.replace(ZERO_WIDTH_CHARACTERS, "").replace(UNICODE_DASHES, "-").trim();
 
   for (let attempt = 0; attempt < 3; attempt += 1) {
     const first = cleaned[0];
@@ -23,9 +20,7 @@ function stripInputDecorations(value: string): string {
 }
 
 export function normalizeIdentifier(value: string): string {
-  return stripInputDecorations(value)
-    .replace(/\s+/gu, "")
-    .toUpperCase();
+  return stripInputDecorations(value).replace(/\s+/gu, "").toUpperCase();
 }
 
 export function isLlpinShaped(value: string): boolean {

@@ -48,23 +48,25 @@ describe("splitInput", () => {
   });
 
   it("strips list markers and matching quotes before parsing", () => {
-    const entries = splitInput(
-      `1. "L17110MH1973PLC019786"\n- 'AAA-0001'`,
-    );
+    const entries = splitInput(`1. "L17110MH1973PLC019786"\n- 'AAA-0001'`);
 
-    expect(entries.map((entry) => entry.normalized)).toEqual([
-      "L17110MH1973PLC019786",
-      "AAA-0001",
-    ]);
+    expect(entries.map((entry) => entry.normalized)).toEqual(["L17110MH1973PLC019786", "AAA-0001"]);
   });
 
   it("splits same-line identifiers while preserving spaced CIN segments", () => {
     const entries = splitInput("L 17110 MH 1973 PLC 019786 AAA-1234");
 
-    expect(entries.map((entry) => entry.normalized)).toEqual([
-      "L17110MH1973PLC019786",
-      "AAA-1234",
-    ]);
+    expect(entries.map((entry) => entry.normalized)).toEqual(["L17110MH1973PLC019786", "AAA-1234"]);
+  });
+
+  it("splits malformed CIN-length candidates from following identifiers", () => {
+    const entries = splitInput("L17110MH1973PLC01978 AAA-1234");
+
+    expect(entries.map((entry) => entry.normalized)).toEqual(["L17110MH1973PLC01978", "AAA-1234"]);
+  });
+
+  it("ignores entries that normalize to blank", () => {
+    expect(splitInput("''\nAAA-0001").map((entry) => entry.normalized)).toEqual(["AAA-0001"]);
   });
 
   it("keeps duplicate references tied to the original source line", () => {

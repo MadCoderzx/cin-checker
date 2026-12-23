@@ -72,12 +72,13 @@ function App() {
   const [input, setInput] = useState("");
   const [checkedInput, setCheckedInput] = useState<string | null>(null);
   const [entries, setEntries] = useState<CheckedEntry[] | null>(null);
+  const [page, setPage] = useState(1);
   const [filter, setFilter] = useState<SummaryFilter>("all");
   const [feedback, setFeedback] = useState<InputFeedback | null>(null);
   const [actionFeedback, setActionFeedback] = useState("");
   const isStale = entries !== null && checkedInput !== input;
 
-  const checkedEntries = entries ?? [];
+  const checkedEntries = useMemo(() => entries ?? [], [entries]);
   const counts = useMemo(() => getSummaryCounts(checkedEntries), [checkedEntries]);
   const filteredEntries = useMemo(
     () => checkedEntries.filter((entry) => isIncludedByFilter(entry, filter)),
@@ -106,6 +107,7 @@ function App() {
     setEntries(checked);
     setCheckedInput(source);
     setFilter("all");
+    setPage(1);
     setFeedback({
       tone: "success",
       message: `${checked.length.toLocaleString()} ${checked.length === 1 ? "entry" : "entries"} checked. Validity confirms format only, not MCA registration.`,
@@ -123,6 +125,7 @@ function App() {
     setInput("");
     setCheckedInput(null);
     setEntries(null);
+    setPage(1);
     setFilter("all");
     setFeedback(null);
     setActionFeedback("");
@@ -135,9 +138,16 @@ function App() {
     runCheck(EXAMPLE_INPUT);
   }
 
+  function selectFilter(selected: SummaryFilter): void {
+    setFilter(selected);
+    setPage(1);
+  }
+
   async function copyResults(): Promise<void> {
     if (!navigator.clipboard?.writeText) {
-      setActionFeedback("Copy is unavailable in this browser. Select and copy the results manually.");
+      setActionFeedback(
+        "Copy is unavailable in this browser. Select and copy the results manually.",
+      );
       return;
     }
 
@@ -145,7 +155,9 @@ function App() {
       await navigator.clipboard.writeText(getPlainTextResults(checkedEntries));
       setActionFeedback(`${checkedEntries.length.toLocaleString()} results copied.`);
     } catch {
-      setActionFeedback("The clipboard could not be accessed. Check browser permissions and try again.");
+      setActionFeedback(
+        "The clipboard could not be accessed. Check browser permissions and try again.",
+      );
     }
   }
 
@@ -184,7 +196,9 @@ function App() {
             <span>F</span>
             <span>S</span>
           </span>
-          <span className="brand-name">filesure<span>.</span></span>
+          <span className="brand-name">
+            filesure<span>.</span>
+          </span>
         </a>
         <div className="header-meta">
           <span className="header-product">CIN / LLPIN CHECKER</span>
@@ -198,8 +212,13 @@ function App() {
       <main id="top" className="page-content">
         <section className="hero">
           <div className="hero-copy">
-            <p className="eyebrow"><span /> IDENTIFIER READER</p>
-            <h1>Know what the<br className="desktop-break" /> number says.</h1>
+            <p className="eyebrow">
+              <span /> IDENTIFIER READER
+            </p>
+            <h1>
+              Know what the
+              <br className="desktop-break" /> number says.
+            </h1>
             <p className="hero-deck">
               A careful format check for company and LLP identifiers. Every segment, read in place.
             </p>
@@ -245,7 +264,9 @@ function App() {
             </div>
 
             <div className={`results-notice${isStale ? " results-notice--stale" : ""}`}>
-              <span className="notice-icon" aria-hidden="true">{isStale ? "↻" : "✓"}</span>
+              <span className="notice-icon" aria-hidden="true">
+                {isStale ? "↻" : "✓"}
+              </span>
               <p>
                 {isStale
                   ? "Input edited since this check. Results below are out of date."
@@ -253,13 +274,19 @@ function App() {
               </p>
               {recognizedKinds && (
                 <span className="kind-counts">
-                  {recognizedKinds.CIN.toLocaleString()} CIN · {recognizedKinds.LLPIN.toLocaleString()} LLPIN
+                  {recognizedKinds.CIN.toLocaleString()} CIN ·{" "}
+                  {recognizedKinds.LLPIN.toLocaleString()} LLPIN
                 </span>
               )}
             </div>
 
-            <SummaryBar counts={counts} selected={filter} onSelect={setFilter} />
-            <ResultsList key={filter} entries={filteredEntries} />
+            <SummaryBar counts={counts} selected={filter} onSelect={selectFilter} />
+            <ResultsList
+              key={filter}
+              entries={filteredEntries}
+              page={page}
+              onPageChange={setPage}
+            />
             {actionFeedback && (
               <p className="action-feedback" role="status" aria-live="polite">
                 {actionFeedback}
@@ -270,7 +297,9 @@ function App() {
       </main>
 
       <footer className="site-footer">
-        <span>FILESURE <i>·</i> IDENTIFIER READER</span>
+        <span>
+          FILESURE <i>·</i> IDENTIFIER READER
+        </span>
         <span>Built for careful work. Not an MCA record search.</span>
       </footer>
     </div>

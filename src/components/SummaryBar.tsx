@@ -37,11 +37,7 @@ export function SummaryBar({ counts, selected, onSelect }: SummaryBarProps) {
             aria-pressed={selected === id}
             onClick={() => onSelect(id)}
           >
-            <span>{label}</span>
-            {" "}
-            <span className="filter-count">
-              {counts[id].toLocaleString()}
-            </span>
+            <span>{label}</span> <span className="filter-count">{counts[id].toLocaleString()}</span>
           </button>
         ))}
       </div>

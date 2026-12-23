@@ -66,8 +66,12 @@ describe("parseCin", () => {
     expect(result.errors.filter((error) => error.code === "illegal-character")).toHaveLength(0);
     expect(result.errors.find((error) => error.code === "industry-code")?.message).toContain("O/0");
     expect(result.errors.find((error) => error.code === "year-format")?.message).toContain("I/1");
-    expect(result.errors.find((error) => error.code === "industry-code")?.message).not.toContain("I/1");
-    expect(result.errors.find((error) => error.code === "year-format")?.message).not.toContain("O/0");
+    expect(result.errors.find((error) => error.code === "industry-code")?.message).not.toContain(
+      "I/1",
+    );
+    expect(result.errors.find((error) => error.code === "year-format")?.message).not.toContain(
+      "O/0",
+    );
   });
 
   it("reports illegal punctuation without suppressing field errors", () => {
@@ -112,18 +116,23 @@ describe("parseCin", () => {
     for (const companyType of ["PTC", "OPC", "ULT"]) {
       const result = parseCin(`L17110MH1973${companyType}019786`, CURRENT_YEAR);
       expect(result.valid).toBe(true);
-      expect(result.warnings.some((warning) => warning.code === "listing-type-combination")).toBe(true);
+      expect(result.warnings.some((warning) => warning.code === "listing-type-combination")).toBe(
+        true,
+      );
     }
 
     const zeroRegistration = parseCin("U17110MH1973PLC000000", CURRENT_YEAR);
     expect(zeroRegistration.valid).toBe(true);
-    expect(zeroRegistration.warnings.map((warning) => warning.code)).toContain("zero-registration-number");
+    expect(zeroRegistration.warnings.map((warning) => warning.code)).toContain(
+      "zero-registration-number",
+    );
 
     const preActOpc = parseCin("U17110MH2012OPC019786", CURRENT_YEAR);
     expect(preActOpc.valid).toBe(true);
     expect(preActOpc.warnings.map((warning) => warning.code)).toContain("opc-before-introduction");
-    expect(preActOpc.warnings.find((warning) => warning.code === "opc-before-introduction")?.message)
-      .toContain("introduced in 2013");
+    expect(
+      preActOpc.warnings.find((warning) => warning.code === "opc-before-introduction")?.message,
+    ).toContain("introduced in 2013");
   });
 
   it("recognizes every supplied company type and state code", () => {

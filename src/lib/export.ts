@@ -6,7 +6,12 @@ export interface CsvExportEntry {
 }
 
 function protectSpreadsheetFormula(value: string): string {
-  return /^[\s\u0000-\u001F]*[=+\-@]/u.test(value) ? `'${value}` : value;
+  let index = 0;
+  while (index < value.length && (/\s/u.test(value[index]!) || value.charCodeAt(index) <= 0x1f)) {
+    index += 1;
+  }
+  const first = value[index];
+  return first !== undefined && "=+-@".includes(first) ? `'${value}` : value;
 }
 
 function csvCell(value: string | number | null): string {

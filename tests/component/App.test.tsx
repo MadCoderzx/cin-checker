@@ -72,7 +72,9 @@ describe("CIN / LLPIN checker", () => {
     fireEvent.click(screen.getByRole("button", { name: /Duplicates/ }));
 
     expect(container.querySelector(".desktop-results")).toHaveTextContent("Duplicate of line 1");
-    expect(container.querySelector(".desktop-results")).not.toHaveTextContent("Duplicate of entry 2");
+    expect(container.querySelector(".desktop-results")).not.toHaveTextContent(
+      "Duplicate of entry 2",
+    );
   });
 
   it("paginates large lists instead of rendering all 5,000 entries", () => {
