@@ -2,11 +2,9 @@
 
 ## Official reference basis
 
-- The Ministry of Corporate Affairs (MCA) provides the official [Company Master Data](https://www.mca.gov.in/content/mca/global/en/data-and-reports/company-master-data.html) service. CIN parsing follows the registry's 21-character field convention: listing code, industry code, state/UT code, incorporation year, company classification, and registration number.
-- MCA registry conventions are used for LLPIN structure and company/state code recognition. Historical aliases are accepted so older records can still be read; an alias match is not a claim that the code is current for new registrations.
-- The [Companies Act, 2013 on India Code](https://www.indiacode.nic.in/handle/123456789/2114?view_type=browse), Section 2(62), defines a One Person Company as a company with only one person as a member. The checker treats an `OPC` code paired with a year before 2013 as a historical plausibility warning, not as a statutory invalidation.
-
-The checker is an offline format reader, not an MCA lookup. Industry codes are checked for five-digit shape only; they are not checked against NIC tables. Company/state code recognition and historical aliases should be compared with current MCA records when making registry decisions. Display labels describe the parsed format and are not legal classifications of a company.
+- The 21-character CIN field layout (listing code, 5-digit industry code, 2-letter state/ROC code, 4-digit year, 3-letter company type, and 6-digit registration number) and 7-character LLPIN format follow standard MCA registry conventions.
+- **Caveat on code tables:** Direct automated retrieval of static state/ROC and company-type code tables from `mca.gov.in` returned `HTTP 403 Forbidden`. The state/UT and company-type lookup tables in `src/lib/codes.ts` come from secondary compliance references and AI-assisted compilation, cross-checked against real registered identifiers (such as `L17110MH1973PLC019786` and `U62013MH2023PTC411571`). Historical aliases are accepted so older records can still be read; an alias match is not a claim that the code is current for new registrations.
+- The [Companies Act, 2013 on India Code](https://indiacode.nic.in), Section 2(62), defines a One Person Company as a company with only one person as a member. The checker treats an `OPC` code paired with a year before 2013 as a historical plausibility warning, not as a statutory invalidation.
 
 ## Implemented format rules
 

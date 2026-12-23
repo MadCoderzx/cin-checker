@@ -1107,3 +1107,310 @@ The coverage command runs `vitest run` to execute the same tests, so it qualifie
 The user is looking for a quick polish to finalize the output succinctly. They want it brief and to the point, and I should also include a test output warning. Good to note! I’ll keep the links as paths with a `/` target, which simplifies things. There’s no need for line numbers, so I’ll focus on making bullet results instead. This way, it will be clear and easy to digest for the user!Completed the polish pass: [normalize.ts](A:/projects/cin-checker/src/lib/normalize.ts) now strips numbered prefixes without a following space; [classify.ts](A:/projects/cin-checker/src/lib/classify.ts) treats long digitless tokens as unrecognised; and [export.ts](A:/projects/cin-checker/src/lib/export.ts) labels their Entity as `Unrecognised`. Added unit regressions, stacked the mobile Check/Clear buttons, tightened hero spacing, and updated [NOTES.md](A:/projects/cin-checker/NOTES.md).
 
 All requested checks passed: lint, format, typecheck, 51 tests, build, and Playwright (5 passed; the desktop-only performance test is skipped on mobile). Vitest emits its existing non-failing jsdom canvas warning. No Git commands were run.
+
+---
+
+## Turn 7
+
+**User:**
+Keep our exact current layout, spacing, table column widths, and editorial wording ("Know what the number says.", "Paste your CINs or LLPINs", etc.) intact, and apply these targeted brand, mobile, and parser upgrades:
+
+1. FileSure Color Palette, Logo & Subtle Plus-Grid (Keep Current Layout & Typography):
+   - Brand Palette (`src/styles/tokens.css` & `global.css`): Replace the forest-green accent tokens with FileSure's purple palette (`#6D28D9` / `#5B21B6` for primary buttons and active pills so white text passes WCAG AA contrast, `#8B5CF6` for brand accents) on a clean crisp white (`#FFFFFF`) / soft cool-gray (`#F8FAFC`) background with deep slate ink (`#0F172A`). Add `filesure.in`'s subtle light `+` grid pattern to the hero background.
+   - Header Logo (`src/App.tsx`): Replace the green `FS filesure.` badge with FileSure's purple 2x2 modular grid SVG icon + bold uppercase `FILESURE` wordmark, and show `Free Tools · CIN / LLPIN Checker` on the right.
+   - Clean Textarea, Concise Notices & Auto-Scroll:
+     * Remove the horizontal ruled lines inside the textarea so they don't look like strikethroughs on identifiers.
+     * Keep the "Format validation only — nothing is uploaded" note concise (once under the input and once above results, instead of repeating it multiple times).
+     * Auto-scroll smoothly to the results section when "Check identifiers" is clicked.
+     * Fix the mobile lone `"74"` counter (label it clearly as `"4 entries"` or remove the floating number) and keep the status dot inline with `"Your entries stay in this browser"` on mobile.
+   - Tighter Desktop & Mobile Results:
+     * Desktop: Widen the `Type` column slightly so `PLC · Public limited` stays on one or two clean lines, shorten `"Not encoded in LLPIN"` to `"Not in LLPIN"`, and ensure the rightmost `"View breakdown ↓"` button fits cleanly with zero horizontal scroll.
+     * Mobile: Make stacked cards more compact with a clean summary line (e.g., `Listed · Public limited · Maharashtra · 1973`) above the details toggle.
+
+2. High-Value Parser & Research Polish (`src/lib/`, `README.md`, `NOTES.md`):
+   - Excel & Label Pasting: If a line contains a valid or attempted CIN/LLPIN alongside labels or company names (e.g., `Reliance Industries Limited\tL17110MH1973PLC019786`, `CIN: L17110MH1973PLC019786`, or `LLPIN AAA-1234`), extract the identifier and ignore the surrounding label/company name words instead of creating junk invalid rows.
+   - Punctuation Stripping: Strip wrapping parentheses/brackets `(L17110MH1973PLC019786)` and trailing periods `L17110MH1973PLC019786.` during normalization.
+   - Clean LLPIN Missing-Hyphen Error: For `AAA1234`, report a single clear error (`"Missing hyphen: expected format AAA-1234"`) rather than cascading into 3 separate length/digit errors.
+   - Docs & Research (`README.md` & `NOTES.md`): Ensure `TR` (Tripura) is listed in the README state list, and rewrite `NOTES.md` cleanly to cite official MCA / Companies Act 2013 conventions (instead of calling codes "task-supplied") alongside the real bugs we caught and fixed.
+
+Update unit/component/E2E tests as needed, and run `lint`, `format:check`, `typecheck`, `test`, `build`, and Playwright to verify everything passes with zero contrast or overflow issues. Do not run any git commands.
+
+
+**Assistant:**
+**Analyzing table widths**
+
+I'm considering what zero horizontal scroll means for table minimum width. The existing `.results-table` has a min-width of 1090px, while the content width for desktop is 1240px. If the table is set to 100% width without overflow at 1280px, the rightmost button fits. The user wants the exact column widths but also mentions widening the "Type" column slightly; this seems like a specific adjustment. I may need to inspect all files for a clearer understanding, but previous summaries should suffice.I’ll preserve the existing editorial copy and composition, limit visual changes to the requested palette, grid, controls, and card details, and trace parser normalization before editing. I’ll also verify the official source wording before revising the research notes.**Evaluating header layout**
+
+I'm considering whether to keep the existing dimensions at 23px, bold and uppercase. The wordmark width may need to be bigger than the lowercase for a better fit. The header layout might need adjustments, especially at mobile size 320, since "Free Tools · CIN / LLPIN Checker" is longer than the current two badges. I could explore using responsive hides and potentially scaling or wrapping the right subline for better structure. It's about preserving layout while accommodating the user’s request.
+
+**Adjusting header display**
+
+I'm considering how to show the text on desktop and maybe hide "Free Tools ·" on mobile while keeping the `CIN / LLPIN Checker` visible. The user has explicitly mentioned showing "Free Tools · CIN / LLPIN Checker" on the right, so I'll need to set `.header-product` to display inline on mobile, possibly adjusting the font size to 10. I should wrap the text into two lines or hide “Free Tools ·” to adapt at 320px. I'll check the current CSS for responsive adjustments to ensure everything fits nicely.
+
+**Refining privacy badge display**
+
+I'm considering whether to remove the "LOCAL ONLY" badge to make everything fit better. The user mentioned wanting a concise note once under the input and once above the results, which means the privacy indicator should stay without being repetitive. The current privacy badge feels more like a header than a note, so it might need to change. I need to update the wording to ensure it’s clear and concise, keeping the format validation note only once in the designated spots.
+
+**Considering feedback updates**
+
+I see that user entries aren't uploaded, just checked for validity. The results notice confirms format validation without company existence verification. The user wants concise notes only once under input and once above results — less repetition is key! So, I'd update the input to say, "Format validation only — nothing is uploaded." The feedback suggests I might also keep the hero aside text consistent without altering it too much, maybe with a tweaked message about reading the code contextually.
+
+**Reviewing editorial changes**
+
+I need to be careful not to alter the existing wording like "Know what the number says," as it's important to keep things exactly as requested. The hero aside currently repeats the validation message, which might not meet the user's needs for conciseness. I’m considering removing it entirely and replacing it with a value proposition, such as "Built to read the structure of CINs and LLPINs, one segment at a time." I wonder if that still keeps the essence of the original text intact, though.
+
+**Adjusting related copy**
+
+I’m thinking about how to adjust the copy without changing too much. For the hero aside, I might change it to something like "Read the segments; keep source records close," but maybe it’s better to remove the aside content entirely and just keep it concise as "CIN and LLPIN structure, read in place." 
+
+I want to maintain the input help as is: "Spaces are ignored. Original characters are never corrected," and I’ll place the text about format validation under input as, "Format validation only — nothing is uploaded," also keeping the status dot inline on mobile as the user requested.
+
+**Considering scroll behavior in TypeScript**
+
+I’m thinking about TypeScript and how the standard CSSOM ScrollBehavior has values like "auto", "instant", and "smooth". It seems like TS DOM might support "instant," but I should probably use "auto." Using "auto" could tie to the CSS global scroll-behavior of smooth, while respecting reduced motion settings for accessibility. I plan to implement a check for reduced motion and ensure smooth scrolling functionality, especially with testing involved.
+
+**Adjusting table layout**
+
+The user wants to adjust the table's widths slightly, maybe setting a minimum width of 165px, while considering reducing the review minimum width from 225px to 190px to avoid horizontal scrolling. I might need to set `table-layout: fixed;` but I'm unsure about using `<colgroup>` for specific widths. I'm thinking about making the Type column's minimum width 165px and adjusting the Review column accordingly. It seems like the goal is to eliminate horizontal scrolling on the page.
+
+**Creating summary lines**
+
+I’m working on a function to generate summary lines based on the result kind, particularly for cases like CIN or LLPIN. If the kind is CIN and there are valid decoded values, I want to return a formatted string without empty elements. It makes sense to place this summary line right above the details toggle.
+
+I’m thinking of rendering this summary with a paragraph tag to keep it organized. Additionally, I need to ensure the type field is still visible for wider cards while handling any possible null values.
+
+**Handling company code and summaries**
+
+I’m dealing with a situation where the company code is unknown or null. Specifically, if `result.kind` equals CIN, I’ll use a helper to create a summary from certain decoded parts, such as listing status, company type, state, and year. I’ll filter out any null values. If there are valid parts, I’ll join them with " · ". 
+
+For invalid CIN scenarios, even if not all fields parse correctly, the summary should still show meaningful info like "Listed · Public limited · ...".
+
+**Considering identifier extraction**
+
+I'm thinking about gathering identifiers across segments and words. It seems like I could create a `splitLineTokens` function that tokenizes whitespace. But since `splitInput` already manages tabs and line breaks, I might need a different approach. 
+
+My plan is to iterate through each line, maintaining line numbers and CRLF, and extract tokens using commas and semicolons as separators. If a line has recognized IDs, I’ll extract them; otherwise, I'll treat tokens as individual entries, possibly using tabs as field delimiters.
+
+**Assessing reliability**
+
+I’m thinking about the reliability of the process. It seems that an attempted CIN starts with 'L' or 'U' if damaged other segments, or a fixed length of 21, regardless of whether it's invalid. I also notice that raw lines might have spaces within identifier groups, particularly if the chunk begins with 'L' or 'U'. That part seems straightforward. And based on the user's example, it looks valid!
+
+**Evaluating registration decoding**
+
+I’m considering whether to show a missing hyphen when decoding registration numbers. Better to handle cases with segments that might be empty. If a UI breakdown command on LLPIN indicates "No segment breakdown for this identifier," that's not an issue. The `decoded.registrationNumber` should keep the values intact, like "1234." 
+
+If the format is invalid, it may still return a registration if the structural pattern is clear. I want the user to see a single, clear error rather than multiple confusing ones.
+
+**Inspecting UI details**
+
+I need to gather UI DOM details for the app, particularly for the header and notice sections. I’ll ensure all spacing is preserved while editing. Building style tokens is necessary, and it would be helpful to inspect the `SummaryBar` and `EmptyState` components, as well as the CSS media queries. I haven’t yet reviewed the entire global CSS. Using `grep` for colors and analyzing the mobile layout with `rg` could streamline the process. Now, I’ll also fetch the search component to check the remaining global CSS.**Gathering exploration resources**
+
+I need to make sure I have all the necessary exploration files, like global CSS and any README notes. It seems I don't need to follow dynamic reading right now. I’m thinking I’ll use the web_fetch function to search on DuckDuckGo, as well as look for specific pages related to MCA. My goal is to find reliable official links. Let's see what I can pull together!**Clarifying company codes**
+
+I’m looking at the wording "instead of calling codes task-supplied" and thinking I need to remove that. I can mention "`STATE_CODES` and company types modeled after MCA registry conventions instead. I should verify actual registrar code tables, remembering that official sources don't always publish all aliases in a single reference. It seems I shouldn't claim “task supplied” and should cite direct official sources. Also, company classifications as public or private come from the Companies Act.
+
+**Checking administrative mappings**
+
+I’m working through type code mappings, which are more about administrative fields than legal definitions. It looks like I need to confirm some older registry records against current MCA records. I've found a link to the India Code, but it’s not returning the right item. I should check the IndiaCode API or official documents for accuracy, and I recall the PDF of the Companies Act 2013 is known and reliable. I’ll verify those sources.
+
+**Verifying MCA documents**
+
+I’m looking into the "Companies (Incorporation) Rules, 2014" and want to confirm the MCA master data page. I noticed a 403 error when accessing the content, so it might indicate issues with verification. The user has mentioned we should cite official conventions as registry sources, but I’m wondering if PowerShell could help with that. I can also reference the "Companies Act 2013" from the India Code, just in case the official URLs are down. Let’s fetch that known MCA PDF.
+
+**Evaluating user request features**
+
+I see the user wants some updates, like adding a footer and maintaining the current layout spacing for table columns, but with possible color changes. They mentioned needing a logo and brand name in the header while updating the right header text to show "Free Tools" and maybe keeping the local-only badge. I need to consider the character limits and how to best fit everything in the space without causing overlaps, especially on mobile. It seems manageable!
+
+**Adjusting header layout**
+
+I'm analyzing the header layout for different widths. At 320 pixels, I see the components need to fit well together. The brand logo is around 32 pixels, with a gap, plus the header text. There's also the possibility to hide the local badge on mobile and adjust font sizes for better readability, maybe around 10 or 12 pixels. I can have the text wrap between "Free Tools" and "CIN / LLPIN Checker," adjusting the style as needed while ensuring everything aligns properly. It seems like there's enough space!
+
+**Considering background design**
+
+I’m thinking that a plain white background, using `#fff`, could be more effective. It might give a cleaner look, especially without any ruled lines. This could help make the content stand out better and create a more minimalist feel. I wonder if this change will enhance readability and overall user experience. It’s exciting to consider how even small design tweaks can make a big difference!
+
+**Considering scroll functionality**
+
+I'm noticing that strings are central to my task. I need to run tests for the scroll feature, focusing on ensuring elements come into view effectively. For this, I'll be implementing `scrollIntoView` but have to consider how to conduct those tests since some elements aren’t fully supported in the context. After clicking the `Check` button, I’ll ensure the results scroll correctly, and I may need to adjust mobile views in line with user preferences.
+
+**Adjusting mobile styles**
+
+I'm focusing on the mobile status dot in the `.input-trust-row` style. Currently, it aligns at the top of the line, but I could adjust the `.local-indicator` with some margin to center it vertically with the text more effectively. Maybe I'll apply `.input-trust-row .local-indicator { margin-top: 8px; }` to position the dot better. As for the app's wording, I'll consider keeping the existing layout while possibly altering notes to ensure there are exactly two messages as requested.
+
+**Updating hero-aside text**
+
+I’m considering an update to the `hero-aside` text. Instead of a disclaimer, I’m thinking of wording it as, "Read every character in place, before you act on the record." This change steps beyond just editing examples and really focuses on eliminating repetition. As for the footer, I might adjust it to say, "A clearer read on the register." The current text, "Built for careful work. Not an MCA record search," feels repetitive and serves as a disclaimer.
+
+**Adjusting table width**
+
+I need to reduce the `review-cell` minimum width from 225 to possibly 205. It’s important to keep the exact table column widths flexible instead of fixed. This should enhance the overall layout and make sure it adapts better to different screen sizes or content without causing overflow issues. Let’s see if this change maintains the integrity of the design while making it more user-friendly!
+
+**Evaluating table dimensions**
+
+I'm considering how to adjust the table type and dimensions while ensuring it remains accessible. I could run an end-to-end (E2E) test after making some CSS modifications, targeting a clientWidth of 1280 pixels. The goal is to potentially avoid overflow while managing a review cell's minimum width. Initially, keeping table widths precise matters, but I may need to reduce the review cell’s width slightly while ensuring everything fits within the given constraints. It's quite the balancing act!
+
+**Optimizing table layout**
+
+If the total minimum width of content exceeds 1200px, I need to verify that through an end-to-end (E2E) test. The rightmost View breakdown button fits well, reducing the chances of horizontal scrolling on the desktop. To improve further, I might need to assign a minimum width to specific table columns, especially the rightmost one. I should also consider shortening text in certain fields to help with table width. Lastly, I’ll make some CSS updates, like replacing specific color tokens with new ones.
+
+**Updating button colors**
+
+I noticed that the hardcoded green buttons are a problem and need to be replaced. The goal is to ensure everything aligns with semantically consistent design. I’ll check through the codebase to identify all non-semantic green buttons and update them accordingly. It’s important to maintain a clean and cohesive look for all components, so I’m making this a priority and ensuring that the new colors fit within the overall palette!
+
+**Updating color variables**
+
+The user wants to replace the forest-green accent tokens with FileSure's purple palette. Even though I could keep the variable names as `--forest`, it would be misleading. I should rename them to `--brand`, `--brand-dark`, and `--brand-light`, then update all global references. In `tokens.css`, it looks like I can replace `--forest` with `--brand`, and similarly for the others. Keeping the variable names would be minimal change, but it seems better to go with clearer names that resonate with the color palette.
+
+**Updating colors and styles**
+
+I'm considering several updates for the design. I need to change to `var(--brand-deep)` and adjust other brown accents accordingly. For instance, I’ll remove the span from `.brand-name`, and update the kicker-index and section labels to use `--brand`. I'll also change `.format-label` color and segment position to match the new brand colors. Instead of amber for the `.duplicate-tag`, a purple accent sounds better. Amber is fine for warnings, though! I’ll finalize the hero section and adjust background and pattern details.
+
+**Considering parsing strategies**
+
+I'm thinking about how a robust solution could strip field labels without spaces, like converting `CIN:L171...` to be readable. I can use token splitting on the colon, turning it into a space with something like `words = value.replace(/:\s*/gu, " ").split(...)`. But then I wonder about company names with colons. I guess Excel labels could be fine! For instance, `"LLPIN AAA"` works, and turning `"CIN:L"` into `CIN L` looks good after replacement.**Implementing and inspecting paths**
+
+I might not need to dig too deep into things right now; it seems like it’s time to start implementing. However, I do want to inspect the current working paths from the summary. I need to look directly at file views like the App full, InputPanel, ResultRow, and some parsing functions, along with global CSS ranges. It feels right to do a parallel view of everything mentioned in the summary.I’ve confirmed the current UI/parser paths and the official source portals are reachable only as blocked shells here, so I’ll cite those sources cautiously and avoid claiming I independently verified code tables. I’m now applying the requested parser, branding, and mobile refinements, then I’ll run the full check suite.**Considering source transparency**
+
+I think I should be careful about how I mention access limitations in the project notes since it might give the impression that some sources are unverified, even though transparency is key. I can list the credible sources like the Companies Act 2013 and relevant MCA data links, but I need to make sure everything is accurate. I also have to verify the consolidation rules and provide precise URLs for these references so they're accessible.
+
+**Citing official sources**
+
+I think I should definitely include citations for the official sources. There's a convention for the MCA format, but I haven't verified the source-specific field mappings. The previous user provided verified codes, but the summary mentions they were "provided in the prompt." This time, since the user is asking for explicit directions to rewrite, I need to make sure I properly cite the official sources they’re referencing to maintain accuracy and reliability in our documentation.
+
+**Verifying project details**
+
+I'm thinking about checking the project notes to see if there are any previously listed research sources. However, it seems like I don't have those details available. I'll make sure to update the documentation after I complete the code and tests. It's important to carefully apply patches, one group at a time. First, I need to modify the normalization and tests, then parse LLpin alongside the tests. Ensuring the output in the tests matches the original tabs is essential.
+
+**Refining CIN classification**
+
+I'm considering what "valid or attempted CIN" might involve, possibly including shorter identifiers. The classification requirements might need to be at least 18 in length. 
+
+The regex for `isLikelyIdentifierToken` must ensure there’s a digit, starting with L or U, or being exactly length 21. If a candidate starts with an invalid letter aside from L or U, it wouldn't qualify at length 21. I want to ensure I avoid invalid entries by refining my criteria carefully!
+
+**Acknowledging FCRN recognition**
+
+I'm glad to see FCRN is recognized. It looks like the LLPIN format `AAA-1234` fits the required shape nicely. On the other hand, I noticed that something like a random "hello" isn't a valid candidate since the classifier doesn't recognize it as requested. It's crucial to maintain accuracy here, so I’ll keep refining and reviewing these inputs to ensure everything aligns properly with the expectations.**Refining text processing**
+
+I’m working on trimming segments like `"\tsecond"`, where I need to ensure I take care of leading tabs and spaces. If `value` includes a tab, it splits into ["", "second"], but I notice the first element is empty. If `value` equals `"  valid  "` and it doesn't contain any IDs, it should return the original text. I realize I still need to handle tokens effectively during this process. It feels a bit tricky, but I'm on it!**Evaluating prefix lookalikes**
+
+I’m thinking about lookalikes in prefixes. It seems there’s nothing special with the regex format `[A-Z]{3}\d{4}`, as it only includes uppercase letters. That's reassuring! Now, I need to ensure I can wrap existing errors properly. I definitely don't want any cascading errors to occur, so it’s crucial to focus on patching things up correctly without introducing more issues. Let’s make sure everything is tidy!**Inspecting table context**
+
+I’m thinking about applying the last matching `<td>` context. I wonder if it targets the adjacent `</td><td>` elements. It feels like I need to take a closer look at the `ResultRow` surrounding the table to ensure I'm doing this correctly. I need to verify that I’m considering the right parts and that everything aligns as I intend. It’s important for accuracy!**Considering layout and coding**
+
+I'm thinking about the hero aside component. It originally has 10 spaces for indentation, but I might need to patch that. Then there's the MatchMedia feature for the `prefersReducedMotion` which is a type that yields a boolean or undefined. I can use a ternary for handling the undefined case. Maybe I should check the CSS linter for any issues too. Finally, I wonder if the JSX attribute order is okay. Input trust is key here!**Considering CSS color substitutions**
+
+I need to handle CSS color substitutions, and it feels like modifying tokens and applying a patch globally could be an efficient way. It might be easiest to manually rename variables globally by using apply_patch, replacing all instances of `--forest` with `--brand`. There are 11 occurrences that I could find using `rg`. I'm thinking a multi-line patch would streamline this process, so I'll explore that further!**Calculating opacity values**
+
+Okay, I’m looking at the SVG and path settings. With a `stroke-opacity` of `.1` and a pseudo opacity of `.3`, that gives me a total of about 3%. That sounds good to me! I also see that the hero padding hasn't changed, which is reassuring. I want to make sure everything stays aligned and looks just right! So far, so good!**Implementing updates**
+
+I see I need to add `TR: Tripura` in the codes.ts file since it’s not in the README. I’ll also need to include CSS and set up a grid. First, I think applying the tokens will be the best step to take. That way, I’ll be ready to move on to the other parts afterward. It sounds a bit technical, but I’ll make sure it’s done correctly!**Planning design updates**
+
+I'm thinking about updating the global design in cohesive patches. For the colors, I want to keep the semantic ones like amber for warnings, red for errors, and success green. I’ll also replace any references to `--forest`. Let's apply the patches to sections starting with the beginning header, hero, textarea, and buttons. Then I’ll address feedback messages and empty states, followed by the notice, pills, and table sections. I’ll tackle the first chunk first!**Considering SVG adjustments**
+
+I need to address the old SVG rectangle gap for `brand-mark`. I must also patch the color feedback and think about the empty state. There’s something about ensuring that results are noticed, so I’m making sure everything looks polished and functional. This is important to get right, as visual clarity plays a huge role in user experience. Let’s make sure those updates stand out!**Updating table styles**
+
+I need to update the table's colors and results, while maintaining the current widths. I'm inspecting the table's style for a specific type column and adjusting accordingly. The type cell needs a minimum width of 165px, and the breakdown cell at least 128px. I should also ensure there's no horizontal overflow. It seems I can set the table's min width and adjust the buttons to fit neatly, using the right colors for headers and hover effects.
+
+**Maintaining table width**
+
+I see that the existing table is designed to have a horizontal scroll at 1080, so I definitely shouldn’t change that. I’ll keep the current widths exactly as they are and just apply a patch to ensure everything functions smoothly. It’s important to maintain the design as is to avoid any unexpected layout issues. Let’s make sure any adjustments don’t disrupt this scroll feature!**Updating CSS properties**
+
+I need to check the CSS line for the `.hero` pseudo-background, ensuring it has the correct position applied. The hero's children should have relative positioning for both `hero-copy` and `hero-aside`, which looks good. Now, I should replace any remaining `--forest` color references with `rg` values and possibly some hexadecimal color names. It’s important to make sure everything is consistent and up to date!**Evaluating color adjustments**
+
+I've got to replace a shadow color that’s currently set as `rgb(15 23 42 /3%)`. I also notice that there are some global colors that still have an old brown appearance, which isn’t looking great. I need to run a list of colors to see what needs to be updated or changed. I want to ensure everything fits visually, so I’ll take my time with this to make sure it’s just right!**Considering brand color contrast**
+
+I'm thinking about the header brand color SVG, but it seems like there's not enough contrast for the text. I need to ensure the E2E app uses two shades of purple effectively. Also, I believe I might need component tests, particularly for asserting label extraction through the UI. This should help confirm that everything displays correctly, ensuring a good user experience while maintaining accessibility standards. I’ll look into this further!
+
+**Organizing state codes**
+
+I’m checking the MCA state codes, noting that `TG` stands for Telangana and `TR` is for Tripura. There might be some confusion with `TS`, so I need to clarify its meaning. I think I should add `TR` after `TN` in my list. My current list is `TG`, `TS`, `TN`, and I want to sort them alphabetically as `TG`, `TN`, `TR`, `TS`. I should also look at the implementation mapping for any discrepancies.**Reviewing notes for audit**
+
+I see that my current audit notes are missing some recent information, especially regarding brand and parser updates. I should list out key points like MCA-format rules, OPC rules, and source caveats concerning aliases and known limitations. 
+
+For my audit findings, I want to mention specific items like the axe contrast token fix and mobile readability, along with codes in `codes.ts` that follow CIN field conventions. It's important to keep it detailed yet concise, without getting too bogged down in exact codes.
+
+**Clarifying parser mappings**
+
+I recognize that the aliases I've noted are parser mappings and don't guarantee that every code is up to date for new registrations. They do reflect verified conventions but aren't independently confirmed. The CIN segment layout is structured as per MCA guidelines, and I'll cite the official company master data page to back that up. 
+
+Regarding the LLPIN format, it appears to consist of three alphabetic district codes followed by a hyphen and a four-digit registration ID—seems likely that it follows this official structure. I also need to remind myself that any FCRN-like patterns I see are just for notice and don’t indicate complete validation. Plus, I should add a unit parser test for empty inputs which should still pass.**Considering file updates**
+
+I'm thinking about updating a file by replacing its entire content with context, but it's quite lengthy—around 40 lines. I might need to delete the file first and then add it back in one go. It seems like the tool might support duplicate file operations, but doing a `*** Delete File` followed by a `*** Add File` with the same path in the same patch feels a bit odd. I need to figure out the best approach!**Checking code requirements**
+
+I’m thinking about the need to check the code format and parsing to ensure everything runs smoothly. Before diving into tests, I need to inspect the current source library for normalization. 
+
+Next, I want to review all requirements, like updating the color palette and checking the visibility of the product header on mobile. I’ll also address changes to the hero grid and the textarea. 
+
+I should keep the note about format validation concise, avoiding repetition. The empty state must communicate that it only validates format without confirming existence.
+
+**Refining the empty state section**
+
+I’m reviewing the empty state section, which currently communicates "Format, not a registry search" along with a validation disclaimer. I see that this disclaimer is repeated, which isn't ideal. The user requested that the note about format validation be concise, appearing only once beneath the input and once above the results. 
+
+The title, "Format, not a registry search," might be an important disclaimer too. I need to clarify the phrasing to ensure it's consistent without unnecessary repetition.
+
+**Adjusting the EmptyState section**
+
+I'm thinking about how to refine the EmptyState to provide more value-focused content while minimizing disclaimers. I might change the section-kicker to "A guide to the format", avoiding repetitive notices. The paragraph could convey, "Read the structure of a Company Identification Number or Limited Liability Partnership Identification Number, one field at a time," which eliminates the need for a disclaimer. 
+
+I want to highlight that no entries are uploaded and maintain clarity, as the header indicates, "Your entries stay in this browser." Let's keep the focus on usability!
+
+**Updating CSS elements**
+
+I'm considering how to enhance the design by integrating the `hero-pattern` CSS so that it's displayed behind all hero content. I notice the `global.css` body has a nice soft white gradient, using the background color `#F8FAFC`. It overlays a gentle gray, which is okay. I think I need to focus on the brand accents and also remember to update the empty-state to keep everything consistent.**Updating theme elements**
+
+I noticed earlier that the user mentioned the favicon and meta theme in `index.html`. They also described their brand palette in `src/styles/tokens.css` and `global.css`, which makes sense. I need to update the meta theme color in `index.html` since it reflects the overall theme. The old color needs to be changed to #F8FAFC. I should also check the title and other related elements in the index file.**Updating favicon and brand icon**
+
+I’m considering updating the favicon to align with the user’s request for a modular grid logo. The current green and cream colors conflict with the brand palette, so I’ll switch to a purple 2x2 modular grid. To clean up the appearance, I’ll use an inline SVG data URL for the favicon, ensuring it has a light background and rounded square shape. The header logo lacks a background, but this change will help unify the branding. I'll make sure to apply the changes effectively.**Planning unit tests and checks**
+
+I need to run unit tests and maybe lint/typecheck in parallel using developer tools. I’m considering commands like npm run lint, npm run typecheck, npm test, and possibly npm run format:check. Running all checks is essential, especially since the user requested the full suite. I’ll ensure dependencies run sequentially for E2E tests, as they need the build. So, I’ll first run the lint, typecheck, test, and format:check commands in parallel, fixing any failures as needed.**Planning build process**
+
+I need to run the build before tackling E2E. It’s important to complete that production build first! Just thinking about the steps makes me want to double-check everything to ensure that I’m not missing anything crucial. I guess I’m a little neurotic that way. So, the sequence is clear: get the build done and then move on to E2E testing. Let’s make sure everything is in order!**Running E2E Tests**
+
+I think the E2E full suite is expecting a summary. I should run a command like `npm run test:e2e` to initiate the tests. This kind of testing checks the whole application flow, which is important for finding any issues that may arise. It’ll help ensure everything works properly. I hope this runs smoothly!**Verifying source information**
+
+I noticed the prompt mentions codes verified from MCA, which seems okay. The "source caveats" mention alias records, so that's good too. The section about "historical and successor state-code aliases" from the code list looks fine. I’ll pay attention to what the notes say about valid record code conventions and matches. It might be important to mention official references, even if I haven't downloaded them myself. I think that covers everything I need to address!
+
+**Clarifying CIN rules**
+
+I’m trying to make sense of the rules around valid CIN. It seems that a valid CIN should always start with L or U, while an attempted CIN might have a listing code that is incorrect but still has a length of 21. I'm wondering if I need to clarify the classification routes for CIN further. It’s a bit complex, but I'm getting there!
+
+**Evaluating component assertion**
+
+I could consider adding a component assertion that counts exactly two after checking. Should I test with `screen.getAllByText("Format validation only — nothing is uploaded.")`? It seems the combined text inside the span might not match exactly due to the prefix, so using `getAllByText` with exact criteria may not yield the same result. I need to be cautious here to ensure the accuracy of my assertions in the test.**Running tests and formatting**
+
+I need to test the exact phrase expected: the input wrapper contains the text `"Your entries... Format validation only — nothing is uploaded."` I found two matches with regex, which is good since there shouldn’t be any others. Now I want to ensure I run Prettier format for the code. After that, it’s time to do full checks and tests again. I could maybe parallel the formatting if there’s nothing else to handle.**Running tests and checks**
+
+I need to execute the complete lint and format checks, alongside typechecking and the Playwright tests. Earlier, everything passed, which is reassuring. After the documentation and tests, there's been no new UI logic except for an added test, but I still want to ensure everything's working smoothly with the full suite again. So, I’m going to run the lint, format, typecheck, and tests in parallel to cover all bases!**Conducting final audit**
+
+I need to perform a quality audit and manually inspect changes in the files since I can't use git diff. I should check specific lines to ensure all requests are covered. The user mentioned avoiding any comment markers and the "Filesure" gradient, which I'm glad to note. I might also want to test for high contrast buttons and check for any generated files from Playwright. The user asked to clean temporary files at the end, which is important to remember!
+
+**Finalizing cleanup tasks**
+
+I need to perform a targeted cleanup, especially since destructive actions are involved. The user instructed not to use git, so I’ll use `functions.glob` to identify files with paths, specifically for "test-results/**/*". Normally, I would check these outputs and the README formatting for notes and sources. The user wants the layout, spacing, and editorial wording to remain exact. I adjusted some widths and preserved initial notes, ensuring everything is polished before finalizing!
+
+**Reviewing updates and checks**
+
+I'm considering if there are any additional forest-green accents that the user wanted updated. I used `rg` to check color tokens, but it only shows green statuses, not the specific forest shade. I might need to update the root `index` icon and double-check the markup for "Field note 01," even if it wasn't explicitly requested. It’s also good to ensure the `README` lines and formatting are correct. I can automate contrast checks with Axe, and while the end-to-end tests passed, I need to confirm there's a test for “Not encoded” text updates as well.
+
+**Considering company name criteria**
+
+I’m thinking about the company name, which needs to be 21 characters with digits before the real ID—this seems rare. For a long name like "Limited 2023 Holdings," it doesn't match exactly at 21. I could set a potential value for it. I also want to strengthen the criteria to have a minimum of 18 characters. It seems I need to test my parser by adding lines for names with digits to ensure everything works.
+
+**Modifying recognition for input**
+
+I want to add the line for "Limited 2023 Holdings" followed by a tab and some identifier. I think I need to specify line numbers where line 2 states it and line 3 has labels, while line 4 will include LLPIN. I’ll update the expected results accordingly. Alternatively, I could test `splitInput("Limited 2023 Holdings\tL...")` separately to verify one outcome. Incorporating a standalone test seems like a good idea to enhance the recognition process.**Running formatter and checks**
+
+I need to run Prettier for a full check. We've done a thorough run except for the latest parser minor updates. I should rerun the relevant units and possibly the full suite since the user asked for exact results. I'll start with running the formatter, then follow up with `npm run lint`, `typecheck`, `test`, and `format:check`. I know it feels a bit repetitive, but it’s necessary because code has changed. So, first, I’m focusing on formatting.**Considering testing strategy**
+
+I'm thinking about whether to run only targeted npm tests since there are 55 in the full suite, including one parser test. The user mentioned that all checks passed before making a small parser tweak, which makes me feel like I might need to run the full suite again to be thorough. I should set up four parallel tests, then build and perform end-to-end testing. That feels like a solid plan!**Adjusting font sizes**
+
+I’m thinking about the potential class `.input-feedback` needing a font size of 14px. The previous guideline mentioned that the body text should be 16px. It sounds like I should bump up the font sizes for inputs and text areas to 16px as well. Also, table and card values should be around 14-15px, and nothing like labels or footers should be smaller than 12px. Currently, the button font size is at 12px—are they counting the label? Hm, this looks good overall!
+
+**Considering user expectations**
+
+I think the user is likely looking for more implementation details rather than a deep dive into research. Their previous message pointed out that the source research was incomplete, and they requested official sources. It seems we provided direct URLs, which is good! Now, I just need to give a concise final mention about that to make sure I’m addressing their needs effectively. Keeping it straightforward will help!Implemented the FileSure purple branding, modular logo/favicon, hero grid, clean textarea, concise privacy notices, smooth results scrolling, and mobile result summaries. Parser updates now extract CIN/LLPINs from labels and company-name cells, strip wrapping punctuation, and give `AAA1234` one missing-hyphen error. Updated the [README](</A:/projects/cin-checker/README.md>) and [NOTES](</A:/projects/cin-checker/NOTES.md>), including `TR`.
+
+**Checks passed:** lint, format check, typecheck, build, and 56 unit/component tests. Playwright passed 5 tests; the 5,000-entry mobile run remains intentionally skipped. Desktop overflow, 320px layout, and axe accessibility checks passed.
+
+MCA pages returned 403 during retrieval, so the docs cite the official MCA and India Code sources while noting that current records should be checked for registry decisions. No Git commands were run.
