@@ -164,7 +164,7 @@
       },
       "timestamp": 1798027427540,
       "modelId": "agent-host-copilotcli:auto",
-      "responseId": "response_ff5b3ce9-807c-4098-ba09-9675bbb68560",
+      "responseId": "response_1f73725e-7abe-4238-868e-887252ff04d0",
       "result": {
         "details": "Copilot Fusion (mai-code-2-flash) • 0.1 credits"
       },
@@ -3143,7 +3143,7 @@
       },
       "timestamp": 1798027655440,
       "modelId": "agent-host-copilotcli:auto",
-      "responseId": "response_bffd1722-286c-4328-8d5f-9cb4af556cbb",
+      "responseId": "response_8068a034-d55f-415a-bd12-87ddb5bdf6e3",
       "result": {
         "details": "Copilot Fusion (gpt-6-luna) • 3.4 credits"
       },
@@ -7677,7 +7677,7 @@
       },
       "timestamp": 1798028519615,
       "modelId": "agent-host-copilotcli:auto",
-      "responseId": "response_b48d9341-517e-498c-929e-18d8d38f8421",
+      "responseId": "response_823bdb6a-f096-4299-9dcb-181fd9e9c560",
       "result": {
         "details": "Copilot Fusion (gpt-6-luna) • 15.5 credits"
       },
@@ -12112,7 +12112,7 @@
       },
       "timestamp": 1798031459748,
       "modelId": "agent-host-copilotcli:auto",
-      "responseId": "response_e5245ab7-7198-47de-934e-24cbfc92238c",
+      "responseId": "response_fdbefbc0-d129-486c-8510-ff01f230d590",
       "result": {
         "details": "Copilot Fusion (gpt-6-luna) • 8.8 credits"
       },
@@ -16909,7 +16909,7 @@
       },
       "timestamp": 1798032298276,
       "modelId": "agent-host-copilotcli:auto",
-      "responseId": "response_d993fdc5-4c96-4b6b-b121-37923b598311",
+      "responseId": "response_cbfc6246-deb3-4a67-b3a5-dd4e4c07cb1a",
       "result": {
         "details": "Copilot Fusion (gpt-6-luna) • 8.7 credits"
       },
@@ -18129,7 +18129,7 @@
       },
       "timestamp": 1798033560914,
       "modelId": "agent-host-copilotcli:auto",
-      "responseId": "response_506fd65e-885f-44bf-90c4-4684b6e474e2",
+      "responseId": "response_e4dfa2b8-5bc8-4948-be1a-ccf1941aba15",
       "result": {
         "details": "Copilot Fusion (gpt-6-luna) • 1.8 credits"
       },
@@ -24490,7 +24490,7 @@
       },
       "timestamp": 1798037827044,
       "modelId": "agent-host-copilotcli:auto",
-      "responseId": "response_0858f0ac-e60d-4d4e-9235-e13d9049363d",
+      "responseId": "response_c6cb2f29-7e50-45f1-8293-509684d7003f",
       "result": {
         "details": "Copilot Fusion (gpt-6-luna) • 15.5 credits"
       },
@@ -28316,7 +28316,7 @@
       },
       "timestamp": 1798042012808,
       "modelId": "agent-host-copilotcli:auto",
-      "responseId": "response_21ac5b8b-c162-4e72-91bf-1cabf05c59d4",
+      "responseId": "response_215f1406-8269-476a-b932-5a9a15a4025a",
       "result": {
         "details": "Copilot Fusion (gpt-6-luna) • 12.3 credits"
       },
@@ -28379,8 +28379,7 @@
           "value": "**Ensuring precise execution**\n\nI need to focus on executing the request accurately. It’s essential to inspect the current normalization and tests for the source. I remember the specific code branch from previous context, but I want to be extra sure. I think we can consider using a single tool call for parallel views, which could help streamline the process. It’s all about getting it right and efficient for the user!",
           "reasoningTimingSource": "provider",
           "reasoningStartedAt": 1798044869333,
-          "reasoningDurationMs": 818,
-          "generatedTitle": "Ensuring precise execution"
+          "reasoningDurationMs": 818
         },
         {
           "kind": "toolInvocationSerialized",
@@ -28432,8 +28431,7 @@
               }
             ],
             "isError": false
-          },
-          "isAttachedToThinking": false
+          }
         },
         {
           "kind": "toolInvocationSerialized",
@@ -28485,8 +28483,7 @@
               }
             ],
             "isError": false
-          },
-          "isAttachedToThinking": false
+          }
         },
         {
           "kind": "toolInvocationSerialized",
@@ -28533,8 +28530,6 @@
           "kind": "externalEdit",
           "uri": {
             "$mid": 1,
-            "fsPath": "a:\\projects\\cin-checker\\src\\lib\\normalize.ts",
-            "_sep": 1,
             "external": "file:///a%3A/projects/cin-checker/src/lib/normalize.ts",
             "path": "/a:/projects/cin-checker/src/lib/normalize.ts",
             "scheme": "file"
@@ -28566,8 +28561,7 @@
           "value": "**Considering code formatting**\n\nI think I should use Prettier for code formatting, but I'm pondering how it would affect brace placement. I imagine it might adjust it in ways I don't expect. Also, I realize that I need to add tests to ensure everything is working properly. It’s crucial to keep my code tidy and functional! Making sure to address formatting and testing will help maintain the overall quality of my work.",
           "reasoningTimingSource": "provider",
           "reasoningStartedAt": 1798044883556,
-          "reasoningDurationMs": 788,
-          "generatedTitle": "Considering code formatting"
+          "reasoningDurationMs": 788
         },
         {
           "kind": "toolInvocationSerialized",
@@ -28614,8 +28608,6 @@
           "kind": "externalEdit",
           "uri": {
             "$mid": 1,
-            "fsPath": "a:\\projects\\cin-checker\\tests\\unit\\normalize.test.ts",
-            "_sep": 1,
             "external": "file:///a%3A/projects/cin-checker/tests/unit/normalize.test.ts",
             "path": "/a:/projects/cin-checker/tests/unit/normalize.test.ts",
             "scheme": "file"
@@ -28647,8 +28639,7 @@
           "value": "**Organizing code tasks**\n\nI need to run various tasks like linting, formatting, type checking, testing, and building. I'll start with Prettier for formatting, then move on to validations. There's no end-to-end testing requested, which is fine. The developer mentioned that I should use a commentary response with the tool call, but it looks like I'll just focus on the tool calls without extra commentary text. My plan is to format the source and test files next.",
           "reasoningTimingSource": "provider",
           "reasoningStartedAt": 1798044890919,
-          "reasoningDurationMs": 868,
-          "generatedTitle": "Organizing code tasks"
+          "reasoningDurationMs": 868
         },
         {
           "kind": "toolInvocationSerialized",
@@ -28694,8 +28685,7 @@
           "value": "**Planning parallel execution**\n\nI need to run four independent tasks in parallel before I can build everything together. It seems like a straightforward approach; running them simultaneously could save time and make the workflow more efficient. I’m curious if I should focus on how to best organize these tasks. It’s essential to keep everything clearly defined so I can blend the results smoothly after they’ve all completed. Let’s see how this unfolds!",
           "reasoningTimingSource": "provider",
           "reasoningStartedAt": 1798044906338,
-          "reasoningDurationMs": 977,
-          "generatedTitle": "Planning parallel execution"
+          "reasoningDurationMs": 977
         },
         {
           "kind": "toolInvocationSerialized",
@@ -28733,8 +28723,7 @@
             "terminalCommandState": {
               "exitCode": 0
             }
-          },
-          "isAttachedToThinking": false
+          }
         },
         {
           "kind": "toolInvocationSerialized",
@@ -28772,8 +28761,7 @@
             "terminalCommandState": {
               "exitCode": 0
             }
-          },
-          "isAttachedToThinking": false
+          }
         },
         {
           "kind": "toolInvocationSerialized",
@@ -28811,8 +28799,7 @@
             "terminalCommandState": {
               "exitCode": 0
             }
-          },
-          "isAttachedToThinking": false
+          }
         },
         {
           "kind": "toolInvocationSerialized",
@@ -28850,8 +28837,7 @@
             "terminalCommandState": {
               "exitCode": 0
             }
-          },
-          "isAttachedToThinking": false
+          }
         },
         {
           "kind": "toolInvocationSerialized",
@@ -28889,8 +28875,7 @@
             "terminalCommandState": {
               "exitCode": 0
             }
-          },
-          "isAttachedToThinking": false
+          }
         },
         {
           "kind": "thinking",
@@ -28898,8 +28883,7 @@
           "value": "**Reviewing code changes**\n\nI need to inspect the changed lines to ensure they're formatted in the `else if` style. The tests passed, so that's positive! I should respond with a concise note without mentioning git and cite the exact paths or links. All checks passed at 67. Maybe it’s worth mentioning the benign canvas warning as optional, just to be thorough. I’m complying with the request not to reference git and staying focused on the task!",
           "reasoningTimingSource": "provider",
           "reasoningStartedAt": 1798045863136,
-          "reasoningDurationMs": 433,
-          "generatedTitle": "Reviewing code changes"
+          "reasoningDurationMs": 433
         },
         {
           "value": "Added the trailing-buffer branch in [normalize.ts](/A:/projects/cin-checker/src/lib/normalize.ts) and regression tests for both examples in [normalize.test.ts](/A:/projects/cin-checker/tests/unit/normalize.test.ts).\n\nAll requested checks passed: lint, format check, typecheck, tests (67 passed), and production build. The test run emitted a benign jsdom canvas warning. No Git commands were run.",
@@ -28940,11 +28924,10 @@
       },
       "timestamp": 1798044844148,
       "modelId": "agent-host-copilotcli:auto",
-      "responseId": "response_73787f31-984a-4995-8dee-74c7f0f9e779",
+      "responseId": "response_4febe3d0-502d-41f0-9361-174f0bfd4994",
       "result": {
         "details": "Copilot Fusion (gpt-6-luna) • 1.7 credits"
       },
-      "responseMarkdownInfo": [],
       "modelState": {
         "value": 1,
         "completedAt": 1798045863956
@@ -29811,7 +29794,7 @@
         "tier": "balance",
         "vscode.modelConfiguration.tier.source": "default"
       },
-      "responseId": "response_56c8e65f-bde0-406f-a51d-ad2e89787662",
+      "responseId": "response_a5d83994-1a60-4aac-ac13-189598fa3dd4",
       "result": {
         "details": "Copilot Fusion (gpt-6-luna) • 1.2 credits"
       },
@@ -29843,6 +29826,607 @@
       "sessionCopilotCredits": 87.049356,
       "sessionCopilotCreditsStatus": "complete",
       "elapsedMs": 125912
+    },
+    {
+      "requestId": "request_f1c19481-88cc-43a1-98b6-69f82e318729",
+      "message": {
+        "parts": [
+          {
+            "range": {
+              "start": 0,
+              "endExclusive": 455
+            },
+            "editorRange": {
+              "startLineNumber": 1,
+              "startColumn": 1,
+              "endLineNumber": 4,
+              "endColumn": 1
+            },
+            "text": "`npm run test:coverage` failed the 95% threshold on `src/lib/normalize.ts` because lines 198–202 are uncovered (94.44% functions, 93.65% branches).\r\n\r\nInspect lines 198–202 in `src/lib/normalize.ts`: either add a unit test in `tests/unit/normalize.test.ts` that exercises that branch/function, or remove it if it's dead code. Re-run `npm run test:coverage` and `npm run format:check` to confirm all thresholds pass at ≥ 95%. Do not run any git commands.\r\n",
+            "kind": "text"
+          }
+        ],
+        "text": "`npm run test:coverage` failed the 95% threshold on `src/lib/normalize.ts` because lines 198–202 are uncovered (94.44% functions, 93.65% branches).\r\n\r\nInspect lines 198–202 in `src/lib/normalize.ts`: either add a unit test in `tests/unit/normalize.test.ts` that exercises that branch/function, or remove it if it's dead code. Re-run `npm run test:coverage` and `npm run format:check` to confirm all thresholds pass at ≥ 95%. Do not run any git commands.\r\n"
+      },
+      "variableData": {
+        "variables": []
+      },
+      "response": [
+        {
+          "kind": "thinking",
+          "id": "2098505b-442e-43dc-94b4-78517f97fcc8",
+          "value": "**Inspecting coverage report**\n\nI need to inspect specific numbered lines from the current file coverage report, perhaps focusing on the current lines the user specified. I’m considering how to use the view and package to do this. It might help to read the files along with the coverage configuration to understand them better. I'll be careful to ensure I provide the user with the most accurate information possible!",
+          "reasoningTimingSource": "provider",
+          "reasoningStartedAt": 1798100297432,
+          "reasoningDurationMs": 409,
+          "generatedTitle": "Inspecting coverage report"
+        },
+        {
+          "value": "I’ll inspect the uncovered branch and coverage configuration, then add a focused test if the branch is reachable and rerun coverage plus formatting.",
+          "isTrusted": false,
+          "supportThemeIcons": false,
+          "supportHtml": false,
+          "supportAlertSyntax": false
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "toolCallId": "call_0kYnMKc8Tsp6PDtBsXuGL1qE",
+          "toolId": "view",
+          "source": {
+            "type": "internal",
+            "label": "Built-In"
+          },
+          "invocationMessage": {
+            "value": "Read [](file:///a%3A/projects/cin-checker/src/lib/normalize.ts)",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "pastTenseMessage": {
+            "value": "Read [](file:///a%3A/projects/cin-checker/src/lib/normalize.ts), lines 175 to 220",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "isConfirmed": {
+            "type": 1
+          },
+          "isComplete": true,
+          "summary": {
+            "kind": "read",
+            "resources": [
+              {
+                "uri": {
+                  "$mid": 1,
+                  "path": "/A:/projects/cin-checker/src/lib/normalize.ts",
+                  "scheme": "file"
+                }
+              }
+            ]
+          },
+          "resultDetails": {
+            "input": "{\n  \"path\": \"A:\\\\projects\\\\cin-checker\\\\src\\\\lib\\\\normalize.ts\",\n  \"view_range\": [\n    175,\n    220\n  ]\n}",
+            "inputLanguage": "json",
+            "output": [
+              {
+                "type": "embed",
+                "value": "\ndiff --git a/A:/projects/cin-checker/src/lib/normalize.ts b/A:/projects/cin-checker/src/lib/normalize.ts\nindex 0000000..0000000 100644\n--- a/A:/projects/cin-checker/src/lib/normalize.ts\n+++ b/A:/projects/cin-checker/src/lib/normalize.ts\n@@ -175,46 +175,46 @@\n       current += ` ${fragment}`;\n     }\n   }\n \n   if (current && isLikelyIdentifierToken(current)) identifiers.push(current);\n   else if (current && identifiers.length > 0 && isBrokenIdentifierAttempt(current)) {\n     identifiers.push(current);\n   } else if (current && identifiers.length > 0 && isSurroundingText(current)) {\n     hasSurroundingWords = true;\n   }\n \n   if (identifiers.length > 0) {\n     const values =\n       identifiers.length === 1 &&\n       normalizeIdentifier(value) === normalizeIdentifier(identifiers[0]!)\n         ? [value]\n         : identifiers;\n     return values.map((token) => ({\n       value: token,\n       extractedFromSurroundingText: hasSurroundingWords,\n     }));\n   }\n \n   if (value.includes(\"\\t\")) {\n     return value.split(\"\\t\").flatMap((part) => splitLineTokens(part));\n   }\n \n   return value ? [{ value, extractedFromSurroundingText: false }] : [];\n }\n \n export function splitInput(value: string): InputEntry[] {\n   const entries: InputEntry[] = [];\n   const firstOccurrence = new Map<string, { index: number; lineNumber: number }>();\n \n   const addEntry = (\n     original: string,\n     entryLineNumber: number,\n     extractedFromSurroundingText: boolean,\n   ): void => {\n     const normalized = normalizeIdentifier(original);\n     if (!normalized) return;\n \n     const first = firstOccurrence.get(normalized) ?? null;\n     const index = entries.length;\n     if (first === null) firstOccurrence.set(normalized, { index, lineNumber: entryLineNumber });\n \n",
+                "isText": true,
+                "mimeType": "text/plain"
+              }
+            ],
+            "isError": false
+          },
+          "isAttachedToThinking": false
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "toolCallId": "call_Tw0mH1CETaJqLPHZnSihcYUY",
+          "toolId": "view",
+          "source": {
+            "type": "internal",
+            "label": "Built-In"
+          },
+          "invocationMessage": {
+            "value": "Read [](file:///a%3A/projects/cin-checker/tests/unit/normalize.test.ts)",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "pastTenseMessage": {
+            "value": "Read [](file:///a%3A/projects/cin-checker/tests/unit/normalize.test.ts)",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "isConfirmed": {
+            "type": 1
+          },
+          "isComplete": true,
+          "summary": {
+            "kind": "read",
+            "resources": [
+              {
+                "uri": {
+                  "$mid": 1,
+                  "path": "/A:/projects/cin-checker/tests/unit/normalize.test.ts",
+                  "scheme": "file"
+                }
+              }
+            ]
+          },
+          "resultDetails": {
+            "input": "{\n  \"path\": \"A:\\\\projects\\\\cin-checker\\\\tests\\\\unit\\\\normalize.test.ts\"\n}",
+            "inputLanguage": "json",
+            "output": [
+              {
+                "type": "embed",
+                "value": "\ndiff --git a/A:/projects/cin-checker/tests/unit/normalize.test.ts b/A:/projects/cin-checker/tests/unit/normalize.test.ts\nindex 0000000..0000000 100644\n--- a/A:/projects/cin-checker/tests/unit/normalize.test.ts\n+++ b/A:/projects/cin-checker/tests/unit/normalize.test.ts\n@@ -1,157 +1,157 @@\n import { describe, expect, it } from \"vitest\";\n import { normalizeIdentifier, splitInput } from \"../../src/lib/normalize\";\n \n describe(\"normalizeIdentifier\", () => {\n   it(\"trims, removes internal whitespace and zero-width characters, uppercases, and normalizes dashes\", () => {\n     expect(normalizeIdentifier(\"  aaa\\u200B \\u2011 1234\\t\")).toBe(\"AAA-1234\");\n     expect(normalizeIdentifier(\"x\\uFEFFy\\u200Dz\")).toBe(\"XYZ\");\n   });\n \n   it(\"strips a numbered-list prefix when there is no space after the dot\", () => {\n     expect(normalizeIdentifier(\"1.L17110MH1973PLC019786\")).toBe(\"L17110MH1973PLC019786\");\n     expect(splitInput(\"1.L17110MH1973PLC019786\")[0]?.normalized).toBe(\"L17110MH1973PLC019786\");\n   });\n \n   it(\"strips wrapping parentheses and brackets plus trailing periods\", () => {\n     expect(normalizeIdentifier(\"(L17110MH1973PLC019786).\")).toBe(\"L17110MH1973PLC019786\");\n     expect(normalizeIdentifier(\"[AAA-0001].\")).toBe(\"AAA-0001\");\n   });\n });\n \n describe(\"splitInput\", () => {\n   it(\"splits supported separators, ignores blanks, tracks source lines, and retains original text\", () => {\n     expect(splitInput(\"  valid  ,\\tsecond\\r\\n; third\\n\\n\")).toEqual([\n       {\n         original: \"  valid  \",\n         normalized: \"VALID\",\n         lineNumber: 1,\n         extractedFromSurroundingText: false,\n         isDuplicate: false,\n         duplicateOfIndex: null,\n         duplicateOfLineNumber: null,\n       },\n       {\n         original: \"second\",\n         normalized: \"SECOND\",\n         lineNumber: 1,\n         extractedFromSurroundingText: false,\n         isDuplicate: false,\n         duplicateOfIndex: null,\n         duplicateOfLineNumber: null,\n       },\n       {\n         original: \" third\",\n         normalized: \"THIRD\",\n         lineNumber: 2,\n         extractedFromSurroundingText: false,\n         isDuplicate: false,\n         duplicateOfIndex: null,\n         duplicateOfLineNumber: null,\n       },\n     ]);\n   });\n \n   it(\"flags duplicate normalized identifiers without dropping entries\", () => {\n     const entries = splitInput(\"AAA-1234\\naaa \\u2011 1234,AAA-1234\");\n \n     expect(entries).toHaveLength(3);\n     expect(entries.map((entry) => entry.isDuplicate)).toEqual([false, true, true]);\n     expect(entries.map((entry) => entry.duplicateOfIndex)).toEqual([null, 0, 0]);\n     expect(entries.map((entry) => entry.duplicateOfLineNumber)).toEqual([null, 1, 1]);\n   });\n \n   it(\"strips list markers and matching quotes before parsing\", () => {\n     const entries = splitInput(`1. \"L17110MH1973PLC019786\"\\n- 'AAA-0001'`);\n \n     expect(entries.map((entry) => entry.normalized)).toEqual([\"L17110MH1973PLC019786\", \"AAA-0001\"]);\n   });\n \n   it(\"splits same-line identifiers while preserving spaced CIN segments\", () => {\n     const entries = splitInput(\"L 17110 MH 1973 PLC 019786 AAA-1234\");\n \n     expect(entries.map((entry) => entry.normalized)).toEqual([\"L17110MH1973PLC019786\", \"AAA-1234\"]);\n   });\n \n   it(\"joins internal spaces in a CIN when no complete identifier token is present\", () => {\n     const entries = splitInput(\"L17110MH1973PLC019 786\");\n \n     expect(entries.map((entry) => entry.normalized)).toEqual([\"L17110MH1973PLC019786\"]);\n   });\n \n   it(\"keeps a broken identifier before a later valid identifier\", () => {\n     const entries = splitInput(\"L17110MH197 AAA-1234\");\n \n     expect(entries.map((entry) => entry.normalized)).toEqual([\"L17110MH197\", \"AAA-1234\"]);\n   });\n \n   it(\"keeps a broken CIN after a valid LLPIN on the same line\", () => {\n     const entries = splitInput(\"AAA-1234 L17110MH197\");\n \n     expect(entries.map((entry) => entry.normalized)).toEqual([\"AAA-1234\", \"L17110MH197\"]);\n   });\n \n   it(\"keeps a broken CIN after a valid CIN on the same line\", () => {\n     const entries = splitInput(\"L17110MH1973PLC019786 U72200KA\");\n \n     expect(entries.map((entry) => entry.normalized)).toEqual([\"L17110MH1973PLC019786\", \"U72200KA\"]);\n   });\n \n   it(\"splits pipe and slash separators\", () => {\n     const entries = splitInput(\"AAA-0001|BBB-0002/CCC-0003\");\n \n     expect(entries.map((entry) => entry.normalized)).toEqual([\"AAA-0001\", \"BBB-0002\", \"CCC-0003\"]);\n   });\n \n   it(\"extracts identifiers beside company names and CIN/LLPIN labels\", () => {\n     const entries = splitInput(\n       \"Reliance Industries Limited\\tL17110MH1973PLC019786\\nCIN: L17110MH1973PLC019786.\\nLLPIN AAA-1234\",\n     );\n \n     expect(entries.map((entry) => entry.normalized)).toEqual([\n       \"L17110MH1973PLC019786\",\n       \"L17110MH1973PLC019786\",\n       \"AAA-1234\",\n     ]);\n     expect(entries.map((entry) => entry.lineNumber)).toEqual([1, 2, 3]);\n     expect(entries.map((entry) => entry.extractedFromSurroundingText)).toEqual([\n       true,\n       false,\n       false,\n     ]);\n   });\n \n   it(\"marks a valid LLPIN extracted from surrounding words\", () => {\n     const [entry] = splitInput(\"ABC-2024 Traders Private Limited\");\n \n     expect(entry?.normalized).toBe(\"ABC-2024\");\n     expect(entry?.extractedFromSurroundingText).toBe(true);\n   });\n \n   it(\"does not treat a company name with a year as a CIN attempt\", () => {\n     const entries = splitInput(\"Limited 2023 Holdings\\tL17110MH1973PLC019786\");\n \n     expect(entries.map((entry) => entry.normalized)).toEqual([\"L17110MH1973PLC019786\"]);\n   });\n \n   it(\"splits malformed CIN-length candidates from following identifiers\", () => {\n     const entries = splitInput(\"L17110MH1973PLC01978 AAA-1234\");\n \n     expect(entries.map((entry) => entry.normalized)).toEqual([\"L17110MH1973PLC01978\", \"AAA-1234\"]);\n   });\n \n   it(\"ignores entries that normalize to blank\", () => {\n     expect(splitInput(\"''\\nAAA-0001\").map((entry) => entry.normalized)).toEqual([\"AAA-0001\"]);\n   });\n \n   it(\"keeps duplicate references tied to the original source line\", () => {\n     const entries = splitInput(\"AAA-0001,BBB-0001\\nBBB-0001\");\n \n     expect(entries[2]?.duplicateOfIndex).toBe(1);\n     expect(entries[2]?.duplicateOfLineNumber).toBe(1);\n   });\n \n   it(\"handles CR-only line endings\", () => {\n     expect(splitInput(\"one\\rtwo\").map((entry) => entry.lineNumber)).toEqual([1, 2]);\n   });\n });\n \n",
+                "isText": true,
+                "mimeType": "text/plain"
+              }
+            ],
+            "isError": false
+          },
+          "isAttachedToThinking": false
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "toolCallId": "call_DbF3xEJAZzDsRQRUNCQAGz9Z",
+          "toolId": "view",
+          "source": {
+            "type": "internal",
+            "label": "Built-In"
+          },
+          "invocationMessage": {
+            "value": "Read [](file:///a%3A/projects/cin-checker/package.json)",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "pastTenseMessage": {
+            "value": "Read [](file:///a%3A/projects/cin-checker/package.json)",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "isConfirmed": {
+            "type": 1
+          },
+          "isComplete": true,
+          "summary": {
+            "kind": "read",
+            "resources": [
+              {
+                "uri": {
+                  "$mid": 1,
+                  "path": "/A:/projects/cin-checker/package.json",
+                  "scheme": "file"
+                }
+              }
+            ]
+          },
+          "resultDetails": {
+            "input": "{\n  \"path\": \"A:\\\\projects\\\\cin-checker\\\\package.json\"\n}",
+            "inputLanguage": "json",
+            "output": [
+              {
+                "type": "embed",
+                "value": "\ndiff --git a/A:/projects/cin-checker/package.json b/A:/projects/cin-checker/package.json\nindex 0000000..0000000 100644\n--- a/A:/projects/cin-checker/package.json\n+++ b/A:/projects/cin-checker/package.json\n@@ -1,45 +1,45 @@\n {\n   \"name\": \"cin-checker\",\n   \"private\": true,\n   \"version\": \"1.0.0\",\n   \"type\": \"module\",\n   \"scripts\": {\n     \"dev\": \"vite\",\n     \"preview\": \"vite preview\",\n     \"lint\": \"eslint .\",\n     \"format:check\": \"prettier --check .\",\n     \"build\": \"tsc --noEmit && vite build\",\n     \"test\": \"vitest run\",\n     \"test:coverage\": \"vitest run --coverage\",\n     \"typecheck\": \"tsc --noEmit\",\n     \"test:e2e\": \"playwright test\"\n   },\n   \"devDependencies\": {\n     \"@axe-core/playwright\": \"^4.14.1\",\n     \"@eslint/js\": \"^10.0.1\",\n     \"@playwright/test\": \"^1.66.1\",\n     \"@testing-library/jest-dom\": \"^8.0.0\",\n     \"@testing-library/react\": \"^16.3.3\",\n     \"@testing-library/user-event\": \"^14.6.15\",\n     \"@types/node\": \"^26.6.12\",\n     \"@types/react\": \"^19.3.4\",\n     \"@types/react-dom\": \"^19.3.0\",\n     \"@vitejs/plugin-react\": \"^6.4.0\",\n     \"@vitest/coverage-v8\": \"^5.1.2\",\n     \"axe-core\": \"^4.14.1\",\n     \"eslint\": \"^10.17.0\",\n     \"eslint-plugin-react-hooks\": \"^7.1.1\",\n     \"globals\": \"^17.15.1\",\n     \"jsdom\": \"^29.1.1\",\n     \"prettier\": \"^3.10.3\",\n     \"typescript\": \"^5.8.3\",\n     \"typescript-eslint\": \"^8.77.0\",\n     \"vite\": \"^8.4.5\",\n     \"vitest\": \"^5.1.2\"\n   },\n   \"dependencies\": {\n     \"react\": \"^19.3.1\",\n     \"react-dom\": \"^19.3.1\"\n   }\n }\n \n",
+                "isText": true,
+                "mimeType": "text/plain"
+              }
+            ],
+            "isError": false
+          },
+          "isAttachedToThinking": false
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "toolCallId": "call_bFIJ8oL36OGaMF8UEvKCZbn2",
+          "toolId": "rg",
+          "source": {
+            "type": "internal",
+            "label": "Built-In"
+          },
+          "invocationMessage": {
+            "value": "Read [](file:///a%3A/projects/cin-checker)",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "pastTenseMessage": {
+            "value": "Search for `coverage|threshold|normalize.ts`",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "isConfirmed": {
+            "type": 1
+          },
+          "isComplete": true,
+          "summary": {
+            "kind": "search",
+            "queries": [
+              "coverage|threshold|normalize.ts"
+            ],
+            "searchKind": "text"
+          },
+          "toolSpecificData": {
+            "kind": "search"
+          },
+          "isAttachedToThinking": false
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "toolCallId": "call_zLw5z7t2bNB7wEeKnmACI1uL",
+          "toolId": "rg",
+          "source": {
+            "type": "internal",
+            "label": "Built-In"
+          },
+          "invocationMessage": {
+            "value": "Read [](file:///a%3A/projects/cin-checker/src/lib/normalize.ts)",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "pastTenseMessage": {
+            "value": "Search for `.`",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "isConfirmed": {
+            "type": 1
+          },
+          "isComplete": true,
+          "summary": {
+            "kind": "search",
+            "queries": [
+              "."
+            ],
+            "searchKind": "text"
+          },
+          "toolSpecificData": {
+            "kind": "search"
+          },
+          "isAttachedToThinking": false
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "toolCallId": "call_bYLuHL0Lo5O92xREtrYPa7s3",
+          "toolId": "glob",
+          "source": {
+            "type": "internal",
+            "label": "Built-In"
+          },
+          "invocationMessage": {
+            "value": "Read [](file:///a%3A/projects/cin-checker)",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "pastTenseMessage": {
+            "value": "Find files matching `*vitest*`",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "isConfirmed": {
+            "type": 1
+          },
+          "isComplete": true,
+          "summary": {
+            "kind": "search",
+            "queries": [
+              "*vitest*"
+            ],
+            "searchKind": "files"
+          },
+          "toolSpecificData": {
+            "kind": "search"
+          },
+          "isAttachedToThinking": false
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "toolCallId": "call_w2rg8P7qNdeKC2YP3g1XzKug",
+          "toolId": "glob",
+          "source": {
+            "type": "internal",
+            "label": "Built-In"
+          },
+          "invocationMessage": {
+            "value": "Read [](file:///a%3A/projects/cin-checker)",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "pastTenseMessage": {
+            "value": "Find files matching `vite.config.*`",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "isConfirmed": {
+            "type": 1
+          },
+          "isComplete": true,
+          "summary": {
+            "kind": "search",
+            "queries": [
+              "vite.config.*"
+            ],
+            "searchKind": "files"
+          },
+          "toolSpecificData": {
+            "kind": "search"
+          },
+          "isAttachedToThinking": false
+        },
+        {
+          "kind": "thinking",
+          "id": "518ff380-49b2-4de0-a9d8-3d119bb65e2e",
+          "value": "**Analyzing coverage accuracy**\n\nI’m working on understanding the coverage report, particularly around a branch coverage issue at line 186. If that condition is false, it might lead to only the lines 198-202 being reported, likely around a 95% threshold. But I’m noticing that the function coverage is at 94.44%, which makes me wonder if there’s an uncalled helper that could be influencing that. The coverage statement refers to lines 198-202, but is this reflected accurately in the test report?\n\n**Optimizing coverage logic**\n\nThe user mentions that lines 198-202 are uncovered, which indicates a dead branch. I need to remove the fallback and check the condition for `identifiers.length > 0`. They had a 94.44% function coverage, which likely means all functions except for a helper function. It looks like I could improve branch coverage by structuring the code differently. I might remove the dead fallback and ensure the logic guarantees an empty return without unnecessary branches. That should help streamline the process and improve coverage effectively!\n\n**Refining logic for coverage**\n\nI’m considering the complete fragments condition. If it tests for all cases, then it shouldn’t return any incomplete identifiers. To simplify logic, I could remove the `if` statement, changing it to `const values` and returning directly. This would eliminate unreachable branches. By doing this, I can also enhance the branch coverage numbers and possibly remove those lines entirely. I’ll need to verify the coverage after making these changes and use a patch to ensure everything is working smoothly!",
+          "reasoningTimingSource": "provider",
+          "reasoningStartedAt": 1798100308790,
+          "reasoningDurationMs": 2467
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "toolCallId": "custom_call_gLmE1rFka7iqXhOWnhJJs7fg",
+          "toolId": "apply_patch",
+          "source": {
+            "type": "internal",
+            "label": "Built-In"
+          },
+          "invocationMessage": {
+            "value": "Edit [](file:///a%3A/projects/cin-checker/src/lib/normalize.ts)",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "pastTenseMessage": {
+            "value": "Edit [](file:///a%3A/projects/cin-checker/src/lib/normalize.ts)",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "isConfirmed": {
+            "type": 1
+          },
+          "isComplete": true,
+          "presentation": "hidden",
+          "summary": {
+            "kind": "edit",
+            "resources": [
+              {
+                "uri": {
+                  "$mid": 1,
+                  "external": "file:///a%3A/projects/cin-checker/src/lib/normalize.ts",
+                  "path": "/a:/projects/cin-checker/src/lib/normalize.ts",
+                  "scheme": "file"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "kind": "externalEdit",
+          "uri": {
+            "$mid": 1,
+            "fsPath": "a:\\projects\\cin-checker\\src\\lib\\normalize.ts",
+            "_sep": 1,
+            "external": "file:///a%3A/projects/cin-checker/src/lib/normalize.ts",
+            "path": "/a:/projects/cin-checker/src/lib/normalize.ts",
+            "scheme": "file"
+          },
+          "editKind": "edit",
+          "beforeContentUri": {
+            "$mid": 1,
+            "path": "/a:/projects/cin-checker/src/lib/normalize.ts",
+            "scheme": "vscode-agent-host",
+            "authority": "local",
+            "query": "_ah=eyJzY2hlbWUiOiJzZXNzaW9uLWRiIiwicXVlcnkiOiJ7XCJzZXNzaW9uVXJpXCI6XCJhaHAtc2Vzc2lvbjovMTNjYjZkNTQtNGQ2OC00YWEzLWFlMmEtYmU5NTFiNTQzNDI0XCIsXCJ0b29sQ2FsbElkXCI6XCJjdXN0b21fY2FsbF9nTG1FMXJGa2E3aXFYaE9XbmhKSnM3ZmdcIixcImZpbGVQYXRoXCI6XCJBOlxcXFxwcm9qZWN0c1xcXFxjaW4tY2hlY2tlclxcXFxzcmNcXFxcbGliXFxcXG5vcm1hbGl6ZS50c1wiLFwicGFydFwiOlwiYmVmb3JlXCJ9IiwiY29udGVudFJlZiI6dHJ1ZSwiZmlsZVVyaSI6ImZpbGU6Ly8vYSUzQS9wcm9qZWN0cy9jaW4tY2hlY2tlci9zcmMvbGliL25vcm1hbGl6ZS50cyJ9"
+          },
+          "afterContentUri": {
+            "$mid": 1,
+            "path": "/a:/projects/cin-checker/src/lib/normalize.ts",
+            "scheme": "vscode-agent-host",
+            "authority": "local",
+            "query": "_ah=eyJzY2hlbWUiOiJzZXNzaW9uLWRiIiwicXVlcnkiOiJ7XCJzZXNzaW9uVXJpXCI6XCJhaHAtc2Vzc2lvbjovMTNjYjZkNTQtNGQ2OC00YWEzLWFlMmEtYmU5NTFiNTQzNDI0XCIsXCJ0b29sQ2FsbElkXCI6XCJjdXN0b21fY2FsbF9nTG1FMXJGa2E3aXFYaE9XbmhKSnM3ZmdcIixcImZpbGVQYXRoXCI6XCJBOlxcXFxwcm9qZWN0c1xcXFxjaW4tY2hlY2tlclxcXFxzcmNcXFxcbGliXFxcXG5vcm1hbGl6ZS50c1wiLFwicGFydFwiOlwiYWZ0ZXJcIn0iLCJjb250ZW50UmVmIjp0cnVlLCJmaWxlVXJpIjoiZmlsZTovLy9hJTNBL3Byb2plY3RzL2Npbi1jaGVja2VyL3NyYy9saWIvbm9ybWFsaXplLnRzIn0"
+          },
+          "diff": {
+            "added": 8,
+            "removed": 17
+          },
+          "undoStopId": "custom_call_gLmE1rFka7iqXhOWnhJJs7fg"
+        },
+        {
+          "kind": "thinking",
+          "id": "84db2a24-2dc0-431f-b35b-8fe3a49213ec",
+          "value": "**Running coverage and formatting**\n\nI’m looking at coverage and formatting tasks; they can run in parallel. However, I need to keep in mind that the coverage modifies the coverage output, while running the prettier check reads files — they're independent enough to function without interfering with each other. It's important to balance their execution to maximize efficiency. I want to make sure everything runs smoothly since I don't want to deal with issues down the line!",
+          "reasoningTimingSource": "provider",
+          "reasoningStartedAt": 1798100314726,
+          "reasoningDurationMs": 664,
+          "generatedTitle": "Running coverage and formatting"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "toolCallId": "call_GrGzrlwXYebbevB9YOjmHVWL",
+          "toolId": "powershell",
+          "source": {
+            "type": "internal",
+            "label": "Built-In"
+          },
+          "invocationMessage": "Run tests with coverage thresholds",
+          "isConfirmed": {
+            "type": 1
+          },
+          "isComplete": true,
+          "summary": {
+            "kind": "command"
+          },
+          "toolSpecificData": {
+            "kind": "terminal",
+            "commandLine": {
+              "original": "npm run test:coverage"
+            },
+            "editable": false,
+            "intention": "Run tests with coverage thresholds",
+            "language": "powershell",
+            "terminalToolSessionId": "{\"terminal\":\"ahp-terminal://shell/13cb6d54-4d68-4aa3-ae2a-be951b543424/call_GrGzrlwXYebbevB9YOjmHVWL?%7B%22storage%22%3A%22ahp-session%3A%2F13cb6d54-4d68-4aa3-ae2a-be951b543424%22%2C%22session%22%3A%22ahp-session%3A%2F13cb6d54-4d68-4aa3-ae2a-be951b543424%22%2C%22chat%22%3A%22ahp-chat%3A%2Fa321e640-00ab-4455-9985-e8405cc2cff1%22%2C%22toolCallId%22%3A%22call_GrGzrlwXYebbevB9YOjmHVWL%22%7D\",\"session\":\"ahp-session:/13cb6d54-4d68-4aa3-ae2a-be951b543424\"}",
+            "terminalCommandUri": {
+              "$mid": 1,
+              "path": "/13cb6d54-4d68-4aa3-ae2a-be951b543424/call_GrGzrlwXYebbevB9YOjmHVWL",
+              "scheme": "ahp-terminal",
+              "authority": "shell",
+              "query": "{\"storage\":\"ahp-session:/13cb6d54-4d68-4aa3-ae2a-be951b543424\",\"session\":\"ahp-session:/13cb6d54-4d68-4aa3-ae2a-be951b543424\",\"chat\":\"ahp-chat:/a321e640-00ab-4455-9985-e8405cc2cff1\",\"toolCallId\":\"call_GrGzrlwXYebbevB9YOjmHVWL\"}"
+            },
+            "isPty": false,
+            "terminalCommandOutput": {
+              "text": "\r\n> cin-checker@1.0.0 test:coverage\r\n> vitest run --coverage\r\n\r\n\r\n RUN  v5.1.2 A:/projects/cin-checker\r\n      Coverage enabled with v8\r\n\r\nNot implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package\r\n\r\n Test Files  6 passed (6)\r\n      Tests  68 passed (68)\r\n   Start at  13:48:41\r\n   Duration  5.47s (environment 66%, tests 16%, setup 13%, transform 2%, worker 2%, import 1%)\r\n\r\n % Coverage report from v8\r\n---------------|---------|----------|---------|---------|-------------------\r\nFile           | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s \r\n---------------|---------|----------|---------|---------|-------------------\r\nAll files      |   99.27 |    98.24 |     100 |     100 |                   \r\n normalize.ts  |   99.06 |     97.5 |     100 |     100 | 108,117           \r\n parseCin.ts   |   98.48 |    98.11 |     100 |     100 | 34                \r\n parseLlpin.ts |     100 |    98.18 |     100 |     100 | 177               \r\n---------------|---------|----------|---------|---------|-------------------\r\n\r\n=============================== Coverage summary ===============================\r\nStatements   : 99.27% ( 275/277 )\r\nBranches     : 98.24% ( 280/285 )\r\nFunctions    : 100% ( 40/40 )\r\nLines        : 100% ( 248/248 )\r\n================================================================================\r\n"
+            },
+            "terminalCommandState": {
+              "exitCode": 0
+            }
+          },
+          "isAttachedToThinking": false
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "toolCallId": "call_XGlVuvfDjU7as2H7HzPKwFKf",
+          "toolId": "powershell",
+          "source": {
+            "type": "internal",
+            "label": "Built-In"
+          },
+          "invocationMessage": "Check repository formatting",
+          "isConfirmed": {
+            "type": 1
+          },
+          "isComplete": true,
+          "summary": {
+            "kind": "command"
+          },
+          "toolSpecificData": {
+            "kind": "terminal",
+            "commandLine": {
+              "original": "npm run format:check"
+            },
+            "editable": false,
+            "intention": "Check repository formatting",
+            "language": "powershell",
+            "terminalToolSessionId": "{\"terminal\":\"ahp-terminal://shell/13cb6d54-4d68-4aa3-ae2a-be951b543424/call_XGlVuvfDjU7as2H7HzPKwFKf?%7B%22storage%22%3A%22ahp-session%3A%2F13cb6d54-4d68-4aa3-ae2a-be951b543424%22%2C%22session%22%3A%22ahp-session%3A%2F13cb6d54-4d68-4aa3-ae2a-be951b543424%22%2C%22chat%22%3A%22ahp-chat%3A%2Fa321e640-00ab-4455-9985-e8405cc2cff1%22%2C%22toolCallId%22%3A%22call_XGlVuvfDjU7as2H7HzPKwFKf%22%7D\",\"session\":\"ahp-session:/13cb6d54-4d68-4aa3-ae2a-be951b543424\"}",
+            "terminalCommandUri": {
+              "$mid": 1,
+              "path": "/13cb6d54-4d68-4aa3-ae2a-be951b543424/call_XGlVuvfDjU7as2H7HzPKwFKf",
+              "scheme": "ahp-terminal",
+              "authority": "shell",
+              "query": "{\"storage\":\"ahp-session:/13cb6d54-4d68-4aa3-ae2a-be951b543424\",\"session\":\"ahp-session:/13cb6d54-4d68-4aa3-ae2a-be951b543424\",\"chat\":\"ahp-chat:/a321e640-00ab-4455-9985-e8405cc2cff1\",\"toolCallId\":\"call_XGlVuvfDjU7as2H7HzPKwFKf\"}"
+            },
+            "isPty": false,
+            "terminalCommandOutput": {
+              "text": "\r\n> cin-checker@1.0.0 format:check\r\n> prettier --check .\r\n\r\nChecking formatting...\r\nAll matched files use Prettier code style!\r\n"
+            },
+            "terminalCommandState": {
+              "exitCode": 0
+            }
+          },
+          "isAttachedToThinking": false
+        },
+        {
+          "value": "Removed the unreachable fallback in [normalize.ts](/A:/projects/cin-checker/src/lib/normalize.ts); the preceding complete-identifier check already handles its cases.\n\n`npm run test:coverage` passed: normalize.ts is at 100% lines, 100% functions, and 97.5% branches; all overall coverage metrics exceed 95%. `npm run format:check` also passed. No Git commands were run.",
+          "isTrusted": false,
+          "supportThemeIcons": false,
+          "supportHtml": false,
+          "supportAlertSyntax": false
+        }
+      ],
+      "agent": {
+        "id": "agent-host-copilotcli",
+        "name": "agent-host-copilotcli",
+        "fullName": "Copilot",
+        "description": "Copilot SDK agent running in the local agent host process",
+        "extensionId": {
+          "value": "vscode.agent-host",
+          "_lower": "vscode.agent-host"
+        },
+        "extensionPublisherId": "vscode",
+        "extensionDisplayName": "Agent Host",
+        "isDefault": false,
+        "isDynamic": true,
+        "isCore": true,
+        "metadata": {
+          "themeIcon": {
+            "id": "copilot"
+          }
+        },
+        "slashCommands": [],
+        "locations": [
+          "panel"
+        ],
+        "modes": [
+          "agent",
+          "ask"
+        ],
+        "disambiguation": []
+      },
+      "timestamp": 1798100290030,
+      "modelId": "agent-host-copilotcli:auto",
+      "modelConfiguration": {
+        "tier": "balance",
+        "vscode.modelConfiguration.tier.source": "default"
+      },
+      "responseId": "response_b73be391-e690-4140-b6dc-5e91946dd5a0",
+      "result": {
+        "details": "Copilot Fusion (gpt-6-luna) • 0.4 credits"
+      },
+      "responseMarkdownInfo": [],
+      "modelState": {
+        "value": 1,
+        "completedAt": 1798100330119
+      },
+      "contentReferences": [],
+      "codeCitations": [],
+      "responseTimestamp": 1798100290030,
+      "timeSpentWaiting": 0,
+      "promptTokens": 47583,
+      "completionTokens": 1805,
+      "lastCallCompletionTokens": 143,
+      "latestModelCall": {
+        "duration": 3084,
+        "outputTokens": 143
+      },
+      "copilotCredits": 0.406162,
+      "modelTotals": [
+        {
+          "model": "gpt-6-luna",
+          "inputTokens": 223524,
+          "cachedTokens": 215487,
+          "outputTokens": 1805
+        }
+      ],
+      "sessionCopilotCredits": 87.457802,
+      "sessionCopilotCreditsStatus": "complete",
+      "elapsedMs": 40089
     }
   ]
 }

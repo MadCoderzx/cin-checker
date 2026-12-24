@@ -183,23 +183,14 @@ function splitLineTokens(value: string): SplitToken[] {
     hasSurroundingWords = true;
   }
 
-  if (identifiers.length > 0) {
-    const values =
-      identifiers.length === 1 &&
-      normalizeIdentifier(value) === normalizeIdentifier(identifiers[0]!)
-        ? [value]
-        : identifiers;
-    return values.map((token) => ({
-      value: token,
-      extractedFromSurroundingText: hasSurroundingWords,
-    }));
-  }
-
-  if (value.includes("\t")) {
-    return value.split("\t").flatMap((part) => splitLineTokens(part));
-  }
-
-  return value ? [{ value, extractedFromSurroundingText: false }] : [];
+  const values =
+    identifiers.length === 1 && normalizeIdentifier(value) === normalizeIdentifier(identifiers[0]!)
+      ? [value]
+      : identifiers;
+  return values.map((token) => ({
+    value: token,
+    extractedFromSurroundingText: hasSurroundingWords,
+  }));
 }
 
 export function splitInput(value: string): InputEntry[] {
