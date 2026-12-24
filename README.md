@@ -69,3 +69,10 @@ The expected format is `^[A-Z]{3}-[0-9]{4}$`, for example `AAA-0001`. The identi
 - A format-valid result is not a registry search, legal opinion, proof of incorporation, or confirmation that an identifier is active.
 
 Official references: [MCA Company Master Data](https://www.mca.gov.in/content/mca/global/en/data-and-reports/company-master-data.html) and the [Companies Act, 2013 on India Code](https://www.indiacode.nic.in/handle/123456789/2114?view_type=browse).
+
+## Project links & documentation
+
+- **Live deployment:** https://cin-checker-ecru.vercel.app/
+- **Research, assumptions & audit log:** [docs/NOTES.md](./docs/NOTES.md)
+- **AI chat transcripts:** [ai-chats/](./ai-chats/)
+
