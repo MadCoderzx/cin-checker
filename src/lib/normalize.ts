@@ -94,6 +94,15 @@ function isLikelyIdentifierToken(value: string): boolean {
   );
 }
 
+function isCompleteIdentifierToken(value: string): boolean {
+  const identifier = normalizeIdentifier(value);
+  return (
+    /^[LU]\d{5}[A-Z]{2}\d{4}[A-Z]{3}\d{6}$/u.test(identifier) ||
+    /^[A-Z]{3}-\d{4}$/u.test(identifier) ||
+    /^F\d{5}$/u.test(identifier)
+  );
+}
+
 function isBrokenIdentifierAttempt(value: string): boolean {
   const identifier = normalizeIdentifier(value);
   if (!identifier || identifier === "-" || isListMarker(value)) return false;
@@ -138,6 +147,13 @@ function splitLineTokens(value: string): SplitToken[] {
     } else {
       fragments.push(word);
     }
+  }
+
+  if (!fragments.some(isCompleteIdentifierToken)) {
+    if (value.includes("\t")) {
+      return value.split("\t").flatMap((part) => splitLineTokens(part));
+    }
+    return value ? [{ value, extractedFromSurroundingText: false }] : [];
   }
 
   const identifiers: string[] = [];

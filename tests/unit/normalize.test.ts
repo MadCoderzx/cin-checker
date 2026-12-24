@@ -72,6 +72,12 @@ describe("splitInput", () => {
     expect(entries.map((entry) => entry.normalized)).toEqual(["L17110MH1973PLC019786", "AAA-1234"]);
   });
 
+  it("joins internal spaces in a CIN when no complete identifier token is present", () => {
+    const entries = splitInput("L17110MH1973PLC019 786");
+
+    expect(entries.map((entry) => entry.normalized)).toEqual(["L17110MH1973PLC019786"]);
+  });
+
   it("keeps a broken identifier before a later valid identifier", () => {
     const entries = splitInput("L17110MH197 AAA-1234");
 

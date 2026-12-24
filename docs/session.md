@@ -32,7 +32,6 @@ Answers to your unverified items:
 
 Start building Step 1 now.
 
-
 **Assistant:**
 **Inspecting project files**
 
@@ -168,7 +167,6 @@ Step 1 looks great—I've committed it.
 Before moving on, double-check that `src/lib/` preserves leading zeros (like `000123` or `AAA-0001`) as strings and includes look-alike hints (`O`/`0`, `I`/`1`) without auto-correcting.
 
 Then proceed to Step 2: build the React UI, responsive layout (desktop table + 320px mobile stacked cards), interactive summary filter pills, expandable 6-segment CIN breakdown, copy/CSV export, and all required UI states (empty, blank submit, edited/stale results, 5,000+ pagination, and >10,000 limit warning). Match FileSure's clean, light editorial-records aesthetic. Remember not to run any git commands.
-
 
 **Assistant:**
 **Executing UI task**
@@ -511,7 +509,6 @@ We ran a thorough code and UX audit on the repo and found real edge-case bugs in
 
 Run unit/component tests and typecheck to verify everything passes. Do not run any git commands.
 
-
 **Assistant:**
 I’ll trace the existing normalization/classification, CSV, duplicate display, and mobile styles, then make targeted fixes with regression tests and rerun the requested checks.**Analyzing identifier segmentation**
 
@@ -762,7 +759,6 @@ Great job—all 47 tests and audit fixes are committed and pushed. Now complete 
 4. Update `NOTES.md` with verified format rules, the 2013 OPC rule, caveats, and the real AI/audit bugs we caught and fixed (the `axe-core` contrast token fix instead of disabling the rule, desktop table column width polish, list/quote/whitespace tokenization, specific look-alike hints, pre-2013 OPC warning, CSV BOM/line-number fixes, and mobile readability).
 
 Run all checks (`lint`, `format:check`, `typecheck`, `test`, `build`, and Playwright) to verify everything passes cleanly. Do not run any git commands.
-
 
 **Assistant:**
 I’ll inspect the project’s scripts, configs, format notes, and existing test setup first, then add the CI/docs/E2E deliverables and run the requested checks without using Git.**Evaluating testing setup**
@@ -1062,7 +1058,6 @@ One final quick polish pass before deployment:
 
 Also update `NOTES.md` with these final fixes, run all checks (`lint`, `format:check`, `typecheck`, `test`, `build`, and Playwright), and do not run any git commands.
 
-
 **Assistant:**
 **Clarifying task steps**
 
@@ -1134,7 +1129,6 @@ Keep our exact current layout, spacing, table column widths, and editorial wordi
    - Docs & Research (`README.md` & `NOTES.md`): Ensure `TR` (Tripura) is listed in the README state list, and rewrite `NOTES.md` cleanly to cite official MCA / Companies Act 2013 conventions (instead of calling codes "task-supplied") alongside the real bugs we caught and fixed.
 
 Update unit/component/E2E tests as needed, and run `lint`, `format:check`, `typecheck`, `test`, `build`, and Playwright to verify everything passes with zero contrast or overflow issues. Do not run any git commands.
-
 
 **Assistant:**
 **Analyzing table widths**
@@ -1440,7 +1434,6 @@ Fix these 5 targeted edge-case and mobile bugs (keep our current colors, fonts, 
 
 Add unit tests for the new parser cases, run `lint`, `format:check`, `typecheck`, `test`, `build`, and Playwright E2E checks to confirm everything passes. Do not run any git commands.
 
-
 **Assistant:**
 **Evaluating frontend skills**
 
@@ -1573,7 +1566,6 @@ Inside `splitLineTokens` in `src/lib/normalize.ts`, right before the trailing `e
 
 Add unit tests in `tests/unit/normalize.test.ts` for both `AAA-1234 L17110MH197` and `L17110MH1973PLC019786 U72200KA`. Keep all UI labels and styles unchanged. Run `lint`, `format:check`, `typecheck`, `test`, and `build` to verify everything passes. Do not run any git commands.
 
-
 **Assistant:**
 **Ensuring precise execution**
 
@@ -1588,3 +1580,46 @@ I need to run four independent tasks in parallel before I can build everything t
 I need to inspect the changed lines to ensure they're formatted in the `else if` style. The tests passed, so that's positive! I should respond with a concise note without mentioning git and cite the exact paths or links. All checks passed at 67. Maybe it’s worth mentioning the benign canvas warning as optional, just to be thorough. I’m complying with the request not to reference git and staying focused on the task!Added the trailing-buffer branch in [normalize.ts](/A:/projects/cin-checker/src/lib/normalize.ts) and regression tests for both examples in [normalize.test.ts](/A:/projects/cin-checker/tests/unit/normalize.test.ts).
 
 All requested checks passed: lint, format check, typecheck, tests (67 passed), and production build. The test run emitted a benign jsdom canvas warning. No Git commands were run.
+
+---
+
+## Turn 10
+
+**User:**
+One tiny 10-line fix in `src/lib/normalize.ts` caught during testing:
+When pasting `L17110MH1973PLC019 786` (a single CIN with an accidental space before `786`), `splitLineTokens` split off `786` and dropped it, leaving `L17110MH1973PLC019` (18 chars) instead of ignoring internal spaces as stated in the UI ("Spaces are ignored").
+
+Update `splitLineTokens` in `src/lib/normalize.ts` so:
+1. If a line contains at least one complete valid CIN or LLPIN alongside whitespace-separated tokens (like `L17110MH197 AAA-1234` or `AAA-1234 L17110MH197`), keep those separate tokens (including partial broken attempts) without dropping any identifier-like pieces.
+2. If a line does NOT contain any complete valid CIN/LLPIN (like `L17110MH1973PLC019 786` or `L 17110 MH 1973 PLC 019786`), collapse internal spaces into a single token (`L17110MH1973PLC019786`) instead of splitting on whitespace.
+
+Add a unit test for `L17110MH1973PLC019 786` in `tests/unit/normalize.test.ts`, run `lint`, `format:check`, `typecheck`, `test`, and `build`, and do not run any git commands.
+
+**Assistant:**
+**Inspecting patch files**
+
+I need to proceed with inspecting the patch files or current updates. It’s essential that I start with a commentary preamble before making any tool calls. I’m wondering if there’s any relevant skill needed—I’ve got some experience with frontend, but this task involves parsing, which might not match up. I'll use the "rg/view batch" for a clearer view of everything involved. Let’s see how this unfolds!I’ll inspect the current token-splitting logic and nearby normalization tests, then make the smallest change and run the requested checks.**Determining architecture solutions**
+
+I need to figure out the architecture solution for processing whitespace tokens and valid identifiers. The current algorithm breaks fragments apart, and I’m considering one prefix as valid but find its length is suspect. Then, there's another fragment to evaluate. So, if the current fragment is likely, I should push it. At the end, I have to decide if it’s valid based on all identifiers. I'll need to use regex to distinguish complete valid formats and classify them accurately.**Analyzing identifier parsing**
+
+I'm thinking about how to parse word fragments into valid identifiers, focusing on building complete candidates while also keeping track of broken attempts. There are existing methods that work, but I need a more robust solution, especially for identifiers that don't quite fit the standard shape. If I find that a fragment is about 19 characters long and could form a valid identifier with the right next fragment, it makes sense to append it before deciding on pushing it into the final list.
+
+**Exploring parsing strategies**
+
+I'm considering another approach to parse sequences by scanning for accumulations, only flushing if the current sequence is a complete and valid 21-character LLPIN. However, I’ll need to preserve broken attempts separately, especially when they're followed by valid fragments. For example, in a case like "L17110MH197 AAA-1234," if the current broken length is 11 and adding the next fragment doesn’t yield a valid identifier, I should emit the current broken attempt before moving on.
+
+**Normalizing string values**
+
+I'm thinking about whether to keep the original value compact or normalize it. The user might prefer the original entry compacted, so I should consider collapsing internal spaces into a single token instead of splitting them. However, the original input will retain spaces when split. I should note that the existing fallback returns the value as it is. To improve things, I might return it as `{value: value.replace(/\s+/gu, ""), ...}`.
+
+**Evaluating tokenization rules**
+
+I'm looking into the requirements about handling lines with valid CIN or LLPIN. If a line has them, I understand that internal spaces should collapse into a single token, but this could interfere with FCRN labels and words. I think FCRN should be treated as a complete identifier to maintain safe behaviors. The instructions specifically mention CIN/LLPIN, so I want to ensure we don't alter FCRN handling and preserve its notice. It’s important to be careful here!
+
+**Refining identifier handling**
+
+I'm considering whether to add `isCompleteIdentifierToken` to include patterns like /^F\d{5}$/. But this raises issues since a complete valid identifier should not just be about CIN or LLPIN. While it’s important to retain existing behaviors and notices, I also want to ensure that my approach doesn't break when FCRN is involved. I think it makes sense to treat FCRN as a complete entry boundary while collapsing into single tokens when there’s no valid CIN or LLPIN. It has to be consistent!The issue is that tokenization currently treats a long CIN prefix as a finished token before seeing the final spaced digits. I’ll gate whitespace splitting on a complete standalone identifier; lines with only spaced fragments will instead remain one normalized entry.**Preparing validations**
+
+I'm considering formatting the files first, and then I'll check them. It seems like I could run prettier via PowerShell to ensure everything looks good before moving on. Once that's done, I could then proceed with the validations in parallel. I want to make sure everything is organized and validated properly, so it looks neat and functions well. It’s an exciting process, and I want to get it right!Updated [normalize.ts](/A:/projects/cin-checker/src/lib/normalize.ts) to keep spaced fragments together unless a complete identifier token is present, and added the regression test in [normalize.test.ts](/A:/projects/cin-checker/tests/unit/normalize.test.ts).
+
+Lint, format check, typecheck, tests (68 passed), and build all passed. The test run showed a benign jsdom canvas warning. No Git commands were run.
