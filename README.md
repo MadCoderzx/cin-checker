@@ -75,4 +75,3 @@ Official references: [MCA Company Master Data](https://www.mca.gov.in/content/mc
 - **Live deployment:** https://cin-checker-ecru.vercel.app/
 - **Research, assumptions & audit log:** [docs/NOTES.md](./docs/NOTES.md)
 - **AI chat transcripts:** [ai-chats/](./ai-chats/)
-
