@@ -1652,3 +1652,28 @@ I’m considering the complete fragments condition. If it tests for all cases, t
 I’m looking at coverage and formatting tasks; they can run in parallel. However, I need to keep in mind that the coverage modifies the coverage output, while running the prettier check reads files — they're independent enough to function without interfering with each other. It's important to balance their execution to maximize efficiency. I want to make sure everything runs smoothly since I don't want to deal with issues down the line!Removed the unreachable fallback in [normalize.ts](/A:/projects/cin-checker/src/lib/normalize.ts); the preceding complete-identifier check already handles its cases.
 
 `npm run test:coverage` passed: normalize.ts is at 100% lines, 100% functions, and 97.5% branches; all overall coverage metrics exceed 95%. `npm run format:check` also passed. No Git commands were run.
+
+---
+
+## Turn 12
+
+**User:**
+One tiny CSS polish on the duplicate badge under the identifier column (`src/styles/global.css`): currently the `"Duplicate of line ..."` badge truncates with an ellipsis. Remove the width cap/ellipsis (`max-width: none; white-space: nowrap` or allow wrapping cleanly) so the full duplicate badge text is always readable across all rows. Run `format:check` and `build` to verify, and do not run any git commands.
+
+
+**Assistant:**
+**Inspecting CSS**
+
+I need to inspect the relevant CSS and possibly consider packaging. It might help to use a tool like rg to view the important lines in the code. This way, I can focus on the parts that matter most and ensure everything's aligned correctly. It sounds like a good plan to refine my focus and enhance the overall presentation. I'll keep this in mind as I move forward with the task.I’ll locate the duplicate badge styles and make a scoped CSS adjustment, then run the requested formatting check and production build.**Evaluating CSS layout for badges**
+
+I need to determine how the badge parent layout should handle clipping and max-width. The user wants to remove the width cap and ellipsis, so I’ll adjust the styles to `max-width:none`, `white-space:nowrap`, and set `overflow:visible`. However, I need to think about mobile and how it might affect visibility across rows. Allowing wrapping seems like a good idea, but I'll have to inspect the surrounding CSS for mobile styles to avoid overlapping issues.**Examining layout properties**
+
+I need to ensure that the result-line parent has properties set to overflow hidden and nowrap to clip the badge if it gets too long. I wonder if I could change the result-line to overflow visible since the white-space property might affect the flex layout. The result-line is using display flex, which could impact its child element’s width. I also need to look into settings like flex-shrink for tags to ensure they don't shrink unintentionally.
+
+**Adjusting layout properties**
+
+I need to set `.result-line` to `overflow: visible` and ensure the `.duplicate-tag` has `flex: 0 0 auto` with `max-width: none` and `white-space: nowrap`. The desktop's minimum column width is 175, but having large line numbers could cause overflow into neighboring cells, especially since large texts like "Duplicate of line 1000" take up about 140 px. The user wants all rows readable and prefers a clean wrapping option, so I might adjust flex properties accordingly.**Considering CSS flex settings**
+
+I'm thinking about how to adjust flex settings for wrapping effectively. If flex wraps to the next line, the span can use a width based on auto max-content, limited by the parent. Better yet, I might need to ensure the duplicate tag has settings like `max-width: none`, allowing for normal white-space and visible overflow. The user wants no truncation, which means I should apply these adjustments right away, especially since mobile styles may not have these settings.Updated [global.css](/A:/projects/cin-checker/src/styles/global.css) so duplicate badges can wrap and the result line won’t clip them.
+
+`npm run format:check` and `npm run build` passed. No Git commands were run.

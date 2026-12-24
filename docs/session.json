@@ -30427,6 +30427,495 @@
       "sessionCopilotCredits": 87.457802,
       "sessionCopilotCreditsStatus": "complete",
       "elapsedMs": 40089
+    },
+    {
+      "requestId": "request_868c4004-4b10-4248-933f-e26fa7641cac",
+      "message": {
+        "parts": [
+          {
+            "range": {
+              "start": 0,
+              "endExclusive": 414
+            },
+            "editorRange": {
+              "startLineNumber": 1,
+              "startColumn": 1,
+              "endLineNumber": 2,
+              "endColumn": 1
+            },
+            "text": "One tiny CSS polish on the duplicate badge under the identifier column (`src/styles/global.css`): currently the `\"Duplicate of line ...\"` badge truncates with an ellipsis. Remove the width cap/ellipsis (`max-width: none; white-space: nowrap` or allow wrapping cleanly) so the full duplicate badge text is always readable across all rows. Run `format:check` and `build` to verify, and do not run any git commands.\r\n",
+            "kind": "text"
+          }
+        ],
+        "text": "One tiny CSS polish on the duplicate badge under the identifier column (`src/styles/global.css`): currently the `\"Duplicate of line ...\"` badge truncates with an ellipsis. Remove the width cap/ellipsis (`max-width: none; white-space: nowrap` or allow wrapping cleanly) so the full duplicate badge text is always readable across all rows. Run `format:check` and `build` to verify, and do not run any git commands.\r\n"
+      },
+      "variableData": {
+        "variables": []
+      },
+      "response": [
+        {
+          "kind": "thinking",
+          "id": "c7b87346-4c3d-42ff-a46d-a502e3be75d4",
+          "value": "**Inspecting CSS**\n\nI need to inspect the relevant CSS and possibly consider packaging. It might help to use a tool like rg to view the important lines in the code. This way, I can focus on the parts that matter most and ensure everything's aligned correctly. It sounds like a good plan to refine my focus and enhance the overall presentation. I'll keep this in mind as I move forward with the task.",
+          "reasoningTimingSource": "provider",
+          "reasoningStartedAt": 1798100790023,
+          "reasoningDurationMs": 468,
+          "generatedTitle": "Inspecting CSS"
+        },
+        {
+          "value": "I’ll locate the duplicate badge styles and make a scoped CSS adjustment, then run the requested formatting check and production build.",
+          "isTrusted": false,
+          "supportThemeIcons": false,
+          "supportHtml": false
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": {
+            "value": "Read [](file:///a%3A/projects/cin-checker/src/styles/global.css)",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "pastTenseMessage": {
+            "value": "Search for `Duplicate|duplicate|max-width|text-overflow|ellipsis`",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "isConfirmed": {
+            "type": 1
+          },
+          "isComplete": true,
+          "source": {
+            "type": "internal",
+            "label": "Built-In"
+          },
+          "toolSpecificData": {
+            "kind": "search"
+          },
+          "toolCallId": "call_4Iy6DnReyCXzZeGv7MqMqN1r",
+          "toolId": "rg",
+          "summary": {
+            "kind": "search",
+            "queries": [
+              "Duplicate|duplicate|max-width|text-overflow|ellipsis"
+            ],
+            "searchKind": "text"
+          },
+          "startedAt": 1798100790674,
+          "completedAt": 1798100791257
+        },
+        {
+          "kind": "thinking",
+          "id": "ec69d0e5-2ad4-43e4-b9f9-8961fbe0a331",
+          "value": "**Evaluating CSS layout for badges**\n\nI need to determine how the badge parent layout should handle clipping and max-width. The user wants to remove the width cap and ellipsis, so I’ll adjust the styles to `max-width:none`, `white-space:nowrap`, and set `overflow:visible`. However, I need to think about mobile and how it might affect visibility across rows. Allowing wrapping seems like a good idea, but I'll have to inspect the surrounding CSS for mobile styles to avoid overlapping issues.",
+          "reasoningTimingSource": "provider",
+          "reasoningStartedAt": 1798100794814,
+          "reasoningDurationMs": 508,
+          "generatedTitle": "Evaluating CSS layout for badges"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": {
+            "value": "Read [](file:///a%3A/projects/cin-checker/src/styles/global.css)",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "pastTenseMessage": {
+            "value": "Read [](file:///a%3A/projects/cin-checker/src/styles/global.css), lines 720 to 790",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "isConfirmed": {
+            "type": 1
+          },
+          "isComplete": true,
+          "source": {
+            "type": "internal",
+            "label": "Built-In"
+          },
+          "resultDetails": {
+            "input": "{\n  \"path\": \"A:\\\\projects\\\\cin-checker\\\\src\\\\styles\\\\global.css\",\n  \"view_range\": [\n    720,\n    790\n  ]\n}",
+            "inputLanguage": "json",
+            "output": [
+              {
+                "type": "embed",
+                "value": "\ndiff --git a/A:/projects/cin-checker/src/styles/global.css b/A:/projects/cin-checker/src/styles/global.css\nindex 0000000..0000000 100644\n--- a/A:/projects/cin-checker/src/styles/global.css\n+++ b/A:/projects/cin-checker/src/styles/global.css\n@@ -720,71 +720,71 @@\n \n .results-table td {\n   padding: 13px 12px;\n   border-bottom: 1px solid var(--rule);\n   color: var(--ink-soft);\n   font-size: 14px;\n   line-height: 1.45;\n   vertical-align: top;\n }\n \n .results-table tbody tr:last-child td {\n   border-bottom: 0;\n }\n \n .result-row:hover td {\n   background: rgb(139 92 246 / 4%);\n }\n \n .identifier-cell {\n   min-width: 175px;\n }\n \n .result-identifier {\n   display: block;\n   overflow: hidden;\n   max-width: 100%;\n   color: var(--ink);\n   font-family: var(--mono);\n   font-size: 14px;\n   font-weight: 600;\n   text-overflow: ellipsis;\n   white-space: nowrap;\n }\n \n .result-line {\n   display: flex;\n   overflow: hidden;\n   align-items: center;\n   gap: 6px;\n   margin-top: 5px;\n   color: var(--ink-faint);\n   font-family: var(--mono);\n   font-size: 12px;\n   white-space: nowrap;\n }\n \n .duplicate-tag {\n   overflow: hidden;\n   max-width: 112px;\n   padding: 3px 5px;\n   border: 1px solid #ddd6fe;\n   border-radius: 2px;\n   background: var(--brand-wash);\n   color: #4c1d95;\n   font-size: 12px;\n   text-overflow: ellipsis;\n }\n \n .status-mark {\n   display: inline-flex;\n   align-items: center;\n   gap: 6px;\n   white-space: nowrap;\n   font-size: 12px;\n   font-weight: 650;\n }\n \n .status-symbol {\n   display: inline-grid;\n   width: 17px;\n   height: 17px;\n",
+                "isText": true,
+                "mimeType": "text/plain"
+              }
+            ],
+            "isError": false
+          },
+          "toolCallId": "call_OLhsN20uS7Fd4ixENxKnpYIN",
+          "toolId": "view",
+          "summary": {
+            "kind": "read",
+            "resources": [
+              {
+                "uri": {
+                  "$mid": 1,
+                  "path": "/A:/projects/cin-checker/src/styles/global.css",
+                  "scheme": "file"
+                }
+              }
+            ]
+          },
+          "startedAt": 1798100795339,
+          "completedAt": 1798100795788
+        },
+        {
+          "kind": "thinking",
+          "id": "eb028673-60ec-4070-bf8a-1c61460365b1",
+          "value": "**Examining layout properties**\n\nI need to ensure that the result-line parent has properties set to overflow hidden and nowrap to clip the badge if it gets too long. I wonder if I could change the result-line to overflow visible since the white-space property might affect the flex layout. The result-line is using display flex, which could impact its child element’s width. I also need to look into settings like flex-shrink for tags to ensure they don't shrink unintentionally.\n\n**Adjusting layout properties**\n\nI need to set `.result-line` to `overflow: visible` and ensure the `.duplicate-tag` has `flex: 0 0 auto` with `max-width: none` and `white-space: nowrap`. The desktop's minimum column width is 175, but having large line numbers could cause overflow into neighboring cells, especially since large texts like \"Duplicate of line 1000\" take up about 140 px. The user wants all rows readable and prefers a clean wrapping option, so I might adjust flex properties accordingly.",
+          "reasoningTimingSource": "provider",
+          "reasoningStartedAt": 1798100799922,
+          "reasoningDurationMs": 2377,
+          "generatedTitle": "Reviewed and adjusted layout properties"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": {
+            "value": "Read [](file:///a%3A/projects/cin-checker/src)",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "pastTenseMessage": {
+            "value": "Search for `duplicate-tag|result-line`",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "isConfirmed": {
+            "type": 1
+          },
+          "isComplete": true,
+          "source": {
+            "type": "internal",
+            "label": "Built-In"
+          },
+          "toolSpecificData": {
+            "kind": "search"
+          },
+          "toolCallId": "call_PrsKV0k64H5QvBtxUWpJFMR8",
+          "toolId": "rg",
+          "summary": {
+            "kind": "search",
+            "queries": [
+              "duplicate-tag|result-line"
+            ],
+            "searchKind": "text"
+          },
+          "startedAt": 1798100802311,
+          "completedAt": 1798100802708
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": {
+            "value": "Read [](file:///a%3A/projects/cin-checker/src/styles/global.css)",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "pastTenseMessage": {
+            "value": "Search for `\\.duplicate-tag|\\.result-line`",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "isConfirmed": {
+            "type": 1
+          },
+          "isComplete": true,
+          "source": {
+            "type": "internal",
+            "label": "Built-In"
+          },
+          "toolSpecificData": {
+            "kind": "search"
+          },
+          "toolCallId": "call_Am6onL8NbQhlpdvgEOvJVHyx",
+          "toolId": "rg",
+          "summary": {
+            "kind": "search",
+            "queries": [
+              "\\.duplicate-tag|\\.result-line"
+            ],
+            "searchKind": "text"
+          },
+          "startedAt": 1798100802318,
+          "completedAt": 1798100802715
+        },
+        {
+          "kind": "thinking",
+          "id": "dcbdf50c-7603-4c2c-9755-889b1daed554",
+          "value": "**Considering CSS flex settings**\n\nI'm thinking about how to adjust flex settings for wrapping effectively. If flex wraps to the next line, the span can use a width based on auto max-content, limited by the parent. Better yet, I might need to ensure the duplicate tag has settings like `max-width: none`, allowing for normal white-space and visible overflow. The user wants no truncation, which means I should apply these adjustments right away, especially since mobile styles may not have these settings.",
+          "reasoningTimingSource": "provider",
+          "reasoningStartedAt": 1798100807082,
+          "reasoningDurationMs": 548,
+          "generatedTitle": "Considering CSS flex settings"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "presentation": "hidden",
+          "invocationMessage": {
+            "value": "Edit [](file:///a%3A/projects/cin-checker/src/styles/global.css)",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "pastTenseMessage": {
+            "value": "Edit [](file:///a%3A/projects/cin-checker/src/styles/global.css)",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "isConfirmed": {
+            "type": 1
+          },
+          "isComplete": true,
+          "source": {
+            "type": "internal",
+            "label": "Built-In"
+          },
+          "toolCallId": "custom_call_o23XzOP6Fv1O9yybMJOiVcbg",
+          "toolId": "apply_patch",
+          "summary": {
+            "kind": "edit",
+            "resources": [
+              {
+                "uri": {
+                  "$mid": 1,
+                  "external": "file:///a%3A/projects/cin-checker/src/styles/global.css",
+                  "path": "/a:/projects/cin-checker/src/styles/global.css",
+                  "scheme": "file"
+                }
+              }
+            ]
+          },
+          "startedAt": 1798100807697,
+          "completedAt": 1798100808549
+        },
+        {
+          "kind": "externalEdit",
+          "uri": {
+            "$mid": 1,
+            "fsPath": "a:\\projects\\cin-checker\\src\\styles\\global.css",
+            "_sep": 1,
+            "external": "file:///a%3A/projects/cin-checker/src/styles/global.css",
+            "path": "/a:/projects/cin-checker/src/styles/global.css",
+            "scheme": "file"
+          },
+          "editKind": "edit",
+          "beforeContentUri": {
+            "$mid": 1,
+            "path": "/a:/projects/cin-checker/src/styles/global.css",
+            "scheme": "vscode-agent-host",
+            "authority": "local",
+            "query": "_ah=eyJzY2hlbWUiOiJzZXNzaW9uLWRiIiwicXVlcnkiOiJ7XCJzZXNzaW9uVXJpXCI6XCJhaHAtc2Vzc2lvbjovMTNjYjZkNTQtNGQ2OC00YWEzLWFlMmEtYmU5NTFiNTQzNDI0XCIsXCJ0b29sQ2FsbElkXCI6XCJjdXN0b21fY2FsbF9vMjNYek9QNkZ2MU85eXliTUpPaVZjYmdcIixcImZpbGVQYXRoXCI6XCJBOlxcXFxwcm9qZWN0c1xcXFxjaW4tY2hlY2tlclxcXFxzcmNcXFxcc3R5bGVzXFxcXGdsb2JhbC5jc3NcIixcInBhcnRcIjpcImJlZm9yZVwifSIsImNvbnRlbnRSZWYiOnRydWUsImZpbGVVcmkiOiJmaWxlOi8vL2ElM0EvcHJvamVjdHMvY2luLWNoZWNrZXIvc3JjL3N0eWxlcy9nbG9iYWwuY3NzIn0"
+          },
+          "afterContentUri": {
+            "$mid": 1,
+            "path": "/a:/projects/cin-checker/src/styles/global.css",
+            "scheme": "vscode-agent-host",
+            "authority": "local",
+            "query": "_ah=eyJzY2hlbWUiOiJzZXNzaW9uLWRiIiwicXVlcnkiOiJ7XCJzZXNzaW9uVXJpXCI6XCJhaHAtc2Vzc2lvbjovMTNjYjZkNTQtNGQ2OC00YWEzLWFlMmEtYmU5NTFiNTQzNDI0XCIsXCJ0b29sQ2FsbElkXCI6XCJjdXN0b21fY2FsbF9vMjNYek9QNkZ2MU85eXliTUpPaVZjYmdcIixcImZpbGVQYXRoXCI6XCJBOlxcXFxwcm9qZWN0c1xcXFxjaW4tY2hlY2tlclxcXFxzcmNcXFxcc3R5bGVzXFxcXGdsb2JhbC5jc3NcIixcInBhcnRcIjpcImFmdGVyXCJ9IiwiY29udGVudFJlZiI6dHJ1ZSwiZmlsZVVyaSI6ImZpbGU6Ly8vYSUzQS9wcm9qZWN0cy9jaW4tY2hlY2tlci9zcmMvc3R5bGVzL2dsb2JhbC5jc3MifQ"
+          },
+          "diff": {
+            "added": 8,
+            "removed": 6
+          },
+          "undoStopId": "custom_call_o23XzOP6Fv1O9yybMJOiVcbg"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Check repository formatting",
+          "isConfirmed": {
+            "type": 4,
+            "selectedButton": "allow-once",
+            "selectedButtonKind": "approve"
+          },
+          "isComplete": true,
+          "source": {
+            "type": "internal",
+            "label": "Built-In"
+          },
+          "toolSpecificData": {
+            "kind": "terminal",
+            "commandLine": {
+              "original": "npm run format:check"
+            },
+            "editable": false,
+            "intention": "Check repository formatting",
+            "language": "shellscript",
+            "terminalToolSessionId": "{\"terminal\":\"ahp-terminal://shell/13cb6d54-4d68-4aa3-ae2a-be951b543424/call_ZXpTtbk208kpPpLfGshvz9YO?%7B%22storage%22%3A%22ahp-session%3A%2F13cb6d54-4d68-4aa3-ae2a-be951b543424%22%2C%22session%22%3A%22ahp-session%3A%2F13cb6d54-4d68-4aa3-ae2a-be951b543424%22%2C%22chat%22%3A%22ahp-chat%3A%2Fa321e640-00ab-4455-9985-e8405cc2cff1%22%2C%22toolCallId%22%3A%22call_ZXpTtbk208kpPpLfGshvz9YO%22%7D\",\"session\":\"ahp-session:/13cb6d54-4d68-4aa3-ae2a-be951b543424\"}",
+            "terminalCommandUri": {
+              "$mid": 1,
+              "path": "/13cb6d54-4d68-4aa3-ae2a-be951b543424/call_ZXpTtbk208kpPpLfGshvz9YO",
+              "scheme": "ahp-terminal",
+              "authority": "shell",
+              "query": "{\"storage\":\"ahp-session:/13cb6d54-4d68-4aa3-ae2a-be951b543424\",\"session\":\"ahp-session:/13cb6d54-4d68-4aa3-ae2a-be951b543424\",\"chat\":\"ahp-chat:/a321e640-00ab-4455-9985-e8405cc2cff1\",\"toolCallId\":\"call_ZXpTtbk208kpPpLfGshvz9YO\"}"
+            },
+            "isPty": false,
+            "terminalCommandOutput": {
+              "text": "\r\n> cin-checker@1.0.0 format:check\r\n> prettier --check .\r\n\r\nChecking formatting...\r\nAll matched files use Prettier code style!\r\n"
+            },
+            "terminalCommandState": {
+              "exitCode": 0
+            }
+          },
+          "toolCallId": "call_ZXpTtbk208kpPpLfGshvz9YO",
+          "toolId": "powershell",
+          "summary": {
+            "kind": "command"
+          },
+          "startedAt": 1798100813754,
+          "completedAt": 1798100818101
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": "Build production bundle",
+          "isConfirmed": {
+            "type": 4,
+            "selectedButton": "allow-once",
+            "selectedButtonKind": "approve"
+          },
+          "isComplete": true,
+          "source": {
+            "type": "internal",
+            "label": "Built-In"
+          },
+          "toolSpecificData": {
+            "kind": "terminal",
+            "commandLine": {
+              "original": "npm run build"
+            },
+            "editable": false,
+            "intention": "Build production bundle",
+            "language": "shellscript",
+            "terminalToolSessionId": "{\"terminal\":\"ahp-terminal://shell/13cb6d54-4d68-4aa3-ae2a-be951b543424/call_m4E0cNaiRCH5YVktvLdK299v?%7B%22storage%22%3A%22ahp-session%3A%2F13cb6d54-4d68-4aa3-ae2a-be951b543424%22%2C%22session%22%3A%22ahp-session%3A%2F13cb6d54-4d68-4aa3-ae2a-be951b543424%22%2C%22chat%22%3A%22ahp-chat%3A%2Fa321e640-00ab-4455-9985-e8405cc2cff1%22%2C%22toolCallId%22%3A%22call_m4E0cNaiRCH5YVktvLdK299v%22%7D\",\"session\":\"ahp-session:/13cb6d54-4d68-4aa3-ae2a-be951b543424\"}",
+            "terminalCommandUri": {
+              "$mid": 1,
+              "path": "/13cb6d54-4d68-4aa3-ae2a-be951b543424/call_m4E0cNaiRCH5YVktvLdK299v",
+              "scheme": "ahp-terminal",
+              "authority": "shell",
+              "query": "{\"storage\":\"ahp-session:/13cb6d54-4d68-4aa3-ae2a-be951b543424\",\"session\":\"ahp-session:/13cb6d54-4d68-4aa3-ae2a-be951b543424\",\"chat\":\"ahp-chat:/a321e640-00ab-4455-9985-e8405cc2cff1\",\"toolCallId\":\"call_m4E0cNaiRCH5YVktvLdK299v\"}"
+            },
+            "isPty": false,
+            "terminalCommandOutput": {
+              "text": "\r\n> cin-checker@1.0.0 build\r\n> tsc --noEmit && vite build\r\n\r\nvite v8.4.5 building client environment for production...\r\ntransforming...\r\n✓ 30 modules transformed.\r\nrendering chunks...\r\ncomputing gzip size...\r\ndist/index.html                   1.09 kB │ gzip:  0.55 kB\r\ndist/assets/index-BNvoKwsW.css   20.83 kB │ gzip:  5.12 kB\r\ndist/assets/index-CuoF2rqY.js   249.32 kB │ gzip: 78.11 kB\r\n\r\n✓ built in 185ms\r\n"
+            },
+            "terminalCommandState": {
+              "exitCode": 0
+            }
+          },
+          "toolCallId": "call_m4E0cNaiRCH5YVktvLdK299v",
+          "toolId": "powershell",
+          "summary": {
+            "kind": "command"
+          },
+          "startedAt": 1798100813785,
+          "completedAt": 1798100820209
+        },
+        {
+          "value": "Updated [global.css](/A:/projects/cin-checker/src/styles/global.css) so duplicate badges can wrap and the result line won’t clip them.\n\n`npm run format:check` and `npm run build` passed. No Git commands were run.",
+          "isTrusted": false,
+          "supportThemeIcons": false,
+          "supportHtml": false
+        }
+      ],
+      "agent": {
+        "id": "agent-host-copilotcli",
+        "name": "agent-host-copilotcli",
+        "fullName": "Copilot",
+        "description": "Copilot SDK agent running in the local agent host process",
+        "extensionId": {
+          "value": "vscode.agent-host",
+          "_lower": "vscode.agent-host"
+        },
+        "extensionPublisherId": "vscode",
+        "extensionDisplayName": "Agent Host",
+        "isDefault": false,
+        "isDynamic": true,
+        "isCore": true,
+        "metadata": {
+          "themeIcon": {
+            "id": "copilot"
+          }
+        },
+        "slashCommands": [],
+        "locations": [
+          "panel"
+        ],
+        "modes": [
+          "agent",
+          "ask"
+        ],
+        "disambiguation": []
+      },
+      "timestamp": 1798100783802,
+      "modelId": "agent-host-copilotcli:auto",
+      "modelConfiguration": {
+        "tier": "balance",
+        "vscode.modelConfiguration.tier.source": "default"
+      },
+      "modeInfo": {
+        "kind": "agent",
+        "isBuiltin": true,
+        "telemetryModeId": "agent",
+        "telemetryModeName": "agent",
+        "permissionLevel": "default"
+      },
+      "responseId": "response_c6e9b89a-25f6-4d11-a23d-504f1e2f3f30",
+      "result": {
+        "timings": {
+          "firstProgress": 6153,
+          "totalElapsed": 39232
+        },
+        "details": "Copilot Fusion (gpt-6-luna) • 0.4 credits"
+      },
+      "responseMarkdownInfo": [],
+      "followups": [],
+      "modelState": {
+        "value": 1,
+        "completedAt": 1798100823106
+      },
+      "contentReferences": [],
+      "codeCitations": [],
+      "responseTimestamp": 1798100783802,
+      "timeSpentWaiting": 2945,
+      "promptTokens": 52028,
+      "completionTokens": 1505,
+      "lastCallCompletionTokens": 57,
+      "latestModelCall": {
+        "duration": 2749,
+        "outputTokens": 57
+      },
+      "copilotCredits": 0.4285005,
+      "modelTotals": [
+        {
+          "model": "gpt-6-luna",
+          "inputTokens": 301971,
+          "cachedTokens": 297508,
+          "outputTokens": 1505
+        }
+      ],
+      "sessionCopilotCredits": 87.8889865,
+      "sessionCopilotCreditsStatus": "complete",
+      "elapsedMs": 36359
     }
   ]
 }

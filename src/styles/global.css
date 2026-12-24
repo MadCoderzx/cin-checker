@@ -753,26 +753,28 @@ summary:focus-visible {
 
 .result-line {
   display: flex;
-  overflow: hidden;
-  align-items: center;
+  overflow: visible;
+  align-items: flex-start;
+  flex-wrap: wrap;
   gap: 6px;
   margin-top: 5px;
   color: var(--ink-faint);
   font-family: var(--mono);
   font-size: 12px;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .duplicate-tag {
-  overflow: hidden;
-  max-width: 112px;
+  overflow: visible;
+  max-width: none;
   padding: 3px 5px;
   border: 1px solid #ddd6fe;
   border-radius: 2px;
   background: var(--brand-wash);
   color: #4c1d95;
   font-size: 12px;
-  text-overflow: ellipsis;
+  text-overflow: clip;
+  white-space: normal;
 }
 
 .status-mark {
